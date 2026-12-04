@@ -15,18 +15,18 @@ const layout = computed(() => site.settings.appearance?.team_layout || 'cards');
 const gridFor = (k) => {
     if (layout.value === 'minimal') return 'grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3';
     if (layout.value === 'circle') return 'grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-4';
-    return k === 0 ? 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3' : 'grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4';
+    return 'grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4'; // v3: same size for every department
 };
 onMounted(async () => (departments.value = (await api.get('/team')).data));
 </script>
 
 <template>
-    <PageHero eyebrow="Our team" title="The *studio*" text="Architects, engineers, managers and master craftsmen — one in-house team from first sketch to final coat of paint." />
-    <section class="container-x space-y-20">
+    <PageHero eyebrow="Our team" title="Meet our *team*" text="Architects, engineers, managers and master craftsmen — one in-house team from first sketch to final coat of paint." />
+    <section class="container-x space-y-16 pt-14">
         <template v-if="departments">
             <div v-for="(d, k) in departments" :key="d.id">
                 <div class="mb-8 flex items-center gap-5" v-reveal>
-                    <h2 class="text-3xl sm:text-4xl">{{ d.name }}</h2>
+                    <h2 class="text-2xl sm:text-3xl">{{ d.name }}</h2>
                     <span class="h-px flex-1 bg-line"></span>
                     <span class="text-sm text-muted">{{ d.members.length }}</span>
                 </div>

@@ -85,7 +85,7 @@ const sample = { name: 'Tasmia Jaman', designation: 'Principal Architect', quali
         <section class="card mb-8 p-5">
             <div class="mb-4 flex items-center gap-2"><Palette class="size-4 text-brand" /><h2 class="text-lg">Team page design</h2><span class="text-xs text-muted">— applies instantly to the website</span></div>
             <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                <button v-for="v in ['cards', 'grid', 'circle', 'minimal']" :key="v" type="button" @click="saveLayout(v)"
+                <button v-for="v in ['cards', 'overlay', 'grid', 'circle', 'minimal']" :key="v" type="button" @click="saveLayout(v)"
                         :class="['overflow-hidden rounded-xl border-2 p-3 text-left transition', layout === v ? 'border-brand' : 'border-line hover:border-muted']">
                     <div class="pointer-events-none mx-auto h-40 origin-top scale-[.6] overflow-hidden" :class="v === 'minimal' ? 'w-[160%] -ml-[30%]' : 'w-40'"><TeamCard :member="sample" :layout="v" /></div>
                     <p class="-mt-10 text-sm font-semibold capitalize">{{ v }}</p>

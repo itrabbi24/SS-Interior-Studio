@@ -6,8 +6,25 @@ const initials = computed(() => props.member.name.split(/\s+/).filter((w) => /^[
 </script>
 
 <template>
-    <!-- cards: portrait photo with overlay -->
-    <article v-if="layout === 'cards'" class="group relative overflow-hidden rounded-2xl bg-surface-2">
+    <!-- cards (v3 default look): portrait photo, clean info panel below -->
+    <article v-if="layout === 'cards'" class="group overflow-hidden rounded-2xl border border-line bg-surface transition hover:-translate-y-1 hover:shadow-xl">
+        <div class="relative aspect-[4/5] overflow-hidden bg-surface-2">
+            <img v-if="member.photo_url" :src="member.photo_url" :alt="member.name" loading="lazy" class="size-full object-cover object-top transition duration-700 group-hover:scale-[1.03]" />
+            <div v-else class="grid size-full place-items-center bg-gradient-to-br from-brand/20 to-gold/15">
+                <span class="grid size-20 place-items-center rounded-full bg-paper font-display text-2xl text-brand shadow">{{ initials }}</span>
+            </div>
+        </div>
+        <div class="p-4 sm:p-5">
+            <h3 class="text-base leading-snug sm:text-lg">{{ member.name }}</h3>
+            <p class="mt-0.5 text-sm text-brand">{{ member.designation }}</p>
+            <div v-if="member.qualifications?.length" class="mt-3 flex flex-wrap gap-1.5">
+                <span v-for="q in member.qualifications" :key="q" class="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] text-muted">{{ q }}</span>
+            </div>
+        </div>
+    </article>
+
+    <!-- overlay: v2 "cards" style (photo with dark overlay), kept selectable -->
+    <article v-else-if="layout === 'overlay'" class="group relative overflow-hidden rounded-2xl bg-surface-2">
         <div :class="['relative', large ? 'aspect-[4/5]' : 'aspect-[3/4]']">
             <img v-if="member.photo_url" :src="member.photo_url" :alt="member.name" loading="lazy" class="size-full object-cover transition duration-700 group-hover:scale-105" />
             <div v-else class="grid size-full place-items-center bg-gradient-to-br from-brand/25 via-surface-2 to-gold/20">

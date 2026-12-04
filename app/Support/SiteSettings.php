@@ -88,7 +88,7 @@ class SiteSettings
             'appearance' => [
                 'primary_color' => '#3b55a6',     // buttons, links, highlights
                 'accent_color' => '#b3643f',      // clay accent: dots, small labels, highlights
-                'light_bg' => '#efece6',          // limestone page background in light mode
+                'light_bg' => '#f7f6f3',          // soft off-white page background in light mode
                 'dark_bg' => '#0b0b0c',           // page background in dark mode
                 'heading_font' => 'modern',       // modern (Inter Tight + serif italics) | serif (Instrument Serif) | classic (Fraunces)
                 'default_theme' => 'system',      // system | light | dark

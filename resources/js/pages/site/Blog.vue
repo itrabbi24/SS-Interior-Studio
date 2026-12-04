@@ -20,7 +20,7 @@ const chip = (a) => ['rounded-full px-5 py-2 text-sm', a ? 'bg-ink text-paper' :
 
 <template>
     <PageHero eyebrow="Journal" title="Field *notes* from the studio" text="Notes from our studio and sites — to help you plan a better space." />
-    <section class="container-x">
+    <section class="container-x pt-12">
         <div v-if="data?.categories.length > 1" class="mb-10 flex flex-wrap gap-2">
             <button @click="go({ category: undefined, page: undefined })" :class="chip(!route.query.category)">All</button>
             <button v-for="c in data.categories" :key="c.id" @click="go({ category: c.slug, page: undefined })" :class="chip(route.query.category === c.slug)">{{ c.name }}</button>

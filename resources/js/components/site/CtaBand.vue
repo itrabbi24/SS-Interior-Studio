@@ -1,22 +1,26 @@
 <script setup>
 import { computed } from 'vue';
+import { ArrowRight, Phone } from 'lucide-vue-next';
 import { useSite } from '@/stores/site';
-// v2: the big call-to-action now lives in the footer; this is a slim scrolling ticker of services linking to contact.
+// v3: calm contained call-to-action box (the v2 scrolling ticker was too busy).
 const site = useSite();
-const words = computed(() => {
-    const list = site.services.map((s) => s.title);
-    return list.length ? list : ['Residential', 'Workplace', 'Hospitality', 'Retail', 'Architecture', 'Renovation'];
-});
+const c = computed(() => site.settings.contact || {});
 </script>
 
 <template>
-    <RouterLink to="/contact-us" class="group mt-28 block overflow-hidden border-y border-line py-6" aria-label="Start a project">
-        <div class="marquee flex w-max items-center gap-10 whitespace-nowrap" style="--marquee-speed: 45s">
-            <template v-for="n in 2" :key="n">
-                <span v-for="w in words" :key="`${n}-${w}`" class="flex items-center gap-10 font-display text-3xl text-ink/80 transition group-hover:text-ink sm:text-5xl">
-                    {{ w }} <span class="size-2 rounded-full bg-gold sm:size-3"></span>
-                </span>
-            </template>
+    <section class="container-x mt-24">
+        <div class="relative overflow-hidden rounded-3xl bg-brand px-6 py-12 text-white sm:px-12 sm:py-14">
+            <div class="absolute -top-20 -right-20 size-64 rounded-full bg-white/10"></div>
+            <div class="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+                <div class="max-w-xl">
+                    <h2 class="text-3xl leading-tight sm:text-4xl">Planning a new space?</h2>
+                    <p class="mt-3 text-white/80">Book a free consultation — we’ll visit, listen and share ideas with a clear budget.</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <RouterLink to="/contact-us" class="btn bg-white text-ink hover:bg-white/90">Get a free quote <ArrowRight class="size-4" /></RouterLink>
+                    <a v-if="c.phone" :href="`tel:${c.phone}`" class="btn border border-white/40 text-white hover:bg-white/10"><Phone class="size-4" /> {{ c.phone }}</a>
+                </div>
+            </div>
         </div>
-    </RouterLink>
+    </section>
 </template>

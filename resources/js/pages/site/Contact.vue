@@ -28,7 +28,7 @@ async function submit() {
 
 <template>
     <PageHero eyebrow="Contact" title="Tell us about your *space*" text="Tell us a little about your project and we’ll get back within one working day." />
-    <section class="container-x grid gap-10 lg:grid-cols-12">
+    <section class="container-x grid gap-10 pt-12 lg:grid-cols-12">
         <form @submit.prevent="submit" class="card space-y-5 p-6 sm:p-10 lg:col-span-7" novalidate>
             <input v-model="form.website" type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
             <div class="grid gap-5 sm:grid-cols-2">

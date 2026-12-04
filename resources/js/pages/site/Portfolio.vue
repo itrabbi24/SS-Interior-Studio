@@ -36,7 +36,7 @@ const chip = (active) => ['shrink-0 rounded-full px-5 py-2 text-sm font-medium t
 
 <template>
     <PageHero eyebrow="Portfolio" title="Selected *work*" text="Homes, offices, restaurants, rooftops and showrooms — browse real projects designed and built by our team." />
-    <section class="container-x">
+    <section class="container-x pt-12">
         <div class="sticky top-[60px] z-30 -mx-5 mb-10 flex gap-2 overflow-x-auto bg-paper/85 px-5 py-3 backdrop-blur-xl [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
             <button @click="filter(null)" :class="chip(!route.query.category)">All work</button>
             <button v-for="c in categories" :key="c.id" @click="filter(c.slug)" :class="chip(route.query.category === c.slug)">{{ c.name }}</button>

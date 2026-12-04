@@ -16,20 +16,20 @@ const top = () => scrollTo({ top: 0, behavior: 'smooth' });
 </script>
 
 <template>
-    <footer class="relative mt-28 overflow-hidden bg-night text-white">
-        <div class="container-x pt-20 sm:pt-28">
+    <footer class="relative mt-24 overflow-hidden bg-night text-white">
+        <div class="container-x pt-16 sm:pt-20">
             <!-- CTA -->
             <div class="grid gap-10 border-b border-white/10 pb-16 lg:grid-cols-12 lg:items-end">
                 <div class="lg:col-span-8">
                     <p class="eyebrow !text-white/50">Start a project</p>
-                    <h2 class="mt-6 text-5xl leading-[0.95] sm:text-7xl lg:text-8xl" v-html="emph(s.home?.cta_title)"></h2>
+                    <h2 class="mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl" v-html="emph(s.home?.cta_title)"></h2>
                     <p class="mt-6 max-w-lg text-white/60">{{ s.home?.cta_text }}</p>
                 </div>
                 <div class="flex flex-col gap-3 lg:col-span-4 lg:items-end">
                     <a :href="`mailto:${s.contact?.email}`" class="group inline-flex items-center gap-3 border-b border-white/30 pb-2 text-lg break-all transition hover:border-white sm:text-xl">
                         {{ s.contact?.email }} <ArrowUpRight class="size-5 shrink-0 transition group-hover:rotate-45" />
                     </a>
-                    <a :href="`tel:${s.contact?.phone}`" class="text-3xl font-display tracking-tight transition hover:text-gold sm:text-4xl">{{ s.contact?.phone }}</a>
+                    <a :href="`tel:${s.contact?.phone}`" class="text-2xl font-display tracking-tight transition hover:text-gold">{{ s.contact?.phone }}</a>
                 </div>
             </div>
 
@@ -78,8 +78,8 @@ const top = () => scrollTo({ top: 0, behavior: 'smooth' });
             </div>
         </div>
 
-        <!-- Oversized wordmark -->
+        <!-- Oversized wordmark - disabled in v3 (client found it too big); re-enable by uncommenting.
         <p aria-hidden="true" class="pointer-events-none -mb-[0.22em] text-center font-display leading-none font-semibold tracking-[-0.06em] whitespace-nowrap text-white/[0.06] select-none"
-           style="font-size: clamp(4rem, 17vw, 17rem)">{{ wordmark }}</p>
+           style="font-size: clamp(4rem, 17vw, 17rem)">{{ wordmark }}</p> -->
     </footer>
 </template>

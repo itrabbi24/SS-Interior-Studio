@@ -1,20 +1,17 @@
 <script setup>
 import { emph } from '@/lib/text';
-// Inner-page intro. `title` accepts *accent* markup. `count` shows a small index figure on the right.
+// Inner-page intro (v3: calmer sizes). `title` accepts *accent* markup.
 defineProps({ eyebrow: String, title: String, text: String, count: [String, Number] });
 </script>
 
 <template>
-    <section class="relative pt-32 pb-12 sm:pt-44 sm:pb-16">
+    <section class="border-b border-line bg-surface pt-32 pb-12 sm:pt-36 sm:pb-14">
         <div class="container-x">
-            <div class="flex items-center justify-between border-b border-line pb-5 text-[11px] tracking-[0.22em] text-muted uppercase">
-                <span class="eyebrow">{{ eyebrow }}</span>
-                <span v-if="count !== undefined">({{ count }})</span>
-            </div>
-            <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
-                <h1 class="text-5xl leading-[0.95] sm:text-7xl lg:col-span-8 lg:text-[6.5rem]" v-html="emph(title)"></h1>
-                <p v-if="text" class="max-w-md text-lg leading-relaxed text-muted lg:col-span-4 lg:justify-self-end">{{ text }}</p>
-            </div>
+            <p class="text-xs font-semibold tracking-[0.18em] text-brand uppercase">
+                {{ eyebrow }}<span v-if="count !== undefined" class="ml-2 text-muted">· {{ count }}</span>
+            </p>
+            <h1 class="mt-3 max-w-3xl text-4xl leading-tight sm:text-5xl" v-html="emph(title)"></h1>
+            <p v-if="text" class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{{ text }}</p>
             <slot />
         </div>
     </section>

@@ -35,7 +35,7 @@ const add = (arr, item) => arr.push(item);
 
 // Theme colour presets (brand + accent + light/dark backgrounds). "Studio Blue" matches the SS logo.
 const PRESETS = [
-    { name: 'Atelier (default)', primary_color: '#3b55a6', accent_color: '#b3643f', light_bg: '#efece6', dark_bg: '#0b0b0c' },
+    { name: 'Atelier (default)', primary_color: '#3b55a6', accent_color: '#b3643f', light_bg: '#f7f6f3', dark_bg: '#0b0b0c' },
     { name: 'Warm Walnut', primary_color: '#8a5a3b', accent_color: '#b89a6a', light_bg: '#f6f1ea', dark_bg: '#14110e' },
     { name: 'Forest Green', primary_color: '#2f6b4f', accent_color: '#b08d57', light_bg: '#f3f4ef', dark_bg: '#0d120f' },
     { name: 'Terracotta', primary_color: '#b5543c', accent_color: '#c79a5b', light_bg: '#faf4ef', dark_bg: '#151010' },
@@ -182,7 +182,7 @@ const del = (arr, i) => arr.splice(i, 1);
                     <p class="mt-1 text-xs text-muted">Visitors can still switch with the sun/moon button. Your own preview: <button class="text-brand underline" @click="theme.toggle()">toggle now</button></p>
                 </div>
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <div><label class="field-label">Team page design</label><select v-model="s.appearance.team_layout" class="input"><option value="cards">Cards (photo overlay)</option><option value="grid">Grid (bordered)</option><option value="circle">Circle avatars</option><option value="minimal">Minimal list</option></select></div>
+                    <div><label class="field-label">Team page design</label><select v-model="s.appearance.team_layout" class="input"><option value="cards">Cards (photo + info)</option><option value="overlay">Photo overlay</option><option value="grid">Grid (bordered)</option><option value="circle">Circle avatars</option><option value="minimal">Minimal list</option></select></div>
                     <div><label class="field-label">Portfolio layout</label><select v-model="s.appearance.portfolio_layout" class="input"><option value="masonry">Masonry</option><option value="grid">Even grid</option></select></div>
                 </div>
                 <Toggle v-model="s.appearance.show_testimonials" label="Show testimonials on home page" />
