@@ -167,6 +167,7 @@ onBeforeUnmount(() => clearInterval(timer));
 
     <!-- PROCESS: dark green band -->
     <section class="relative overflow-hidden bg-night py-24 text-white">
+        <img src="/images/stock/interior-3.webp" alt="" loading="lazy" class="pointer-events-none absolute inset-0 size-full object-cover opacity-[0.12]" />
         <Illustration name="arch" class="pointer-events-none absolute -right-10 -bottom-10 w-80 text-white/10" />
         <div class="container-x relative">
             <div class="mx-auto mb-14 max-w-2xl text-center" v-reveal>

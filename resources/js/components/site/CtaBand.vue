@@ -9,7 +9,9 @@ const c = computed(() => site.settings.contact || {});
 
 <template>
     <section class="container-x mt-24">
-        <div class="relative overflow-hidden rounded-3xl bg-brand px-6 py-12 text-white sm:px-12 sm:py-14">
+        <div class="relative overflow-hidden rounded-3xl bg-brand px-6 py-12 text-white sm:px-12 sm:py-16">
+            <img src="/images/stock/interior-6.webp" alt="" loading="lazy" class="absolute inset-0 size-full object-cover opacity-25 mix-blend-luminosity" />
+            <div class="absolute inset-0 bg-gradient-to-r from-brand via-brand/90 to-brand/40"></div>
             <div class="absolute -top-20 -right-20 size-64 rounded-full bg-gold/20 blur-2xl"></div><div class="absolute -bottom-24 left-1/3 size-56 rounded-full border border-white/10"></div>
             <div class="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
                 <div class="max-w-xl">

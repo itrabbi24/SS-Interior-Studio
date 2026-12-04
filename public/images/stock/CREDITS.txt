@@ -1,0 +1,10 @@
+Free stock photos from Unsplash (Unsplash License - free for commercial use, no attribution required).
+Used only as decorative imagery, never as SS Interior Studio project work.
+
+interior-1.webp = https://images.unsplash.com/photo-1586023492125-27b2c045efd7
+interior-2.webp = https://images.unsplash.com/photo-1600210492486-724fe5c67fb0
+interior-3.webp = https://images.unsplash.com/photo-1600607687939-ce8a6c25118c
+interior-4.webp = https://images.unsplash.com/photo-1615874959474-d609969a20ed
+interior-5.webp = https://images.unsplash.com/photo-1616486338812-3dadae4b4ace
+interior-6.webp = https://images.unsplash.com/photo-1618221195710-dd6b41faaea6
+interior-7.webp = https://images.unsplash.com/photo-1631679706909-1844bbd07221

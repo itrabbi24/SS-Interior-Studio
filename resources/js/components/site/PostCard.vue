@@ -6,8 +6,9 @@ const fmt = (d) => (d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric'
 <template>
     <RouterLink :to="`/blog/${post.slug}`" class="group block">
         <div class="aspect-[16/10] overflow-hidden rounded-2xl bg-surface-2">
-            <img v-if="post.cover_url" :src="post.cover_url" :alt="post.title" loading="lazy" class="size-full object-cover transition duration-700 group-hover:scale-105" />
-            <div v-else class="grid size-full place-items-center bg-gradient-to-br from-brand/15 via-surface-2 to-gold/20 p-8">
+            <img :src="post.cover_url || `/images/stock/interior-${(post.id % 7) + 1}.webp`" :alt="post.title" loading="lazy" class="size-full object-cover transition duration-700 group-hover:scale-105" />
+            <!-- v4: stock photo fallback replaces this text placeholder (kept, disabled) -->
+            <div v-if="false" class="grid size-full place-items-center bg-gradient-to-br from-brand/15 via-surface-2 to-gold/20 p-8">
                 <span class="text-center font-display text-2xl text-ink/50">{{ post.title }}</span>
             </div>
         </div>
