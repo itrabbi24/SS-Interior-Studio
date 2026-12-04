@@ -18,11 +18,11 @@ const site = useSite();
 const departments = ref(null);
 const layout = computed(() => site.settings.appearance?.team_layout || 'cards');
 const template = computed(() => site.settings.appearance?.team_template || 'grouped');
-const gridFor = () => {
-    if (layout.value === 'minimal') return 'grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3';
-    if (layout.value === 'circle') return 'grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-4';
-    return 'grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4'; // v3: same size for every department
-};
+// Centred flex rows (client request): an incomplete last row sits in the middle instead of hugging the left.
+const gridFor = () => (layout.value === 'circle' ? 'flex flex-wrap justify-center gap-x-6 gap-y-12' : layout.value === 'minimal' ? 'flex flex-wrap justify-center gap-x-10' : 'flex flex-wrap justify-center gap-4 sm:gap-5');
+const itemFor = () => (layout.value === 'minimal'
+    ? 'w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc(33.333%-1.75rem)]'
+    : 'w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.625rem)] md:w-[calc(33.333%-0.84rem)] lg:w-[calc(25%-0.94rem)]');
 
 const everyone = computed(() => (departments.value || []).flatMap((d, k) => d.members.map((m) => ({ ...m, dept: d.name, _lvl: m.level || k + 1 }))));
 // Pyramid: one centred row per level. Members without a level take their department's position.
@@ -31,7 +31,9 @@ const rows = computed(() => {
     for (const m of everyone.value) map.set(m._lvl, [...(map.get(m._lvl) || []), m]);
     return [...map.entries()].sort((a, b) => a[0] - b[0]).map(([, list]) => list);
 });
-const pyramidWidth = (i) => ['w-56 sm:w-64', 'w-48 sm:w-56', 'w-40 sm:w-48'][Math.min(i, 2)];
+// Top two rows: full cards, shrinking. Lower rows: compact round avatars so the base stays tidy even with many people.
+const pyramidWidth = (i) => ['w-60 sm:w-72', 'w-48 sm:w-56', 'w-36 sm:w-40'][Math.min(i, 2)];
+const pyramidLayout = (i) => (i >= 2 || layout.value === 'minimal' ? 'circle' : layout.value);
 
 onMounted(async () => (departments.value = (await api.get('/team')).data));
 </script>
@@ -46,9 +48,9 @@ onMounted(async () => (departments.value = (await api.get('/team')).data));
         <div v-else-if="template === 'pyramid'" class="space-y-12">
             <div v-for="(row, i) in rows" :key="i" class="relative">
                 <span v-if="i" class="absolute -top-8 left-1/2 h-6 border-l border-dashed border-line"></span>
-                <div class="flex flex-wrap justify-center gap-5">
+                <div :class="['flex flex-wrap justify-center', i >= 2 ? 'gap-x-4 gap-y-8' : 'gap-5']">
                     <div v-for="(m, k) in row" :key="m.id" :class="pyramidWidth(i)" v-reveal="k * 60">
-                        <TeamCard :member="m" :layout="layout === 'minimal' ? 'circle' : layout" />
+                        <TeamCard :member="m" :layout="pyramidLayout(i)" />
                     </div>
                 </div>
             </div>
@@ -80,13 +82,13 @@ onMounted(async () => (departments.value = (await api.get('/team')).data));
         <!-- GROUPED (default) -->
         <div v-else class="space-y-16">
             <div v-for="d in departments" :key="d.id">
-                <div class="mb-8 flex items-center gap-5" v-reveal>
+                <div class="mb-8 flex items-center justify-center gap-5" v-reveal>
                     <h2 class="text-2xl sm:text-3xl">{{ d.name }}</h2>
                     <span class="h-px flex-1 bg-line"></span>
                     <span class="text-sm text-muted">{{ d.members.length }}</span>
                 </div>
                 <div :class="gridFor()">
-                    <div v-for="(m, i) in d.members" :key="m.id" v-reveal="(i % 4) * 70"><TeamCard :member="m" :layout="layout" /></div>
+                    <div v-for="(m, i) in d.members" :key="m.id" :class="itemFor()" v-reveal="(i % 4) * 70"><TeamCard :member="m" :layout="layout" /></div>
                 </div>
             </div>
         </div>

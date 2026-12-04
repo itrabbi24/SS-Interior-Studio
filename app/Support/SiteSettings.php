@@ -122,7 +122,7 @@ class SiteSettings
                 'dark_bg' => '#0e1716',           // page background in dark mode
                 'heading_font' => 'classic',       // modern (Inter Tight + serif italics) | serif (Instrument Serif) | classic (Fraunces)
                 'default_theme' => 'system',      // system | light | dark
-                'team_layout' => 'cards',         // card style: cards | overlay | grid | circle | minimal
+                'team_layout' => 'spotlight',     // card style: spotlight | cards | overlay | grid | circle | minimal
                 'team_template' => 'grouped',     // page arrangement: grouped (by department) | pyramid (by level) | table (flat list)
                 'portfolio_layout' => 'masonry',  // masonry | grid
                 'show_testimonials' => true,

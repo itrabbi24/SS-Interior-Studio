@@ -6,8 +6,27 @@ const initials = computed(() => props.member.name.split(/\s+/).filter((w) => /^[
 </script>
 
 <template>
-    <!-- cards (v3 default look): portrait photo, clean info panel below -->
-    <article v-if="layout === 'cards'" class="group overflow-hidden rounded-2xl border border-line bg-surface transition hover:-translate-y-1 hover:shadow-xl">
+    <!-- spotlight (v5 default): full photo, frosted name panel, qualifications slide up on hover -->
+    <article v-if="layout === 'spotlight'" class="group relative overflow-hidden rounded-[1.75rem] bg-surface-2 shadow-sm transition duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-brand/20">
+        <div class="relative aspect-[4/5]">
+            <img v-if="member.photo_url" :src="member.photo_url" :alt="member.name" loading="lazy" class="size-full object-cover object-top transition duration-[1.2s] group-hover:scale-105" />
+            <div v-else class="grid size-full place-items-center bg-gradient-to-br from-brand/30 via-surface-2 to-gold/25">
+                <span class="grid size-20 place-items-center rounded-full border border-white/40 bg-white/20 font-display text-2xl text-ink backdrop-blur">{{ initials }}</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-transparent opacity-0 transition duration-500 group-hover:opacity-100"></div>
+            <span class="absolute top-3 right-3 h-1 w-6 rounded-full bg-gold transition-all duration-500 group-hover:w-10"></span>
+        </div>
+        <div class="absolute inset-x-2.5 bottom-2.5 rounded-2xl border border-white/30 bg-white/75 p-3.5 text-neutral-900 backdrop-blur-md transition duration-500 dark:border-white/10 dark:bg-black/55 dark:text-white sm:inset-x-3 sm:bottom-3">
+            <h3 class="text-[15px] leading-snug sm:text-base">{{ member.name }}</h3>
+            <p class="text-xs font-medium text-brand dark:text-gold">{{ member.designation }}</p>
+            <div v-if="member.qualifications?.length" class="grid grid-rows-[0fr] opacity-0 transition-all duration-500 group-hover:grid-rows-[1fr] group-hover:opacity-100">
+                <p class="overflow-hidden text-[11px] leading-relaxed text-neutral-600 dark:text-white/70"><span class="block pt-1.5">{{ member.qualifications.join(' · ') }}</span></p>
+            </div>
+        </div>
+    </article>
+
+    <!-- cards (v3 look): portrait photo, clean info panel below -->
+    <article v-else-if="layout === 'cards'" class="group overflow-hidden rounded-2xl border border-line bg-surface transition hover:-translate-y-1 hover:shadow-xl">
         <div class="relative aspect-[4/5] overflow-hidden bg-surface-2">
             <img v-if="member.photo_url" :src="member.photo_url" :alt="member.name" loading="lazy" class="size-full object-cover object-top transition duration-700 group-hover:scale-[1.03]" />
             <div v-else class="grid size-full place-items-center bg-gradient-to-br from-brand/20 to-gold/15">
