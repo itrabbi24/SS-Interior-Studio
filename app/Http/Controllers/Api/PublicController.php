@@ -9,6 +9,7 @@ use App\Models\Post;
 use App\Models\PostCategory;
 use App\Models\Project;
 use App\Models\ProjectCategory;
+use App\Models\ProjectImage;
 use App\Models\Service;
 use App\Models\TeamDepartment;
 use App\Models\TeamMember;
@@ -31,6 +32,9 @@ class PublicController extends Controller
     {
         return [
             'slides' => HeroSlide::where('is_active', true)->orderBy('sort_order')->get(),
+            // Photo strip: recent gallery photos from published projects.
+            'gallery' => ProjectImage::whereIn('project_id', Project::published()->select('id'))
+                ->latest('id')->limit(12)->get(['id', 'path', 'project_id']),
             'services' => Service::where('is_active', true)->orderBy('sort_order')->take(6)->get(),
             'projects' => Project::published()->with('category:id,name,slug')
                 ->orderByDesc('is_featured')->orderBy('sort_order')->latest('id')->take(8)->get(),

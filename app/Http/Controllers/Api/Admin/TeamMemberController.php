@@ -29,6 +29,7 @@ class TeamMemberController extends CrudController
             'qualifications.*' => 'string|max:200',
             'photo' => 'nullable|string|max:255',
             'socials' => 'nullable|array',
+            'level' => 'nullable|integer|min:1|max:9',
             'is_featured' => 'boolean',
             'is_active' => 'boolean',
         ];

@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
-import { ArrowRight, ArrowUpRight, Check, Star, Sparkles } from 'lucide-vue-next';
+import { ArrowRight, ArrowUpRight, Check, Star, Sparkles, Plus } from 'lucide-vue-next';
 import api from '@/lib/api';
 import { useSite } from '@/stores/site';
 import { useSeo } from '@/lib/seo';
@@ -31,6 +31,15 @@ const heroImages = computed(() => {
     const list = [...data.value.slides.map((s) => s.image_url), ...data.value.projects.map((p) => p.cover_url)];
     return [...new Set(list.filter(Boolean))].slice(0, 5);
 });
+// Section order / visibility from CMS. Keys missing from a saved list (newly added sections) go to the end, enabled.
+const ALL = ['about', 'services', 'why', 'projects', 'process', 'stats', 'gallery', 'testimonials', 'team', 'faq', 'blog'];
+const sections = computed(() => {
+    const saved = home.value.sections || [];
+    return [...saved, ...ALL.filter((k) => !saved.some((s) => s.key === k)).map((key) => ({ key, enabled: true }))];
+});
+const on = (key) => sections.value.find((s) => s.key === key)?.enabled !== false;
+const ord = (key) => ({ order: sections.value.findIndex((s) => s.key === key) });
+
 const current = ref(0);
 let timer;
 onMounted(async () => {
@@ -102,8 +111,10 @@ onBeforeUnmount(() => clearInterval(timer));
         </div>
     </div>
 
+    <!-- Sections below are ordered / hidden from Admin -> Settings -> Home -> Page sections (CSS order on a flex column). -->
+    <div class="flex flex-col">
     <!-- ABOUT -->
-    <section class="container-x grid items-center gap-14 py-24 lg:grid-cols-2">
+    <section v-if="on('about')" :style="ord('about')" class="container-x grid items-center gap-14 py-24 lg:grid-cols-2">
         <div class="relative">
             <div class="aspect-[5/6] max-w-md overflow-hidden rounded-t-[999px] rounded-b-2xl bg-surface-2" v-reveal:img>
                 <img v-if="home.about_image_url || data?.projects[1]" :src="home.about_image_url || data.projects[1].cover_url" alt="Our studio's work" loading="lazy" class="size-full object-cover" />
@@ -126,7 +137,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- SERVICES -->
-    <section class="relative bg-surface py-24">
+    <section v-if="on('services')" :style="ord('services')" class="relative bg-surface py-24">
         <div class="container-x">
             <SectionHeading eyebrow="What we do" title="Services shaped around *you*" center text="From a single bedroom to a full office floor — one team designs it, builds it and hands you the keys." />
             <div v-if="data" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -144,7 +155,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- PROJECTS: bento -->
-    <section class="container-x py-24">
+    <section v-if="on('projects')" :style="ord('projects')" class="container-x py-24">
         <SectionHeading eyebrow="Portfolio" title="Spaces we’ve *brought to life*">
             <RouterLink to="/portfolio" class="btn-ghost shrink-0">View all projects <ArrowRight class="size-4" /></RouterLink>
         </SectionHeading>
@@ -166,7 +177,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- PROCESS: dark green band -->
-    <section class="relative overflow-hidden bg-night py-24 text-white">
+    <section v-if="on('process')" :style="ord('process')" class="relative overflow-hidden bg-night py-24 text-white">
         <img src="/images/stock/interior-3.webp" alt="" loading="lazy" class="pointer-events-none absolute inset-0 size-full object-cover opacity-[0.12]" />
         <Illustration name="arch" class="pointer-events-none absolute -right-10 -bottom-10 w-80 text-white/10" />
         <div class="container-x relative">
@@ -186,9 +197,9 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- STATS -->
-    <section class="container-x -mt-px py-20">
+    <section v-if="on('stats')" :style="ord('stats')" class="container-x py-20">
         <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div v-for="(s, k) in home.stats" :key="s.label" class="rounded-3xl border border-line bg-surface p-7 text-center" v-reveal="k * 80">
+            <div v-for="(s, k) in home.stats" :key="s.label" class="lift rounded-3xl border border-line bg-surface p-7 text-center" v-reveal="k * 80">
                 <p class="font-display text-4xl text-brand sm:text-5xl"><Counter :value="s.value" /></p>
                 <p class="mt-2 text-sm text-muted">{{ s.label }}</p>
             </div>
@@ -196,10 +207,10 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- TESTIMONIALS -->
-    <section v-if="appearance.show_testimonials && data?.testimonials.length" class="container-x pb-20">
+    <section v-if="on('testimonials') && appearance.show_testimonials && data?.testimonials.length" :style="ord('testimonials')" class="container-x py-20">
         <SectionHeading eyebrow="Testimonials" title="Kind words from *clients*" center />
         <div class="grid gap-5 md:grid-cols-3">
-            <figure v-for="t in data.testimonials.slice(0, 3)" :key="t.id" class="flex flex-col rounded-3xl border border-line bg-surface p-7">
+            <figure v-for="t in data.testimonials.slice(0, 3)" :key="t.id" class="lift flex flex-col rounded-3xl border border-line bg-surface p-7">
                 <div class="flex text-gold"><Star v-for="n in t.rating" :key="n" class="size-4 fill-current" /></div>
                 <blockquote class="mt-4 flex-1 font-display text-lg leading-relaxed">“{{ t.quote }}”</blockquote>
                 <figcaption class="mt-6 flex items-center gap-3">
@@ -211,7 +222,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- TEAM -->
-    <section v-if="data?.team.length" class="container-x pb-20">
+    <section v-if="on('team') && data?.team.length" :style="ord('team')" class="container-x py-20">
         <SectionHeading eyebrow="Our people" title="The hands behind the *work*">
             <RouterLink to="/team" class="btn-ghost shrink-0">Full team <ArrowRight class="size-4" /></RouterLink>
         </SectionHeading>
@@ -223,7 +234,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- JOURNAL -->
-    <section v-if="appearance.show_blog_on_home && data?.posts.length" class="container-x pb-4">
+    <section v-if="on('blog') && appearance.show_blog_on_home && data?.posts.length" :style="ord('blog')" class="container-x py-20">
         <SectionHeading eyebrow="Journal" title="Ideas for your *next room*">
             <RouterLink to="/blog" class="btn-ghost shrink-0">All articles <ArrowRight class="size-4" /></RouterLink>
         </SectionHeading>
@@ -231,6 +242,58 @@ onBeforeUnmount(() => clearInterval(timer));
             <div v-for="(p, k) in data.posts" :key="p.id" v-reveal="k * 80"><PostCard :post="p" /></div>
         </div>
     </section>
+
+    <!-- WHY CHOOSE US (new) -->
+    <section v-if="on('why') && home.why_items?.length" :style="ord('why')" class="container-x py-24">
+        <div class="grid gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-4">
+                <div class="lg:sticky lg:top-32">
+                    <SectionHeading eyebrow="Why us" :title="home.why_title" class="!mb-6" />
+                    <p class="text-muted">Interior work is a big decision. Here is what you can count on when you work with us.</p>
+                    <Illustration name="chair" class="mt-8 hidden w-48 text-brand/60 lg:block" />
+                </div>
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2 lg:col-span-8">
+                <div v-for="(w, k) in home.why_items" :key="k" class="group lift rounded-3xl border border-line bg-surface p-6 hover:border-gold/50" v-reveal="(k % 2) * 90">
+                    <span class="grid size-12 place-items-center rounded-2xl bg-brand text-white transition group-hover:rotate-6 [&>svg]:size-5"><Icon :name="w.icon" /></span>
+                    <h3 class="mt-5 text-xl">{{ w.title }}</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-muted">{{ w.text }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHOTO GALLERY STRIP (new) — recent project photos, scrolls gently -->
+    <section v-if="on('gallery') && data?.gallery?.length" :style="ord('gallery')" class="overflow-hidden py-20">
+        <div class="container-x"><SectionHeading eyebrow="From our sites" title="A closer look at the *details*" center /></div>
+        <div class="marquee flex w-max gap-4" style="--marquee-speed: 80s">
+            <RouterLink v-for="(g, k) in [...data.gallery, ...data.gallery]" :key="k" to="/portfolio"
+                        :class="['shrink-0 overflow-hidden rounded-2xl bg-surface-2', k % 2 ? 'h-56 w-44 sm:h-72 sm:w-56' : 'h-56 w-72 sm:h-72 sm:w-96']">
+                <img :src="g.url" alt="Project detail" loading="lazy" class="size-full object-cover transition duration-700 hover:scale-105" />
+            </RouterLink>
+        </div>
+    </section>
+
+    <!-- FAQ (new) -->
+    <section v-if="on('faq') && home.faq?.length" :style="ord('faq')" class="bg-surface py-24">
+        <div class="container-x grid gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+                <SectionHeading eyebrow="FAQ" title="Questions we *often hear*" class="!mb-6" />
+                <p class="text-muted">Can’t find your answer? Call us or send a message — we usually reply within a working day.</p>
+                <RouterLink to="/contact-us" class="btn-brand mt-8">Ask a question <ArrowRight class="size-4" /></RouterLink>
+            </div>
+            <div class="divide-y divide-line rounded-3xl border border-line bg-paper lg:col-span-7">
+                <details v-for="(f, k) in home.faq" :key="k" class="group px-6 py-5" :open="k === 0">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg">
+                        {{ f.q }}
+                        <span class="grid size-8 shrink-0 place-items-center rounded-full border border-line text-gold transition group-open:rotate-45 group-open:bg-gold group-open:text-white"><Plus class="size-4" /></span>
+                    </summary>
+                    <p class="mt-3 text-sm leading-relaxed text-muted">{{ f.a }}</p>
+                </details>
+            </div>
+        </div>
+    </section>
+    </div>
 
     <CtaBand />
 </template>

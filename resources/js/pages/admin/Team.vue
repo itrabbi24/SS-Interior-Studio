@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from 'vue';
 import draggable from 'vuedraggable';
 import { toast } from 'vue-sonner';
-import { Plus, Pencil, Trash2, GripVertical, Star, Palette, FolderPlus } from 'lucide-vue-next';
+import { Plus, Pencil, Trash2, GripVertical, Star, Palette, FolderPlus, ChevronUp, ChevronDown, LayoutGrid, Triangle, Table } from 'lucide-vue-next';
 import api from '@/lib/api';
 import { useCrud } from '@/lib/crud';
 import { useSite } from '@/stores/site';
@@ -20,10 +20,18 @@ const site = useSite();
 const form = ref(null);
 const deptForm = ref(null);
 const layout = ref('cards');
+const template = ref('grouped');
+const TEMPLATES = [
+    { v: 'grouped', label: 'By department', hint: 'A section per department', icon: LayoutGrid },
+    { v: 'pyramid', label: 'Pyramid', hint: 'Rows by level - leaders on top', icon: Triangle },
+    { v: 'table', label: 'Flat table', hint: 'Simple list of everyone', icon: Table },
+];
 
 onMounted(async () => {
     await Promise.all([members.load(), depts.load()]);
-    layout.value = (await api.get('/admin/settings')).data.appearance.team_layout;
+    const ap = (await api.get('/admin/settings')).data.appearance;
+    layout.value = ap.team_layout;
+    template.value = ap.team_template || 'grouped';
 });
 
 // Members grouped per department, each list draggable; dropping into another group moves the member.
@@ -46,7 +54,7 @@ function setList(group, list) {
 
 const edit = (m, deptId = null) => (form.value = m
     ? { ...m, qualifications: [...(m.qualifications || [])] }
-    : { name: '', designation: '', bio: '', qualifications: [], photo: null, team_department_id: deptId ?? depts.items.value[0]?.id ?? null, is_active: true, is_featured: false });
+    : { name: '', designation: '', bio: '', qualifications: [], photo: null, level: null, team_department_id: deptId ?? depts.items.value[0]?.id ?? null, is_active: true, is_featured: false });
 async function submit() {
     const payload = { ...form.value };
     delete payload.department;
@@ -71,6 +79,21 @@ async function saveLayout(v) {
     site.settings.appearance.team_layout = v;
     toast.success('Team design updated on the website');
 }
+async function saveTemplate(v) {
+    template.value = v;
+    await api.put('/admin/settings/appearance', { values: { team_template: v } });
+    site.settings.appearance.team_template = v;
+    toast.success('Team page arrangement updated');
+}
+// Move a department up/down (department order = section order and default pyramid level).
+async function moveDept(d, dir) {
+    const list = [...depts.items.value];
+    const i = list.indexOf(d), j = i + dir;
+    if (j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    depts.items.value = list;
+    await depts.reorder(list);
+}
 const sample = { name: 'Tasmia Jaman', designation: 'Principal Architect', qualifications: ['B.Arch'], photo_url: null };
 </script>
 
@@ -81,9 +104,22 @@ const sample = { name: 'Tasmia Jaman', designation: 'Principal Architect', quali
             <button class="btn-brand" @click="edit()"><Plus class="size-4" /> Add member</button>
         </PageHeader>
 
+        <!-- Page arrangement -->
+        <section class="card mb-4 p-5">
+            <div class="mb-4 flex items-center gap-2"><LayoutGrid class="size-4 text-brand" /><h2 class="text-lg">Team page arrangement</h2></div>
+            <div class="grid gap-3 sm:grid-cols-3">
+                <button v-for="t in TEMPLATES" :key="t.v" type="button" @click="saveTemplate(t.v)"
+                        :class="['flex items-center gap-3 rounded-xl border-2 p-4 text-left transition', template === t.v ? 'border-brand bg-brand/5' : 'border-line hover:border-muted']">
+                    <component :is="t.icon" class="size-6 text-brand" />
+                    <span><span class="block text-sm font-semibold">{{ t.label }}</span><span class="text-xs text-muted">{{ t.hint }}</span></span>
+                </button>
+            </div>
+            <p v-if="template === 'pyramid'" class="mt-3 text-xs text-muted">Tip: set each member's <b>Level</b> (1 = top row). Members without a level use their department's position.</p>
+        </section>
+
         <!-- Design switcher -->
         <section class="card mb-8 p-5">
-            <div class="mb-4 flex items-center gap-2"><Palette class="size-4 text-brand" /><h2 class="text-lg">Team page design</h2><span class="text-xs text-muted">— applies instantly to the website</span></div>
+            <div class="mb-4 flex items-center gap-2"><Palette class="size-4 text-brand" /><h2 class="text-lg">Card style</h2><span class="text-xs text-muted">— applies instantly to the website</span></div>
             <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 <button v-for="v in ['cards', 'overlay', 'grid', 'circle', 'minimal']" :key="v" type="button" @click="saveLayout(v)"
                         :class="['overflow-hidden rounded-xl border-2 p-3 text-left transition', layout === v ? 'border-brand' : 'border-line hover:border-muted']">
@@ -101,6 +137,8 @@ const sample = { name: 'Tasmia Jaman', designation: 'Principal Architect', quali
                     <span v-if="g.dept.id && !g.dept.is_active" class="rounded-full bg-surface-2 px-2 text-xs text-muted">Hidden</span>
                     <span class="flex-1"></span>
                     <template v-if="g.dept.id">
+                        <button class="grid size-8 place-items-center rounded-lg hover:bg-surface-2" @click="moveDept(g.dept, -1)" aria-label="Move department up"><ChevronUp class="size-4" /></button>
+                        <button class="grid size-8 place-items-center rounded-lg hover:bg-surface-2" @click="moveDept(g.dept, 1)" aria-label="Move department down"><ChevronDown class="size-4" /></button>
                         <button class="grid size-8 place-items-center rounded-lg hover:bg-surface-2" @click="edit(null, g.dept.id)" aria-label="Add member here"><Plus class="size-4" /></button>
                         <button class="grid size-8 place-items-center rounded-lg hover:bg-surface-2" @click="deptForm = { ...g.dept }" aria-label="Edit department"><Pencil class="size-4" /></button>
                         <button class="grid size-8 place-items-center rounded-lg text-red-500 hover:bg-red-500/10" @click="removeDept(g.dept)" aria-label="Delete department"><Trash2 class="size-4" /></button>
@@ -117,6 +155,7 @@ const sample = { name: 'Tasmia Jaman', designation: 'Principal Architect', quali
                                 <p class="flex items-center gap-1 truncate text-sm font-semibold">{{ m.name }} <Star v-if="m.is_featured" class="size-3 shrink-0 fill-gold text-gold" /></p>
                                 <p class="truncate text-xs text-muted">{{ m.designation }}</p>
                             </div>
+                            <span v-if="m.level" class="rounded bg-brand/10 px-1.5 text-[10px] font-semibold text-brand">L{{ m.level }}</span>
                             <span v-if="!m.is_active" class="text-[10px] text-muted uppercase">Hidden</span>
                             <button class="grid size-8 place-items-center rounded-lg hover:bg-surface-2" @click="edit(m)" aria-label="Edit"><Pencil class="size-4" /></button>
                             <button class="grid size-8 place-items-center rounded-lg text-red-500 hover:bg-red-500/10" @click="members.remove(m, m.name)" aria-label="Delete"><Trash2 class="size-4" /></button>
@@ -132,6 +171,7 @@ const sample = { name: 'Tasmia Jaman', designation: 'Principal Architect', quali
                 <div><label class="field-label">Name *</label><input v-model="form.name" class="input" required /></div>
                 <div><label class="field-label">Designation</label><input v-model="form.designation" class="input" placeholder="e.g. Senior Architect" /></div>
                 <div><label class="field-label">Department</label><select v-model="form.team_department_id" class="input"><option :value="null">— None —</option><option v-for="d in depts.items.value" :key="d.id" :value="d.id">{{ d.name }}</option></select></div>
+                <div><label class="field-label">Level (for pyramid layout)</label><select v-model="form.level" class="input"><option :value="null">Auto - by department</option><option v-for="n in 6" :key="n" :value="n">Level {{ n }}{{ n === 1 ? ' (top)' : '' }}</option></select></div>
                 <ListInput v-model="form.qualifications" label="Qualifications / credentials" placeholder="e.g. B.Arch (BUET)" />
                 <div><label class="field-label">Short bio</label><textarea v-model="form.bio" class="input" rows="3"></textarea></div>
                 <Toggle v-model="form.is_featured" label="Featured" hint="Show on the home page team section" />

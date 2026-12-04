@@ -43,14 +43,14 @@ const top = () => scrollTo({ top: 0, behavior: 'smooth' });
                     <p class="mb-4 text-[11px] tracking-[0.22em] text-white/40 uppercase">Index</p>
                     <ul class="space-y-2">
                         <li v-for="[to, l] in [['/portfolio','Work'],['/services','Services'],['/team','Studio'],['/blog','Journal'],['/contact-us','Contact']]" :key="to">
-                            <RouterLink :to="to" class="text-white/80 transition hover:text-white hover:underline hover:underline-offset-4">{{ l }}</RouterLink>
+                            <RouterLink :to="to" class="link-slide text-white/80 transition hover:text-white">{{ l }}</RouterLink>
                         </li>
                     </ul>
                 </div>
                 <div class="lg:col-span-3">
                     <p class="mb-4 text-[11px] tracking-[0.22em] text-white/40 uppercase">Services</p>
                     <ul class="space-y-2">
-                        <li v-for="sv in site.services" :key="sv.id"><RouterLink :to="`/services/${sv.slug}`" class="text-white/80 transition hover:text-white">{{ sv.title }}</RouterLink></li>
+                        <li v-for="sv in site.services" :key="sv.id"><RouterLink :to="`/services/${sv.slug}`" class="link-slide text-white/80 transition hover:text-white">{{ sv.title }}</RouterLink></li>
                     </ul>
                 </div>
                 <div class="lg:col-span-3">

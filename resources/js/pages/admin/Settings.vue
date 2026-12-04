@@ -1,7 +1,8 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { toast } from 'vue-sonner';
-import { Plus, Trash2, Loader2 } from 'lucide-vue-next';
+import { Plus, Trash2, Loader2, GripVertical } from 'lucide-vue-next';
+import draggable from 'vuedraggable';
 import api from '@/lib/api';
 import { useSite } from '@/stores/site';
 import { useTheme, applyAppearance } from '@/lib/theme';
@@ -109,7 +110,18 @@ const del = (arr, i) => arr.splice(i, 1);
             </template>
 
             <template v-else-if="tab === 'home'">
-                <h3 class="text-xl">Hero</h3>
+                <h3 class="text-xl">Page sections</h3>
+                <p class="-mt-2 text-xs text-muted">Drag to change the order on the home page; switch off to hide a section. Save to apply.</p>
+                <draggable v-model="s.home.sections" item-key="key" handle=".handle" class="space-y-2">
+                    <template #item="{ element: sec }">
+                        <div class="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5">
+                            <button type="button" class="handle cursor-grab text-muted" aria-label="Drag"><GripVertical class="size-4" /></button>
+                            <span :class="['flex-1 text-sm font-medium', !sec.enabled && 'text-muted line-through']">{{ sec.label }}</span>
+                            <Toggle v-model="sec.enabled" />
+                        </div>
+                    </template>
+                </draggable>
+                <h3 class="pt-4 text-xl">Hero</h3>
                 <div><label class="field-label">Headline</label><input v-model="s.home.hero_title" class="input" /></div>
                 <div><label class="field-label">Intro text</label><textarea v-model="s.home.hero_text" rows="3" class="input"></textarea></div>
                 <p class="text-xs text-muted">Wrap a word in *stars* to show it in the italic accent font.</p>
@@ -135,6 +147,24 @@ const del = (arr, i) => arr.splice(i, 1);
                     <button class="grid size-10 shrink-0 place-items-center rounded-lg text-red-500 hover:bg-red-500/10" @click="del(s.home.process, i)" aria-label="Remove"><Trash2 class="size-4" /></button>
                 </div>
                 <button class="btn-ghost py-2" @click="add(s.home.process, { title: '', text: '' })"><Plus class="size-4" /> Add step</button>
+                <hr class="border-line" />
+                <h3 class="text-xl">Why choose us</h3>
+                <div><label class="field-label">Section title</label><input v-model="s.home.why_title" class="input" /></div>
+                <div v-for="(p, i) in s.home.why_items" :key="i" class="flex gap-2">
+                    <div class="flex-1 space-y-2">
+                        <div class="flex gap-2"><input v-model="p.icon" class="input w-36" placeholder="Icon e.g. ruler" /><input v-model="p.title" class="input" placeholder="Title" /></div>
+                        <textarea v-model="p.text" class="input" rows="2" placeholder="Short description"></textarea>
+                    </div>
+                    <button class="grid size-10 shrink-0 place-items-center rounded-lg text-red-500 hover:bg-red-500/10" @click="del(s.home.why_items, i)" aria-label="Remove"><Trash2 class="size-4" /></button>
+                </div>
+                <button class="btn-ghost py-2" @click="add(s.home.why_items, { icon: 'sparkles', title: '', text: '' })"><Plus class="size-4" /> Add reason</button>
+                <hr class="border-line" />
+                <h3 class="text-xl">FAQ</h3>
+                <div v-for="(p, i) in s.home.faq" :key="i" class="flex gap-2">
+                    <div class="flex-1 space-y-2"><input v-model="p.q" class="input" placeholder="Question" /><textarea v-model="p.a" class="input" rows="2" placeholder="Answer"></textarea></div>
+                    <button class="grid size-10 shrink-0 place-items-center rounded-lg text-red-500 hover:bg-red-500/10" @click="del(s.home.faq, i)" aria-label="Remove"><Trash2 class="size-4" /></button>
+                </div>
+                <button class="btn-ghost py-2" @click="add(s.home.faq, { q: '', a: '' })"><Plus class="size-4" /> Add question</button>
                 <hr class="border-line" />
                 <h3 class="text-xl">Call-to-action band</h3>
                 <div><label class="field-label">Title</label><input v-model="s.home.cta_title" class="input" /></div>

@@ -22,7 +22,8 @@ api.interceptors.response.use(
         } else if (status === 429) {
             toast.error('Too many attempts — please wait a minute and try again.');
         } else if (status !== 404 && !error.config?.silent) {
-            toast.error(error.response?.data?.message || 'Something went wrong. Please try again.');
+            const ref = error.response?.data?.ref; // server error reference (Admin -> Error log)
+            toast.error(error.response?.data?.message || 'Something went wrong. Please try again.', ref ? { description: `Reference: ${ref}` } : undefined);
         }
         return Promise.reject(error);
     },

@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
-    LayoutDashboard, Images, Briefcase, FolderKanban, Tags, Users, Newspaper, MessageSquareQuote, Inbox, Settings,
+    LayoutDashboard, Bug, Images, Briefcase, FolderKanban, Tags, Users, Newspaper, MessageSquareQuote, Inbox, Settings,
     LogOut, Menu, X, ExternalLink, UserCog, GalleryHorizontal,
 } from 'lucide-vue-next';
 import { useAuth } from '@/stores/auth';
@@ -23,7 +23,7 @@ const groups = [
         ['/admin/team', 'Team', Users], ['/admin/testimonials', 'Testimonials', MessageSquareQuote],
     ]],
     ['Journal', [['/admin/posts', 'Articles', Newspaper], ['/admin/post-categories', 'Categories', Tags]]],
-    ['Studio', [['/admin/messages', 'Messages', Inbox], ['/admin/settings', 'Site Settings', Settings], ['/admin/profile', 'My Account', UserCog]]],
+    ['Studio', [['/admin/messages', 'Messages', Inbox], ['/admin/settings', 'Site Settings', Settings], ['/admin/error-logs', 'Error log', Bug], ['/admin/profile', 'My Account', UserCog]]],
 ];
 const active = (to) => (to === '/admin' ? route.path === '/admin' : route.path.startsWith(to));
 

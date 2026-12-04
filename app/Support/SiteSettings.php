@@ -84,6 +84,36 @@ class SiteSettings
                 'cta_title' => 'Got a space? Let’s *talk* about it.',
                 'cta_text' => 'Free first consultation — at our studio or on your site.',
                 'cta_image' => null,
+                // Home page blocks: order + on/off, managed in Admin -> Settings -> Home.
+                'sections' => [
+                    ['key' => 'about', 'label' => 'About the studio', 'enabled' => true],
+                    ['key' => 'services', 'label' => 'Services', 'enabled' => true],
+                    ['key' => 'why', 'label' => 'Why choose us', 'enabled' => true],
+                    ['key' => 'projects', 'label' => 'Projects', 'enabled' => true],
+                    ['key' => 'process', 'label' => 'How we work', 'enabled' => true],
+                    ['key' => 'stats', 'label' => 'Numbers', 'enabled' => true],
+                    ['key' => 'gallery', 'label' => 'Photo gallery strip', 'enabled' => true],
+                    ['key' => 'testimonials', 'label' => 'Testimonials', 'enabled' => true],
+                    ['key' => 'team', 'label' => 'Team', 'enabled' => true],
+                    ['key' => 'faq', 'label' => 'FAQ', 'enabled' => true],
+                    ['key' => 'blog', 'label' => 'Blog', 'enabled' => true],
+                ],
+                'why_title' => 'Why clients *choose us*',
+                'why_items' => [
+                    ['icon' => 'compass', 'title' => 'Design + build, one team', 'text' => 'No juggling contractors — our architects and craftsmen work together from day one.'],
+                    ['icon' => 'ruler', 'title' => 'Clear budget upfront', 'text' => 'Itemised quotations before work starts, so there are no surprise costs later.'],
+                    ['icon' => 'layers', 'title' => '3D before we build', 'text' => 'See your room in realistic 3D and approve every finish before anything is made.'],
+                    ['icon' => 'hammer', 'title' => 'Own workshop & crews', 'text' => 'Carpentry, paint and MEP by our own people — quality we can stand behind.'],
+                    ['icon' => 'building', 'title' => 'Daily site supervision', 'text' => 'An engineer on site every day and regular progress updates on your phone.'],
+                    ['icon' => 'sparkles', 'title' => 'After-handover support', 'text' => 'We stay reachable after the keys are handed over, for fixes and adjustments.'],
+                ],
+                'faq' => [
+                    ['q' => 'How much does an interior project cost?', 'a' => 'It depends on size, materials and scope. After a free site visit we share an itemised quotation so you can decide with clear numbers.'],
+                    ['q' => 'How long does a typical project take?', 'a' => 'A single apartment usually takes 6–10 weeks from approved design to handover; offices and restaurants depend on area and complexity.'],
+                    ['q' => 'Do you show the design before starting work?', 'a' => 'Yes. You get 2D plans and 3D views, and we start building only after you approve them.'],
+                    ['q' => 'Do you work outside Dhaka?', 'a' => 'Yes, we take projects across Bangladesh. Contact us with your location and requirements.'],
+                    ['q' => 'Is the first consultation really free?', 'a' => 'Yes — a first meeting at our studio or on your site costs nothing and carries no obligation.'],
+                ],
             ],
             'appearance' => [
                 'primary_color' => '#1f4d47',     // buttons, links, highlights
@@ -92,7 +122,8 @@ class SiteSettings
                 'dark_bg' => '#0e1716',           // page background in dark mode
                 'heading_font' => 'classic',       // modern (Inter Tight + serif italics) | serif (Instrument Serif) | classic (Fraunces)
                 'default_theme' => 'system',      // system | light | dark
-                'team_layout' => 'cards',         // cards | grid | minimal | circle
+                'team_layout' => 'cards',         // card style: cards | overlay | grid | circle | minimal
+                'team_template' => 'grouped',     // page arrangement: grouped (by department) | pyramid (by level) | table (flat list)
                 'portfolio_layout' => 'masonry',  // masonry | grid
                 'show_testimonials' => true,
                 'show_blog_on_home' => true,
