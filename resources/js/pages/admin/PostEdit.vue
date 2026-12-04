@@ -1,4 +1,5 @@
-<script setup>
+﻿<script setup>
+import DatePicker from '@/components/admin/DatePicker.vue';
 import { ref, computed, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { toast } from 'vue-sonner';
@@ -48,7 +49,7 @@ async function save() {
         <RouterLink to="/admin/posts" class="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink"><ArrowLeft class="size-4" /> All articles</RouterLink>
         <PageHeader :title="id ? 'Edit article' : 'New article'">
             <a v-if="id && form.slug" :href="`/blog/${form.slug}`" target="_blank" class="btn-ghost"><ExternalLink class="size-4" /> View</a>
-            <button class="btn-brand" :disabled="saving" @click="save">{{ saving ? 'Saving…' : 'Save article' }}</button>
+            <button class="btn-brand" :disabled="saving" @click="save">{{ saving ? 'Savingâ€¦' : 'Save article' }}</button>
         </PageHeader>
         <div class="grid gap-6 xl:grid-cols-3">
             <section class="card space-y-4 p-6 xl:col-span-2">
@@ -59,13 +60,13 @@ async function save() {
             <aside class="space-y-5">
                 <section class="card space-y-4 p-6">
                     <Toggle v-model="form.is_published" label="Published" />
-                    <div><label class="field-label">Publish date</label><input v-model="form.published_at" type="datetime-local" class="input" /></div>
-                    <div><label class="field-label">Category</label><select v-model="form.post_category_id" class="input"><option :value="null">— None —</option><option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option></select></div>
+                    <div><label class="field-label">Publish date</label><!-- was: <input type="datetime-local"> --><DatePicker v-model="form.published_at" time /></div>
+                    <div><label class="field-label">Category</label><select v-model="form.post_category_id" class="input"><option :value="null">â€” None â€”</option><option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option></select></div>
                     <ImageField v-model="form.cover_image" :url="form.cover_url" label="Cover image" folder="posts" />
                     <ListInput v-model="form.tags" label="Tags" />
                     <div><label class="field-label">URL slug</label><input v-model="form.slug" class="input" placeholder="auto from title" /></div>
                 </section>
-                <SeoFields :form="form" :fallback-title="form.title" :fallback-desc="form.excerpt" :path="`/blog/${form.slug || '…'}`" />
+                <SeoFields :form="form" :fallback-title="form.title" :fallback-desc="form.excerpt" :path="`/blog/${form.slug || 'â€¦'}`" />
             </aside>
         </div>
     </div>
