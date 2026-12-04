@@ -3,6 +3,8 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { useSite } from '@/stores/site';
 import SiteHeader from './SiteHeader.vue';
 import SiteFooter from './SiteFooter.vue';
+import PageSkeleton from './PageSkeleton.vue';
+import { routing } from '@/lib/loading';
 import { MessageCircle, ArrowUp } from 'lucide-vue-next';
 
 const site = useSite();
@@ -19,11 +21,14 @@ onUnmounted(() => removeEventListener('scroll', onScroll));
     <div class="scroll-progress" :style="{ transform: `scaleX(${progress})` }" aria-hidden="true"></div>
     <SiteHeader />
     <main id="main" class="min-h-[60vh]">
+        <PageSkeleton v-if="routing" />
+        <div v-show="!routing">
         <RouterView v-slot="{ Component, route }">
             <Transition name="page" mode="out-in">
                 <component :is="Component" :key="route.path" />
             </Transition>
         </RouterView>
+        </div>
     </main>
     <SiteFooter />
     <a v-if="site.whatsappLink" :href="site.whatsappLink" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"

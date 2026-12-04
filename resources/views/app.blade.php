@@ -45,6 +45,7 @@
     @endif
 </head>
 <body class="bg-paper text-ink antialiased">
+    @include('partials.loader')
     <div id="app"></div>
     <noscript>
         <h1>{{ $meta['title'] }}</h1>

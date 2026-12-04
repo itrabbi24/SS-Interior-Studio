@@ -6,6 +6,8 @@ import {
     LogOut, Menu, X, ExternalLink, UserCog, GalleryHorizontal,
 } from 'lucide-vue-next';
 import { useAuth } from '@/stores/auth';
+import { pageBusy, startPage } from '@/lib/loading';
+import AdminPageSkeleton from './AdminPageSkeleton.vue';
 import { confirmAction } from '@/lib/confirm';
 import ThemeToggle from '@/components/site/ThemeToggle.vue';
 
@@ -14,6 +16,8 @@ const route = useRoute();
 const router = useRouter();
 const open = ref(false);
 watch(() => route.fullPath, () => (open.value = false));
+// Skeleton until the new page's first data arrives (slow internet).
+watch(() => route.path, () => startPage(), { immediate: true });
 
 const groups = [
     ['', [['/admin', 'Dashboard', LayoutDashboard]]],
@@ -72,9 +76,12 @@ async function logout() {
         </header>
 
         <main class="p-4 sm:p-8">
+            <AdminPageSkeleton v-if="pageBusy" />
+            <div v-show="!pageBusy">
             <RouterView v-slot="{ Component, route: r }">
                 <Transition name="page" mode="out-in"><component :is="Component" :key="r.fullPath" /></Transition>
             </RouterView>
+            </div>
         </main>
     </div>
 </template>

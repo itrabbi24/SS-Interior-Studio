@@ -1,3 +1,4 @@
+import { routing } from './lib/loading';
 import { createRouter, createWebHistory } from 'vue-router';
 import { useAuth } from '@/stores/auth';
 import SiteLayout from '@/components/site/SiteLayout.vue';
@@ -61,6 +62,9 @@ const router = createRouter({
     },
 });
 
+// Lazy page chunks download after beforeEach and before afterEach - flag that window for skeletons.
+router.beforeEach((to, from) => { if (to.path !== from.path) routing.value = true; });
+
 router.beforeEach(async (to) => {
     if (!to.matched.some((r) => r.meta.auth || r.meta.guest)) return true;
     const auth = useAuth();
@@ -70,8 +74,13 @@ router.beforeEach(async (to) => {
     return true;
 });
 
+// While a lazy page chunk downloads (slow internet) the layouts show a skeleton (lib/loading.js).
+router.afterEach(() => { routing.value = false; });
+router.onError(() => { routing.value = false; });
+
 // A new deploy can invalidate lazy chunk names — reload once instead of showing a blank page.
 router.onError((err, to) => {
+    routing.value = false;
     if (/Failed to fetch dynamically imported module|Importing a module script failed/.test(err?.message)) {
         location.assign(to.fullPath);
     }

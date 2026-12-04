@@ -1,17 +1,21 @@
 import axios from 'axios';
 import { toast } from 'vue-sonner';
+import { trackStart, trackEnd } from './loading';
 
 const api = axios.create({ baseURL: '/api', headers: { Accept: 'application/json' } });
 
 api.interceptors.request.use((config) => {
     const token = localStorage.getItem('admin_token');
     if (token && config.url?.startsWith('/admin')) config.headers.Authorization = `Bearer ${token}`;
+    // page-load tracking for skeletons (GETs only; background/silent calls don't block the page)
+    if (config.method === 'get' && !config.silent) { config._tracked = true; trackStart(); }
     return config;
 });
 
 api.interceptors.response.use(
-    (r) => r,
+    (r) => { if (r.config._tracked) trackEnd(); return r; },
     (error) => {
+        if (error.config?._tracked) trackEnd();
         const status = error.response?.status;
         if (status === 401 && error.config?.url?.startsWith('/admin') && !error.config.url.endsWith('/login')) {
             localStorage.removeItem('admin_token');

@@ -1,1 +1,2 @@
-<template><div class="animate-pulse rounded-2xl bg-surface-2" /></template>
+<!-- Placeholder block with a soft moving shimmer (v6). Size it with classes, e.g. <Skeleton class="h-6 w-40" />. -->
+<template><div class="skeleton rounded-2xl" aria-hidden="true" /></template>
