@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import { FolderKanban, Images, Briefcase, Users, Newspaper, Inbox, Plus, ArrowRight } from 'lucide-vue-next';
+import { FolderKanban, Images, Briefcase, Users, Newspaper, Inbox, Plus, ArrowRight, BarChart3, Radio, TrendingUp, TrendingDown } from 'lucide-vue-next';
 import api from '@/lib/api';
 import { useAuth } from '@/stores/auth';
 import PageHeader from '@/components/admin/PageHeader.vue';
@@ -8,6 +8,11 @@ import PageHeader from '@/components/admin/PageHeader.vue';
 const auth = useAuth();
 const data = ref(null);
 onMounted(async () => (data.value = (await api.get('/admin/dashboard')).data));
+// Analytics summary (last 7 days) - same endpoint as Admin > Analytics
+const stats = ref(null);
+onMounted(async () => (stats.value = (await api.get('/admin/analytics', { params: { days: 7 } })).data));
+const peak = (s) => Math.max(1, ...s.map((d) => d.visitors));
+const dayName = (d) => new Date(d + 'T00:00').toLocaleDateString('en-GB', { weekday: 'short' });
 const cards = [
     ['projects', 'Projects', FolderKanban, '/admin/projects'], ['photos', 'Gallery photos', Images, '/admin/projects'],
     ['services', 'Services', Briefcase, '/admin/services'], ['team', 'Team members', Users, '/admin/team'],
@@ -34,6 +39,36 @@ const hello = () => { const h = new Date().getHours(); return h < 12 ? 'Good mor
                 <p class="text-xs text-muted">{{ label }}</p>
             </RouterLink>
         </div>
+        <!-- Visitor summary, last 7 days -->
+        <RouterLink v-if="stats" to="/admin/analytics" class="card mt-6 grid gap-6 p-6 transition hover:border-brand/40 lg:grid-cols-[1fr_1.4fr_1fr]">
+            <div>
+                <p class="flex items-center gap-2 text-sm text-muted"><BarChart3 class="size-4 text-brand" /> Visitors · last 7 days</p>
+                <p class="mt-3 font-display text-4xl">{{ stats.totals.visitors }}</p>
+                <p v-if="stats.totals.change !== null" :class="['mt-1 inline-flex items-center gap-1 text-xs font-medium', stats.totals.change >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500']">
+                    <component :is="stats.totals.change >= 0 ? TrendingUp : TrendingDown" class="size-3.5" /> {{ stats.totals.change >= 0 ? '+' : '' }}{{ stats.totals.change }}% vs previous week
+                </p>
+                <div class="mt-4 flex gap-5 text-sm">
+                    <div><p class="font-semibold">{{ stats.totals.views }}</p><p class="text-xs text-muted">page views</p></div>
+                    <div><p class="font-semibold">{{ stats.totals.today }}</p><p class="text-xs text-muted">today</p></div>
+                    <div><p class="flex items-center gap-1.5 font-semibold">{{ stats.totals.online }} <span v-if="stats.totals.online" class="size-2 animate-pulse rounded-full bg-emerald-500"></span></p><p class="text-xs text-muted">right now</p></div>
+                </div>
+            </div>
+            <div class="flex h-32 items-end gap-1.5">
+                <div v-for="d in stats.series" :key="d.date" class="flex h-full flex-1 flex-col items-center justify-end gap-1" :title="`${d.visitors} visitors · ${d.views} views`">
+                    <span class="text-[10px] tabular-nums text-muted">{{ d.visitors }}</span>
+                    <div class="w-full rounded-t-[4px] bg-brand" :style="{ height: d.visitors ? `${Math.max(3, (d.visitors / peak(stats.series)) * 80)}%` : '2px', opacity: d.visitors ? 1 : 0.25 }"></div>
+                    <span class="text-[10px] text-muted">{{ dayName(d.date) }}</span>
+                </div>
+            </div>
+            <div class="text-sm">
+                <p class="mb-2 text-xs text-muted">Top pages</p>
+                <p v-for="p in stats.pages.slice(0, 3)" :key="p.label" class="flex justify-between gap-3 border-b border-line py-1.5 last:border-0">
+                    <span class="truncate">{{ (p.title || p.label).replace(/\s*\|\s*SS Interior Studio$/, '') }}</span><span class="tabular-nums text-muted">{{ p.views }}</span>
+                </p>
+                <p v-if="!stats.pages.length" class="text-muted">No visits yet.</p>
+                <p class="mt-3 inline-flex items-center gap-1 text-brand">Full analytics <ArrowRight class="size-3.5" /></p>
+            </div>
+        </RouterLink>
         <div class="mt-8 grid gap-6 xl:grid-cols-2">
             <section class="card p-6">
                 <div class="mb-4 flex items-center justify-between"><h2 class="text-xl">Latest messages</h2><RouterLink to="/admin/messages" class="inline-flex items-center gap-1 text-sm text-brand">All <ArrowRight class="size-3.5" /></RouterLink></div>

@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { ref, computed, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import draggable from 'vuedraggable';
@@ -44,7 +44,7 @@ async function save() {
             toast.success('Project saved');
         } else {
             const { data } = await api.post('/admin/projects', payload);
-            toast.success('Project created â€” now add photos to its gallery');
+            toast.success('Project created — now add photos to its gallery');
             router.replace(`/admin/projects/${data.id}`);
         }
     } finally { saving.value = false; }
@@ -56,7 +56,7 @@ async function upload(files) {
     if (!files.length) return;
     if (!id.value) return toast.error('Save the project first, then add photos.');
     uploading.value = files.length;
-    const t = toast.loading(`Uploading ${files.length} photo(s)â€¦`);
+    const t = toast.loading(`Uploading ${files.length} photo(s)…`);
     try {
         for (let i = 0; i < files.length; i += 4) {
             const fd = new FormData();
@@ -97,7 +97,7 @@ const layouts = [['masonry', 'Masonry', Columns3], ['grid', 'Square grid', Layou
         <RouterLink to="/admin/projects" class="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink"><ArrowLeft class="size-4" /> All projects</RouterLink>
         <PageHeader :title="id ? form.title || 'Edit project' : 'New project'">
             <a v-if="id && form.slug" :href="`/portfolio/${form.slug}`" target="_blank" class="btn-ghost"><ExternalLink class="size-4" /> View live</a>
-            <button class="btn-brand" :disabled="saving" @click="save">{{ saving ? 'Savingâ€¦' : id ? 'Save changes' : 'Create project' }}</button>
+            <button class="btn-brand" :disabled="saving" @click="save">{{ saving ? 'Saving…' : id ? 'Save changes' : 'Create project' }}</button>
         </PageHeader>
 
         <div class="grid gap-6 xl:grid-cols-3">
@@ -111,13 +111,13 @@ const layouts = [['masonry', 'Masonry', Columns3], ['grid', 'Square grid', Layou
                 <!-- GALLERY -->
                 <section class="card p-6">
                     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-                        <div><h2 class="text-xl">Photo gallery <span class="text-sm text-muted">({{ images.length }})</span></h2><p class="text-xs text-muted">Drag to reorder Â· â˜… sets the cover Â· photos are auto-optimised</p></div>
+                        <div><h2 class="text-xl">Photo gallery <span class="text-sm text-muted">({{ images.length }})</span></h2><p class="text-xs text-muted">Drag to reorder · ★ sets the cover · photos are auto-optimised</p></div>
                         <button class="btn-primary" :disabled="!id || uploading" @click="fileInput.click()"><UploadCloud class="size-4" /> Add photos</button>
                     </div>
                     <div :class="['mb-5 rounded-xl border-2 border-dashed p-8 text-center text-sm transition', drag ? 'border-brand bg-brand/5' : 'border-line', !id && 'opacity-50']"
                          @dragover.prevent="drag = true" @dragleave="drag = false" @drop.prevent="drag = false; upload($event.dataTransfer.files)">
-                        <template v-if="uploading"><Loader2 class="mx-auto size-6 animate-spin text-brand" /><p class="mt-2">Uploadingâ€¦ {{ uploading }} left</p></template>
-                        <template v-else><UploadCloud class="mx-auto size-7 text-muted" /><p class="mt-2">{{ id ? 'Drop photos here â€” select many at once' : 'Create the project first, then add photos' }}</p></template>
+                        <template v-if="uploading"><Loader2 class="mx-auto size-6 animate-spin text-brand" /><p class="mt-2">Uploading… {{ uploading }} left</p></template>
+                        <template v-else><UploadCloud class="mx-auto size-7 text-muted" /><p class="mt-2">{{ id ? 'Drop photos here — select many at once' : 'Create the project first, then add photos' }}</p></template>
                     </div>
                     <input ref="fileInput" type="file" accept="image/*" multiple class="hidden" @change="upload($event.target.files); $event.target.value = ''" />
                     <draggable v-model="images" item-key="id" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" @end="reorder">
@@ -131,7 +131,7 @@ const layouts = [['masonry', 'Masonry', Columns3], ['grid', 'Square grid', Layou
                                         <button @click="removeImage(img)" class="grid size-8 place-items-center rounded-full bg-red-500 text-white opacity-0 group-hover:opacity-100" title="Delete photo"><Trash2 class="size-4" /></button>
                                     </div>
                                 </div>
-                                <input v-model="img.caption" @change="saveCaption(img)" class="w-full bg-transparent px-2.5 py-2 text-xs outline-none placeholder:text-muted" placeholder="Captionâ€¦" />
+                                <input v-model="img.caption" @change="saveCaption(img)" class="w-full bg-transparent px-2.5 py-2 text-xs outline-none placeholder:text-muted" placeholder="Caption…" />
                             </div>
                         </template>
                     </draggable>
@@ -155,7 +155,7 @@ const layouts = [['masonry', 'Masonry', Columns3], ['grid', 'Square grid', Layou
                 <section class="card space-y-4 p-6">
                     <div>
                         <label class="field-label">Category</label>
-                        <select v-model="form.project_category_id" class="input"><option :value="null">â€” None â€”</option><option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option></select>
+                        <select v-model="form.project_category_id" class="input"><option :value="null">— None —</option><option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option></select>
                         <RouterLink to="/admin/project-categories" class="mt-1 inline-block text-xs text-brand">Manage categories</RouterLink>
                     </div>
                     <div><label class="field-label">Client</label><input v-model="form.client" class="input" /></div>
@@ -167,7 +167,7 @@ const layouts = [['masonry', 'Masonry', Columns3], ['grid', 'Square grid', Layou
                     <div><label class="field-label">Architect</label><input v-model="form.architect" class="input" /></div>
                     <div><label class="field-label">URL slug</label><input v-model="form.slug" class="input" placeholder="auto from name" /></div>
                 </section>
-                <SeoFields :form="form" :fallback-title="form.title" :fallback-desc="form.excerpt" :path="`/portfolio/${form.slug || 'â€¦'}`" />
+                <SeoFields :form="form" :fallback-title="form.title" :fallback-desc="form.excerpt" :path="`/portfolio/${form.slug || '…'}`" />
             </aside>
         </div>
     </div>
