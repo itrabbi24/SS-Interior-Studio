@@ -86,11 +86,11 @@ class SiteSettings
                 'cta_image' => null,
             ],
             'appearance' => [
-                'primary_color' => '#3b55a6',     // buttons, links, highlights
-                'accent_color' => '#b3643f',      // clay accent: dots, small labels, highlights
-                'light_bg' => '#f7f6f3',          // soft off-white page background in light mode
-                'dark_bg' => '#0b0b0c',           // page background in dark mode
-                'heading_font' => 'modern',       // modern (Inter Tight + serif italics) | serif (Instrument Serif) | classic (Fraunces)
+                'primary_color' => '#1f4d47',     // buttons, links, highlights
+                'accent_color' => '#c49a5a',      // clay accent: dots, small labels, highlights
+                'light_bg' => '#faf7f2',          // soft off-white page background in light mode
+                'dark_bg' => '#0e1716',           // page background in dark mode
+                'heading_font' => 'classic',       // modern (Inter Tight + serif italics) | serif (Instrument Serif) | classic (Fraunces)
                 'default_theme' => 'system',      // system | light | dark
                 'team_layout' => 'cards',         // cards | grid | minimal | circle
                 'portfolio_layout' => 'masonry',  // masonry | grid

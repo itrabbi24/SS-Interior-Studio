@@ -35,7 +35,8 @@ const add = (arr, item) => arr.push(item);
 
 // Theme colour presets (brand + accent + light/dark backgrounds). "Studio Blue" matches the SS logo.
 const PRESETS = [
-    { name: 'Atelier (default)', primary_color: '#3b55a6', accent_color: '#b3643f', light_bg: '#f7f6f3', dark_bg: '#0b0b0c' },
+    { name: 'Emerald & Brass (default)', primary_color: '#1f4d47', accent_color: '#c49a5a', light_bg: '#faf7f2', dark_bg: '#0e1716' },
+    { name: 'Atelier blue', primary_color: '#3b55a6', accent_color: '#b3643f', light_bg: '#f7f6f3', dark_bg: '#0b0b0c' },
     { name: 'Warm Walnut', primary_color: '#8a5a3b', accent_color: '#b89a6a', light_bg: '#f6f1ea', dark_bg: '#14110e' },
     { name: 'Forest Green', primary_color: '#2f6b4f', accent_color: '#b08d57', light_bg: '#f3f4ef', dark_bg: '#0d120f' },
     { name: 'Terracotta', primary_color: '#b5543c', accent_color: '#c79a5b', light_bg: '#faf4ef', dark_bg: '#151010' },

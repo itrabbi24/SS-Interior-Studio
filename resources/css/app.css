@@ -16,30 +16,30 @@
  * --*-base vars are injected from Admin → Settings → Appearance (see app.blade.php / lib/theme.js).
  */
 :root {
-    --paper: var(--light-bg, #f7f6f3);
+    --paper: var(--light-bg, #faf7f2);
     --surface: color-mix(in oklab, var(--paper) 45%, #ffffff);
     --surface-2: color-mix(in oklab, var(--paper) 92%, #000000);
-    --ink: #121212;
-    --muted: #67645e;
+    --ink: #1b2422;
+    --muted: #6b6f69;
     --line: color-mix(in oklab, var(--paper) 82%, #000000);
-    --brand: var(--brand-base, #3b55a6);
+    --brand: var(--brand-base, #1f4d47);
     --brand-ink: #ffffff;
-    --gold: var(--accent-base, #b3643f);
-    --night: #0b0b0c;
-    --heading-font: var(--heading-font-base, 'Inter Tight Variable', ui-sans-serif, system-ui, sans-serif);
-    --heading-weight: var(--heading-weight-base, 600);
+    --gold: var(--accent-base, #c49a5a);
+    --night: #0f1c1a;
+    --heading-font: var(--heading-font-base, 'Fraunces Variable', ui-serif, system-ui, sans-serif);
+    --heading-weight: var(--heading-weight-base, 500);
     --serif: 'Instrument Serif', ui-serif, Georgia, serif;
 }
 .dark {
-    --paper: var(--dark-bg, #0b0b0c);
+    --paper: var(--dark-bg, #0e1716);
     --surface: color-mix(in oklab, var(--paper) 94%, #ffffff);
     --surface-2: color-mix(in oklab, var(--paper) 88%, #ffffff);
-    --ink: #ece9e3;
+    --ink: #eee9df;
     --muted: #96938c;
     --line: color-mix(in oklab, var(--paper) 84%, #ffffff);
-    --brand: color-mix(in oklab, var(--brand-base, #3b55a6) 55%, white);
+    --brand: color-mix(in oklab, var(--brand-base, #1f4d47) 55%, white);
     --brand-ink: #0b0b0c;
-    --gold: color-mix(in oklab, var(--accent-base, #b3643f) 72%, white);
+    --gold: color-mix(in oklab, var(--accent-base, #c49a5a) 72%, white);
 }
 
 @theme inline {
@@ -65,7 +65,7 @@
     h1, h2, h3, .font-display { font-family: var(--heading-font); font-weight: var(--heading-weight); letter-spacing: -0.02em; }
     /* Italic serif accent inside headings: <h1>Rooms with <em>character</em></h1> */
     /* v3: accent words are brand-coloured, not oversized italics */
-    h1 em, h2 em, h3 em, .font-display em, .serif-accent { font-style: normal; color: var(--color-brand); }
+    h1 em, h2 em, h3 em, .font-display em, .serif-accent { font-style: italic; font-weight: 400; color: var(--color-gold); }
     :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
     img { content-visibility: auto; }
 }
@@ -127,3 +127,23 @@
 
 /* Hairline grid texture used behind headers */
 .grid-lines { background-image: linear-gradient(to right, var(--line) 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
+
+/* ---------- v4 motion (all transform-free on scroll for images, so nothing "bumps") ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.rise { opacity: 0; animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+.rise-1 { animation-delay: .1s; } .rise-2 { animation-delay: .25s; } .rise-3 { animation-delay: .4s; } .rise-4 { animation-delay: .55s; }
+@keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.float { animation: float-y 6s ease-in-out infinite; }
+.float-slow { animation: float-y 9s ease-in-out infinite; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+.kenburns { animation: kenburns 9s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.draw path, .draw line, .draw rect, .draw circle, .draw polyline { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 3.2s ease forwards; }
+/* image reveal: a curtain wipes away (clip-path, no movement) */
+.reveal-img { clip-path: inset(0 0 100% 0); transition: clip-path 1.1s cubic-bezier(.7,0,.2,1); }
+.reveal-img.is-visible { clip-path: inset(0 0 0 0); }
+.shine { position: relative; overflow: hidden; }
+.shine::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / .25) 50%, transparent 60%); transform: translateX(-100%); transition: transform .9s; }
+.shine:hover::after { transform: translateX(100%); }
+.text-gradient { background: linear-gradient(90deg, var(--gold), color-mix(in oklab, var(--gold) 50%, var(--brand))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: reduce) { .rise, .float, .float-slow, .kenburns { animation: none; opacity: 1; } .reveal-img { clip-path: none; } .draw * { animation: none; stroke-dashoffset: 0; } }

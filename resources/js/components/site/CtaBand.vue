@@ -10,14 +10,14 @@ const c = computed(() => site.settings.contact || {});
 <template>
     <section class="container-x mt-24">
         <div class="relative overflow-hidden rounded-3xl bg-brand px-6 py-12 text-white sm:px-12 sm:py-14">
-            <div class="absolute -top-20 -right-20 size-64 rounded-full bg-white/10"></div>
+            <div class="absolute -top-20 -right-20 size-64 rounded-full bg-gold/20 blur-2xl"></div><div class="absolute -bottom-24 left-1/3 size-56 rounded-full border border-white/10"></div>
             <div class="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
                 <div class="max-w-xl">
                     <h2 class="text-3xl leading-tight sm:text-4xl">Planning a new space?</h2>
                     <p class="mt-3 text-white/80">Book a free consultation — we’ll visit, listen and share ideas with a clear budget.</p>
                 </div>
                 <div class="flex flex-wrap gap-3">
-                    <RouterLink to="/contact-us" class="btn bg-white text-ink hover:bg-white/90">Get a free quote <ArrowRight class="size-4" /></RouterLink>
+                    <RouterLink to="/contact-us" class="btn shine bg-gold text-night hover:brightness-110">Get a free quote <ArrowRight class="size-4" /></RouterLink>
                     <a v-if="c.phone" :href="`tel:${c.phone}`" class="btn border border-white/40 text-white hover:bg-white/10"><Phone class="size-4" /> {{ c.phone }}</a>
                 </div>
             </div>

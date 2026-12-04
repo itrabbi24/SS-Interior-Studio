@@ -7,7 +7,7 @@ defineProps({ index: String, eyebrow: String, title: String, text: String, cente
 <template>
     <div :class="['mb-10 flex flex-col gap-5', center ? 'items-center text-center' : 'items-start md:flex-row md:items-end md:justify-between']" v-reveal>
         <div :class="['max-w-2xl', center && 'mx-auto']">
-            <p v-if="eyebrow" class="text-xs font-semibold tracking-[0.18em] text-brand uppercase">{{ eyebrow }}</p>
+            <p v-if="eyebrow" class="text-xs font-semibold tracking-[0.2em] text-gold uppercase">{{ eyebrow }}</p>
             <h2 class="mt-3 text-3xl leading-tight sm:text-4xl" v-html="emph(title)"></h2>
             <p v-if="text" class="mt-4 text-muted">{{ text }}</p>
         </div>

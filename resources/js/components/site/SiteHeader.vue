@@ -22,7 +22,7 @@ let lastY = 0;
 const onScroll = () => {
     const y = scrollY;
     scrolled.value = y > 40;
-    hidden.value = y > 320 && y > lastY && !open.value;
+    // v4: header stays put (client found hide-on-scroll jumpy). Was: hidden.value = y > 320 && y > lastY && !open.value;
     lastY = y;
 };
 onMounted(() => { onScroll(); addEventListener('scroll', onScroll, { passive: true }); });
@@ -52,8 +52,8 @@ watch(open, async (v) => {
 
 <template>
     <header :class="['fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-transform duration-500 sm:px-5 sm:pt-4', hidden ? '-translate-y-28' : '']">
-        <div :class="['mx-auto flex max-w-[1180px] items-center justify-between gap-3 rounded-full border py-2 pr-2 pl-5 transition-all duration-500',
-                      scrolled || open ? 'border-line bg-surface/80 shadow-[0_8px_30px_-12px_rgba(0,0,0,.25)] backdrop-blur-xl' : 'border-transparent bg-transparent']">
+        <div :class="['mx-auto flex max-w-[1180px] items-center justify-between gap-3 rounded-full border py-2 pr-2 pl-5 transition-[background-color,box-shadow] duration-300',
+                      scrolled || open ? 'border-line bg-surface/90 shadow-[0_8px_30px_-12px_rgba(0,0,0,.18)] backdrop-blur-xl' : 'border-line/60 bg-surface/70 backdrop-blur-xl']">
             <RouterLink to="/" class="shrink-0" aria-label="SS Interior Studio — home">
                 <img :src="logo" :alt="site.settings.general?.site_name" width="120" height="54" class="h-8 w-auto sm:h-9" />
             </RouterLink>

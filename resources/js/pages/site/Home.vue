@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
-import { ArrowRight, Check, Star } from 'lucide-vue-next';
+import { ArrowRight, ArrowUpRight, Check, Star, Sparkles } from 'lucide-vue-next';
 import api from '@/lib/api';
 import { useSite } from '@/stores/site';
 import { useSeo } from '@/lib/seo';
@@ -8,14 +8,16 @@ import { emph, pad } from '@/lib/text';
 import Icon from '@/components/site/Icon.vue';
 import PostCard from '@/components/site/PostCard.vue';
 import TeamCard from '@/components/site/TeamCard.vue';
-import ProjectCard from '@/components/site/ProjectCard.vue';
 import SectionHeading from '@/components/site/SectionHeading.vue';
 import CtaBand from '@/components/site/CtaBand.vue';
 import Skeleton from '@/components/site/Skeleton.vue';
+import Counter from '@/components/site/Counter.vue';
+import Illustration from '@/components/site/Illustration.vue';
 
 /*
- * v3 home: calm, classic layout (client feedback: v2 was too big / "hyper"; v2 is in git history, commit e56d5f2).
- * Split hero with a gently cross-fading photo, services cards, about, project grid, process, team, journal.
+ * v4 home "Emerald & Brass": elegant serif headings at moderate size, arched photo frames,
+ * line illustrations, load + scroll animations (images reveal with a clip curtain, never slide),
+ * bento project grid and a dark-green process band. v2/v3 versions are in git history.
  */
 const site = useSite();
 useSeo({});
@@ -31,132 +33,174 @@ const heroImages = computed(() => {
 });
 const current = ref(0);
 let timer;
-
 onMounted(async () => {
     data.value = (await api.get('/home')).data;
-    timer = setInterval(() => heroImages.value.length && (current.value = (current.value + 1) % heroImages.value.length), 5000);
+    timer = setInterval(() => heroImages.value.length && (current.value = (current.value + 1) % heroImages.value.length), 6000);
 });
 onBeforeUnmount(() => clearInterval(timer));
 </script>
 
 <template>
     <!-- HERO -->
-    <section class="pt-28 pb-16 sm:pt-32 lg:pb-20">
-        <div class="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-            <div>
-                <p class="inline-flex items-center gap-2 rounded-full bg-brand/10 px-3 py-1.5 text-xs font-semibold text-brand">
-                    <span class="size-1.5 rounded-full bg-brand"></span> Interior design & build · Dhaka
+    <section class="relative overflow-hidden pt-28 pb-20 sm:pt-32">
+        <!-- soft background shapes -->
+        <div class="pointer-events-none absolute -top-40 -left-40 size-[520px] rounded-full bg-brand/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute top-40 -right-32 size-[420px] rounded-full bg-gold/15 blur-3xl"></div>
+        <Illustration name="leaf" class="float-slow pointer-events-none absolute bottom-6 left-[44%] hidden w-20 text-gold/60 lg:block" />
+
+        <div class="container-x relative grid items-center gap-14 lg:grid-cols-12">
+            <div class="lg:col-span-6">
+                <p class="rise rise-1 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-medium text-ink">
+                    <Sparkles class="size-3.5 text-gold" /> Interior design & build studio · Dhaka
                 </p>
-                <h1 class="mt-5 text-4xl leading-[1.1] sm:text-5xl lg:text-[3.4rem]" v-html="emph(home.hero_title)"></h1>
-                <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">{{ home.hero_text }}</p>
-                <div class="mt-8 flex flex-wrap gap-3">
-                    <RouterLink to="/contact-us" class="btn-brand">Get a free consultation <ArrowRight class="size-4" /></RouterLink>
-                    <RouterLink to="/portfolio" class="btn-ghost">View our projects</RouterLink>
+                <h1 class="rise rise-2 mt-6 text-[2.6rem] leading-[1.08] sm:text-6xl lg:text-[4rem]" v-html="emph(home.hero_title)"></h1>
+                <p class="rise rise-3 mt-6 max-w-lg text-lg leading-relaxed text-muted">{{ home.hero_text }}</p>
+                <div class="rise rise-4 mt-9 flex flex-wrap items-center gap-3">
+                    <RouterLink to="/contact-us" class="btn-brand shine">Book a free consultation <ArrowRight class="size-4" /></RouterLink>
+                    <RouterLink to="/portfolio" class="group inline-flex items-center gap-2 px-3 py-2 text-sm font-medium">
+                        <span class="grid size-10 place-items-center rounded-full border border-line transition group-hover:border-brand group-hover:bg-brand group-hover:text-white"><ArrowUpRight class="size-4" /></span>
+                        Explore our work
+                    </RouterLink>
                 </div>
-                <dl class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6">
+                <dl class="rise rise-4 mt-12 flex flex-wrap gap-x-10 gap-y-5">
                     <div v-for="s in (home.stats || []).slice(1, 4)" :key="s.label">
-                        <dt class="font-display text-2xl sm:text-3xl">{{ s.value }}</dt>
-                        <dd class="mt-1 text-xs text-muted sm:text-sm">{{ s.label }}</dd>
+                        <dt class="font-display text-3xl text-brand sm:text-4xl"><Counter :value="s.value" /></dt>
+                        <dd class="mt-1 text-sm text-muted">{{ s.label }}</dd>
                     </div>
                 </dl>
             </div>
 
-            <div class="relative">
-                <div class="relative aspect-[4/3] overflow-hidden rounded-3xl bg-surface-2 shadow-xl lg:aspect-[5/5.2]">
-                    <img v-for="(src, k) in heroImages" :key="src" :src="src" alt="SS Interior Studio project" :loading="k === 0 ? 'eager' : 'lazy'" :fetchpriority="k === 0 ? 'high' : 'auto'"
-                         :class="['absolute inset-0 size-full object-cover transition-opacity duration-1000', k === current ? 'opacity-100' : 'opacity-0']" />
+            <!-- arched photo composition -->
+            <div class="relative mx-auto w-full max-w-[520px] lg:col-span-6 lg:mr-0">
+                <div class="rise rise-2 relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-3xl bg-surface-2 shadow-2xl shadow-brand/20 ring-8 ring-surface">
+                    <template v-for="(src, k) in heroImages" :key="src">
+                        <img v-if="k === current" :src="src" alt="SS Interior Studio project" :fetchpriority="k === 0 ? 'high' : 'auto'"
+                             class="kenburns absolute inset-0 size-full object-cover" />
+                    </template>
                     <Skeleton v-if="!heroImages.length" class="absolute inset-0" />
                 </div>
-                <div class="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-lg sm:left-6">
-                    <span class="grid size-10 place-items-center rounded-xl bg-brand font-display text-white">{{ new Date().getFullYear() - founded }}+</span>
-                    <p class="text-sm leading-tight"><span class="font-semibold">Years of experience</span><br /><span class="text-muted">Design to handover</span></p>
+                <div class="float absolute -bottom-6 -left-4 w-40 overflow-hidden rounded-2xl border-4 border-surface shadow-xl sm:-left-12 sm:w-48">
+                    <img v-if="heroImages[1]" :src="heroImages[(current + 1) % heroImages.length]" alt="" class="aspect-square size-full object-cover transition-opacity duration-700" />
                 </div>
-                <div v-if="heroImages.length > 1" class="absolute top-4 right-4 flex gap-1.5">
-                    <button v-for="(_, k) in heroImages" :key="k" @click="current = k" :aria-label="`Photo ${k + 1}`"
-                            :class="['h-1.5 rounded-full bg-white transition-all', k === current ? 'w-6' : 'w-1.5 opacity-60']"></button>
+                <div class="float-slow absolute top-10 -right-2 rounded-2xl border border-line bg-surface/95 px-4 py-3 shadow-xl backdrop-blur sm:-right-8">
+                    <p class="font-display text-2xl text-brand">{{ new Date().getFullYear() - founded }}+ yrs</p>
+                    <p class="text-xs text-muted">designing & building</p>
                 </div>
+                <Illustration name="chair" class="pointer-events-none absolute -right-6 -bottom-10 hidden w-36 text-brand/70 sm:block" />
             </div>
+        </div>
+    </section>
+
+    <!-- SERVICE TICKER -->
+    <div class="overflow-hidden border-y border-line bg-surface py-4">
+        <div class="marquee flex w-max gap-10 whitespace-nowrap" style="--marquee-speed: 50s">
+            <template v-for="n in 2" :key="n">
+                <span v-for="s in data?.services || []" :key="`${n}-${s.id}`" class="flex items-center gap-10 font-display text-xl text-ink/80">
+                    {{ s.title }} <Star class="size-3.5 fill-gold text-gold" />
+                </span>
+            </template>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="container-x grid items-center gap-14 py-24 lg:grid-cols-2">
+        <div class="relative">
+            <div class="aspect-[5/6] max-w-md overflow-hidden rounded-t-[999px] rounded-b-2xl bg-surface-2" v-reveal:img>
+                <img v-if="home.about_image_url || data?.projects[1]" :src="home.about_image_url || data.projects[1].cover_url" alt="Our studio's work" loading="lazy" class="size-full object-cover" />
+            </div>
+            <div class="absolute right-0 bottom-8 w-56 rounded-2xl bg-brand p-5 text-white shadow-xl lg:right-8">
+                <Illustration name="plan" class="w-full text-white/70" />
+                <p class="mt-3 text-sm">2D plans & 3D views before a single wall is touched.</p>
+            </div>
+        </div>
+        <div>
+            <SectionHeading :eyebrow="home.about_eyebrow" :title="home.about_title" class="!mb-0" />
+            <p class="mt-6 leading-relaxed text-muted" v-reveal>{{ home.about_text }}</p>
+            <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+                <li v-for="(p, k) in home.about_points" :key="p" class="flex items-start gap-3 rounded-xl border border-line bg-surface p-4 text-sm" v-reveal="k * 80">
+                    <span class="grid size-7 shrink-0 place-items-center rounded-full bg-gold/15 text-gold"><Check class="size-4" /></span>{{ p }}
+                </li>
+            </ul>
+            <RouterLink to="/team" class="btn-primary mt-9">Meet the studio <ArrowRight class="size-4" /></RouterLink>
         </div>
     </section>
 
     <!-- SERVICES -->
-    <section class="bg-surface py-20">
+    <section class="relative bg-surface py-24">
         <div class="container-x">
-            <SectionHeading eyebrow="What we do" title="Our *services*" text="Every brief gets its own team — from a single room to a multi-floor fit-out.">
-                <RouterLink to="/services" class="btn-ghost shrink-0">All services <ArrowRight class="size-4" /></RouterLink>
-            </SectionHeading>
+            <SectionHeading eyebrow="What we do" title="Services shaped around *you*" center text="From a single bedroom to a full office floor — one team designs it, builds it and hands you the keys." />
             <div v-if="data" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                <RouterLink v-for="(s, k) in data.services" :key="s.id" :to="`/services/${s.slug}`" v-reveal="k * 60"
-                            class="group rounded-2xl border border-line bg-paper p-6 transition hover:border-brand/40 hover:shadow-lg">
-                    <span class="grid size-12 place-items-center rounded-xl bg-brand/10 text-brand transition group-hover:bg-brand group-hover:text-white [&>svg]:size-6"><Icon :name="s.icon" /></span>
-                    <h3 class="mt-5 text-xl">{{ s.title }}</h3>
-                    <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{{ s.excerpt }}</p>
-                    <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand">Learn more <ArrowRight class="size-4 transition group-hover:translate-x-1" /></span>
+                <RouterLink v-for="(s, k) in data.services" :key="s.id" :to="`/services/${s.slug}`" v-reveal="(k % 3) * 90"
+                            class="group relative overflow-hidden rounded-3xl border border-line bg-paper p-7 transition duration-500 hover:-translate-y-1 hover:border-transparent hover:bg-brand hover:text-white hover:shadow-2xl hover:shadow-brand/25">
+                    <span class="absolute top-6 right-7 font-display text-5xl text-line transition group-hover:text-white/15">{{ pad(k + 1) }}</span>
+                    <span class="grid size-14 place-items-center rounded-2xl bg-gold/15 text-gold transition group-hover:bg-white/15 group-hover:text-white [&>svg]:size-6"><Icon :name="s.icon" /></span>
+                    <h3 class="mt-6 text-2xl">{{ s.title }}</h3>
+                    <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-muted transition group-hover:text-white/75">{{ s.excerpt }}</p>
+                    <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand transition group-hover:text-gold">Discover <ArrowRight class="size-4 transition group-hover:translate-x-1" /></span>
                 </RouterLink>
             </div>
-            <div v-else class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><Skeleton v-for="n in 6" :key="n" class="h-56" /></div>
+            <div v-else class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><Skeleton v-for="n in 6" :key="n" class="h-64" /></div>
         </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="container-x grid items-center gap-12 py-20 lg:grid-cols-2">
-        <div class="aspect-[4/3] overflow-hidden rounded-3xl bg-surface-2" v-reveal>
-            <img v-if="home.about_image_url || data?.projects[1]" :src="home.about_image_url || data.projects[1].cover_url" alt="Our studio's work" loading="lazy" class="size-full object-cover" />
-        </div>
-        <div>
-            <SectionHeading :eyebrow="home.about_eyebrow" :title="home.about_title" class="!mb-0" />
-            <p class="mt-5 leading-relaxed text-muted">{{ home.about_text }}</p>
-            <ul class="mt-6 grid gap-3 sm:grid-cols-2">
-                <li v-for="p in home.about_points" :key="p" class="flex items-start gap-2.5 text-sm">
-                    <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand/10 text-brand"><Check class="size-3.5" /></span>{{ p }}
-                </li>
-            </ul>
-            <RouterLink to="/team" class="btn-primary mt-8">Meet our team <ArrowRight class="size-4" /></RouterLink>
-        </div>
-    </section>
-
-    <!-- STATS -->
-    <section class="container-x">
-        <div class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
-            <div v-for="s in home.stats" :key="s.label" class="bg-surface p-6 text-center sm:p-8">
-                <p class="font-display text-3xl text-brand sm:text-4xl">{{ s.value }}</p>
-                <p class="mt-1 text-sm text-muted">{{ s.label }}</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="container-x py-20">
-        <SectionHeading eyebrow="Portfolio" title="Recent *projects*" text="Homes, offices, restaurants and showrooms — designed and built by our own team.">
+    <!-- PROJECTS: bento -->
+    <section class="container-x py-24">
+        <SectionHeading eyebrow="Portfolio" title="Spaces we’ve *brought to life*">
             <RouterLink to="/portfolio" class="btn-ghost shrink-0">View all projects <ArrowRight class="size-4" /></RouterLink>
         </SectionHeading>
-        <div v-if="data" class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            <div v-for="(p, k) in data.projects.slice(0, 6)" :key="p.id" v-reveal="(k % 3) * 60"><ProjectCard :project="p" /></div>
+        <div v-if="data" class="grid auto-rows-[220px] gap-4 sm:auto-rows-[260px] sm:grid-cols-2 lg:grid-cols-4">
+            <RouterLink v-for="(p, k) in data.projects.slice(0, 5)" :key="p.id" :to="`/portfolio/${p.slug}`" v-reveal:img="k * 90"
+                        :class="['group relative overflow-hidden rounded-3xl bg-surface-2', k === 0 ? 'sm:col-span-2 sm:row-span-2' : '']">
+                <img :src="p.cover_url" :alt="p.title" loading="lazy" class="size-full object-cover transition duration-[1.2s] group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-transparent opacity-80 transition group-hover:opacity-100"></div>
+                <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-white">
+                    <div>
+                        <p class="text-xs tracking-wider text-gold uppercase">{{ p.category?.name }}</p>
+                        <h3 :class="['mt-1 leading-snug', k === 0 ? 'text-2xl sm:text-3xl' : 'text-lg']">{{ p.title }}</h3>
+                    </div>
+                    <span class="grid size-10 shrink-0 translate-y-2 place-items-center rounded-full bg-white text-ink opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100"><ArrowUpRight class="size-4" /></span>
+                </div>
+            </RouterLink>
         </div>
-        <div v-else class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"><Skeleton v-for="n in 6" :key="n" class="aspect-[4/3]" /></div>
+        <div v-else class="grid auto-rows-[260px] gap-4 sm:grid-cols-2 lg:grid-cols-4"><Skeleton v-for="n in 5" :key="n" :class="n === 1 ? 'sm:col-span-2 sm:row-span-2' : ''" /></div>
     </section>
 
-    <!-- PROCESS -->
-    <section class="bg-surface py-20">
-        <div class="container-x">
-            <SectionHeading eyebrow="How we work" :title="home.process_title" center />
-            <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                <li v-for="(p, k) in home.process" :key="k" class="rounded-2xl border border-line bg-paper p-6" v-reveal="k * 70">
-                    <span class="grid size-11 place-items-center rounded-full bg-brand font-semibold text-white">{{ pad(k + 1) }}</span>
-                    <h3 class="mt-5 text-lg">{{ p.title }}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-muted">{{ p.text }}</p>
+    <!-- PROCESS: dark green band -->
+    <section class="relative overflow-hidden bg-night py-24 text-white">
+        <Illustration name="arch" class="pointer-events-none absolute -right-10 -bottom-10 w-80 text-white/10" />
+        <div class="container-x relative">
+            <div class="mx-auto mb-14 max-w-2xl text-center" v-reveal>
+                <p class="text-xs font-semibold tracking-[0.2em] text-gold uppercase">How we work</p>
+                <h2 class="mt-3 text-3xl sm:text-5xl" v-html="emph(home.process_title)"></h2>
+            </div>
+            <ol class="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+                <span class="absolute top-7 right-[12%] left-[12%] hidden border-t border-dashed border-white/20 lg:block"></span>
+                <li v-for="(p, k) in home.process" :key="k" class="relative text-center" v-reveal="k * 120">
+                    <span class="relative mx-auto grid size-14 place-items-center rounded-full border border-gold/60 bg-night font-display text-xl text-gold">{{ pad(k + 1) }}</span>
+                    <h3 class="mt-5 text-xl">{{ p.title }}</h3>
+                    <p class="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-white/60">{{ p.text }}</p>
                 </li>
             </ol>
         </div>
     </section>
 
+    <!-- STATS -->
+    <section class="container-x -mt-px py-20">
+        <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div v-for="(s, k) in home.stats" :key="s.label" class="rounded-3xl border border-line bg-surface p-7 text-center" v-reveal="k * 80">
+                <p class="font-display text-4xl text-brand sm:text-5xl"><Counter :value="s.value" /></p>
+                <p class="mt-2 text-sm text-muted">{{ s.label }}</p>
+            </div>
+        </div>
+    </section>
+
     <!-- TESTIMONIALS -->
-    <section v-if="appearance.show_testimonials && data?.testimonials.length" class="container-x pt-20">
-        <SectionHeading eyebrow="Testimonials" title="What our *clients* say" center />
+    <section v-if="appearance.show_testimonials && data?.testimonials.length" class="container-x pb-20">
+        <SectionHeading eyebrow="Testimonials" title="Kind words from *clients*" center />
         <div class="grid gap-5 md:grid-cols-3">
-            <figure v-for="t in data.testimonials.slice(0, 3)" :key="t.id" class="flex flex-col rounded-2xl border border-line bg-surface p-6">
+            <figure v-for="t in data.testimonials.slice(0, 3)" :key="t.id" class="flex flex-col rounded-3xl border border-line bg-surface p-7">
                 <div class="flex text-gold"><Star v-for="n in t.rating" :key="n" class="size-4 fill-current" /></div>
-                <blockquote class="mt-4 flex-1 leading-relaxed">“{{ t.quote }}”</blockquote>
+                <blockquote class="mt-4 flex-1 font-display text-lg leading-relaxed">“{{ t.quote }}”</blockquote>
                 <figcaption class="mt-6 flex items-center gap-3">
                     <img v-if="t.avatar_url" :src="t.avatar_url" :alt="t.name" class="size-10 rounded-full object-cover" loading="lazy" />
                     <div><p class="text-sm font-semibold">{{ t.name }}</p><p class="text-xs text-muted">{{ t.role }}</p></div>
@@ -166,22 +210,24 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- TEAM -->
-    <section v-if="data?.team.length" class="container-x pt-20">
-        <SectionHeading eyebrow="Our people" title="Meet the *team*">
+    <section v-if="data?.team.length" class="container-x pb-20">
+        <SectionHeading eyebrow="Our people" title="The hands behind the *work*">
             <RouterLink to="/team" class="btn-ghost shrink-0">Full team <ArrowRight class="size-4" /></RouterLink>
         </SectionHeading>
         <div class="grid grid-cols-2 gap-5 lg:grid-cols-4">
-            <TeamCard v-for="m in data.team.slice(0, 4)" :key="m.id" :member="m" :layout="appearance.team_layout === 'minimal' ? 'cards' : appearance.team_layout" />
+            <div v-for="(m, k) in data.team.slice(0, 4)" :key="m.id" v-reveal="k * 80">
+                <TeamCard :member="m" :layout="appearance.team_layout === 'minimal' ? 'cards' : appearance.team_layout" />
+            </div>
         </div>
     </section>
 
     <!-- JOURNAL -->
-    <section v-if="appearance.show_blog_on_home && data?.posts.length" class="container-x pt-20">
-        <SectionHeading eyebrow="Blog" title="Tips & *ideas*">
+    <section v-if="appearance.show_blog_on_home && data?.posts.length" class="container-x pb-4">
+        <SectionHeading eyebrow="Journal" title="Ideas for your *next room*">
             <RouterLink to="/blog" class="btn-ghost shrink-0">All articles <ArrowRight class="size-4" /></RouterLink>
         </SectionHeading>
         <div class="grid gap-8 md:grid-cols-3">
-            <PostCard v-for="p in data.posts" :key="p.id" :post="p" />
+            <div v-for="(p, k) in data.posts" :key="p.id" v-reveal="k * 80"><PostCard :post="p" /></div>
         </div>
     </section>
 

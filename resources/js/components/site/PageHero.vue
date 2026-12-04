@@ -5,9 +5,9 @@ defineProps({ eyebrow: String, title: String, text: String, count: [String, Numb
 </script>
 
 <template>
-    <section class="border-b border-line bg-surface pt-32 pb-12 sm:pt-36 sm:pb-14">
-        <div class="container-x">
-            <p class="text-xs font-semibold tracking-[0.18em] text-brand uppercase">
+    <section class="relative overflow-hidden border-b border-line bg-surface pt-32 pb-12 sm:pt-36 sm:pb-14"><div class="pointer-events-none absolute -top-32 -right-24 size-96 rounded-full bg-gold/10 blur-3xl"></div>
+        <div class="container-x relative rise rise-1">
+            <p class="text-xs font-semibold tracking-[0.2em] text-gold uppercase">
                 {{ eyebrow }}<span v-if="count !== undefined" class="ml-2 text-muted">· {{ count }}</span>
             </p>
             <h1 class="mt-3 max-w-3xl text-4xl leading-tight sm:text-5xl" v-html="emph(title)"></h1>

@@ -6,9 +6,10 @@ const io = typeof window !== 'undefined' && 'IntersectionObserver' in window
     : null;
 
 export default {
-    mounted(el, { value }) {
+    // v-reveal:img uses a clip-path curtain wipe instead of a fade (v4).
+    mounted(el, { value, arg }) {
         if (!io) return;
-        el.classList.add('reveal');
+        el.classList.add(arg === 'img' ? 'reveal-img' : 'reveal');
         if (value) el.style.transitionDelay = `${value}ms`;
         io.observe(el);
     },
