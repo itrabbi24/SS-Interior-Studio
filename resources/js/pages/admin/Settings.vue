@@ -21,6 +21,9 @@ const tabs = [['general', 'Brand'], ['contact', 'Contact'], ['social', 'Social']
 
 onMounted(async () => (s.value = (await api.get('/admin/settings')).data));
 
+async function clearCache() {
+    toast.success((await api.post('/admin/tools/clear-cache')).data.message);
+}
 async function save() {
     saving.value = true;
     try {
@@ -65,6 +68,7 @@ const del = (arr, i) => arr.splice(i, 1);
 <template>
     <div v-if="s" class="max-w-4xl">
         <PageHeader title="Site settings" subtitle="Everything shown across the website. Each tab saves separately.">
+            <button class="btn-ghost" title="Use if the website doesn't show a change" @click="clearCache">Clear cache</button>
             <button class="btn-brand" :disabled="saving" @click="save">{{ saving ? 'Saving…' : 'Save this tab' }}</button>
         </PageHeader>
         <div class="mb-6 flex gap-1 overflow-x-auto rounded-2xl border border-line bg-surface p-1 [scrollbar-width:none]">

@@ -57,6 +57,10 @@ Route::prefix('admin')->group(function () {
         Route::put('projects/{project:id}/images/{image}', [Admin\ProjectController::class, 'updateImage']);
         Route::delete('projects/{project:id}/images/{image}', [Admin\ProjectController::class, 'deleteImage']);
 
+        Route::get('badges', [Admin\ToolsController::class, 'badges']);
+        Route::get('search', [Admin\ToolsController::class, 'search']);
+        Route::get('messages/export', [Admin\ToolsController::class, 'exportMessages']);
+        Route::post('tools/clear-cache', [Admin\ToolsController::class, 'clearCache']);
         Route::get('error-logs', [Admin\ErrorLogController::class, 'index']);
         Route::delete('error-logs/resolved', [Admin\ErrorLogController::class, 'clearResolved']);
         Route::get('error-logs/{errorLog}', [Admin\ErrorLogController::class, 'show']);

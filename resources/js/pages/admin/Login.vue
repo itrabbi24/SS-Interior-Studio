@@ -56,6 +56,7 @@ async function submit() {
                 <button class="btn-brand w-full" :disabled="busy"><LogIn class="size-4" /> {{ busy ? 'Signing in…' : 'Sign in' }}</button>
                 <RouterLink to="/" class="block text-center text-sm text-muted hover:text-ink">← Back to website</RouterLink>
             </form>
+            <p class="mt-6 text-center text-xs text-muted">Developed by <a href="https://rotexit.com" target="_blank" rel="noopener" class="font-semibold text-brand hover:underline">RotexIT</a></p>
         </div>
     </div>
 </template>

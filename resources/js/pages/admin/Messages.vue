@@ -2,10 +2,19 @@
 import { ref, onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { toast } from 'vue-sonner';
-import { Search, Trash2, Mail, Phone, MailOpen, Inbox } from 'lucide-vue-next';
+import { Search, Trash2, Mail, Phone, MailOpen, Inbox, Download } from 'lucide-vue-next';
 import api from '@/lib/api';
 import { confirmDelete } from '@/lib/confirm';
 import PageHeader from '@/components/admin/PageHeader.vue';
+
+// Download every enquiry as a CSV (opens in Excel / Google Sheets).
+async function exportCsv() {
+    const res = await api.get('/admin/messages/export', { responseType: 'blob', silent: true });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(res.data), download: `enquiries-${new Date().toISOString().slice(0, 10)}.csv` });
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast.success('Enquiries exported');
+}
 import Drawer from '@/components/admin/Drawer.vue';
 
 const route = useRoute();
@@ -48,7 +57,9 @@ const fmt = (d) => new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 
 
 <template>
     <div>
-        <PageHeader title="Messages" subtitle="Enquiries sent from the website contact form." />
+        <PageHeader title="Messages" subtitle="Enquiries sent from the website contact form.">
+            <button class="btn-ghost" @click="exportCsv"><Download class="size-4" /> Export (Excel / CSV)</button>
+        </PageHeader>
         <div class="mb-5 flex flex-col gap-3 sm:flex-row">
             <label class="relative flex-1"><Search class="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" /><input v-model="q" class="input pl-10" placeholder="Search name, phone, email, message…" /></label>
             <select v-model="status" class="input sm:w-44"><option value="">All messages</option><option value="unread">Unread only</option></select>
