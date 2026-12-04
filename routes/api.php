@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\Admin;
+use App\Http\Controllers\Api\AnalyticsController;
 use App\Http\Controllers\Api\PublicController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +24,9 @@ Route::controller(PublicController::class)->group(function () {
 /*
 | Admin API (Sanctum bearer token)
 */
+// Visitor analytics beacon (SPA calls this on each page change).
+Route::post('track', [AnalyticsController::class, 'track'])->middleware('throttle:60,1');
+
 Route::prefix('admin')->group(function () {
     Route::post('login', [Admin\AuthController::class, 'login'])->middleware('throttle:6,1');
 
@@ -57,6 +61,7 @@ Route::prefix('admin')->group(function () {
         Route::put('projects/{project:id}/images/{image}', [Admin\ProjectController::class, 'updateImage']);
         Route::delete('projects/{project:id}/images/{image}', [Admin\ProjectController::class, 'deleteImage']);
 
+        Route::get('analytics', [AnalyticsController::class, 'report']);
         Route::get('badges', [Admin\ToolsController::class, 'badges']);
         Route::get('search', [Admin\ToolsController::class, 'search']);
         Route::get('messages/export', [Admin\ToolsController::class, 'exportMessages']);

@@ -2,7 +2,7 @@
 import { ref, watch, onMounted, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
-    LayoutDashboard, Bug, Images, Briefcase, FolderKanban, Tags, Users, Newspaper, MessageSquareQuote, Inbox, Settings,
+    LayoutDashboard, BarChart3, Bug, Images, Briefcase, FolderKanban, Tags, Users, Newspaper, MessageSquareQuote, Inbox, Settings,
     LogOut, Menu, X, ExternalLink, UserCog, GalleryHorizontal, Search,
 } from 'lucide-vue-next';
 import { useAuth } from '@/stores/auth';
@@ -22,7 +22,7 @@ watch(() => route.fullPath, () => (open.value = false));
 watch(() => route.path, () => startPage(), { immediate: true });
 
 const groups = [
-    ['', [['/admin', 'Dashboard', LayoutDashboard]]],
+    ['', [['/admin', 'Dashboard', LayoutDashboard], ['/admin/analytics', 'Analytics', BarChart3]]],
     ['Portfolio', [['/admin/projects', 'Projects & Galleries', FolderKanban], ['/admin/project-categories', 'Categories', Tags]]],
     ['Website', [
         ['/admin/slides', 'Hero Slider', GalleryHorizontal], ['/admin/services', 'Services', Briefcase],

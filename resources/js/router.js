@@ -44,6 +44,7 @@ const routes = [
             admin('post-categories', 'admin.post-categories', () => import('@/pages/admin/Categories.vue'), { resource: 'post-categories', title: 'Blog Categories', count: 'posts_count' }),
             admin('testimonials', 'admin.testimonials', () => import('@/pages/admin/Testimonials.vue')),
             admin('messages', 'admin.messages', () => import('@/pages/admin/Messages.vue')),
+            admin('analytics', 'admin.analytics', () => import('@/pages/admin/Analytics.vue')),
             admin('error-logs', 'admin.errors', () => import('@/pages/admin/ErrorLogs.vue')),
             admin('settings', 'admin.settings', () => import('@/pages/admin/Settings.vue')),
             admin('profile', 'admin.profile', () => import('@/pages/admin/Profile.vue')),

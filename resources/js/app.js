@@ -16,4 +16,16 @@ const hideLoader = () => {
     setTimeout(() => el.remove(), 600);
 };
 router.isReady().then(() => requestAnimationFrame(hideLoader));
+
+// Visitor analytics (Admin -> Analytics). Public pages only; browsers with an admin login are not counted.
+let firstView = true;
+router.afterEach((to, from) => {
+    if (to.path.startsWith('/admin') || localStorage.getItem('admin_token') || (!firstView && to.path === from.path)) return;
+    const referrer = firstView ? document.referrer : '';
+    firstView = false;
+    setTimeout(() => { // let the page set its <title> first
+        const body = new Blob([JSON.stringify({ path: to.path, title: document.title, referrer })], { type: 'application/json' });
+        if (!navigator.sendBeacon?.('/api/track', body)) fetch('/api/track', { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' } }).catch(() => {});
+    }, 600);
+});
 setTimeout(hideLoader, 10000);
