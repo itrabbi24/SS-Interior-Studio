@@ -29,5 +29,7 @@ export function applyAppearance(a = {}) {
     set('--accent-base', a.accent_color);
     set('--light-bg', a.light_bg);
     set('--dark-bg', a.dark_bg);
-    set('--heading-font-base', a.heading_font === 'sans' ? "'Inter Variable', ui-sans-serif, system-ui, sans-serif" : null);
+    const fonts = { serif: ["'Instrument Serif', ui-serif, Georgia, serif", '400'], classic: ["'Fraunces Variable', ui-serif, Georgia, serif", '500'] };
+    set('--heading-font-base', fonts[a.heading_font]?.[0]);
+    set('--heading-weight-base', fonts[a.heading_font]?.[1]);
 }

@@ -35,7 +35,7 @@ const chip = (active) => ['shrink-0 rounded-full px-5 py-2 text-sm font-medium t
 </script>
 
 <template>
-    <PageHero eyebrow="Portfolio" title="Our work, room by room" text="Homes, offices, restaurants, rooftops and showrooms — browse real projects designed and built by our team." />
+    <PageHero eyebrow="Portfolio" title="Selected *work*" text="Homes, offices, restaurants, rooftops and showrooms — browse real projects designed and built by our team." />
     <section class="container-x">
         <div class="sticky top-[60px] z-30 -mx-5 mb-10 flex gap-2 overflow-x-auto bg-paper/85 px-5 py-3 backdrop-blur-xl [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
             <button @click="filter(null)" :class="chip(!route.query.category)">All work</button>
@@ -44,7 +44,7 @@ const chip = (active) => ['shrink-0 rounded-full px-5 py-2 text-sm font-medium t
 
         <div v-if="projects.length" :class="masonry ? 'columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5 [&>*]:break-inside-avoid' : 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3'">
             <div v-for="(p, k) in projects" :key="p.id" v-reveal="(k % 3) * 80">
-                <ProjectCard :project="p" :tall="masonry && k % 3 === 1" :eager="k < 3" />
+                <ProjectCard :project="p" :tall="masonry && k % 3 === 1" :eager="k < 3" :index="k" />
             </div>
         </div>
         <div v-else-if="loading" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><Skeleton v-for="n in 6" :key="n" class="aspect-[4/3]" /></div>

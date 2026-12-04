@@ -35,12 +35,17 @@ const add = (arr, item) => arr.push(item);
 
 // Theme colour presets (brand + accent + light/dark backgrounds). "Studio Blue" matches the SS logo.
 const PRESETS = [
-    { name: 'Studio Blue', primary_color: '#3b55a6', accent_color: '#a8844f', light_bg: '#f7f5f2', dark_bg: '#0e0f12' },
+    { name: 'Atelier (default)', primary_color: '#3b55a6', accent_color: '#b3643f', light_bg: '#efece6', dark_bg: '#0b0b0c' },
     { name: 'Warm Walnut', primary_color: '#8a5a3b', accent_color: '#b89a6a', light_bg: '#f6f1ea', dark_bg: '#14110e' },
     { name: 'Forest Green', primary_color: '#2f6b4f', accent_color: '#b08d57', light_bg: '#f3f4ef', dark_bg: '#0d120f' },
     { name: 'Terracotta', primary_color: '#b5543c', accent_color: '#c79a5b', light_bg: '#faf4ef', dark_bg: '#151010' },
     { name: 'Monochrome', primary_color: '#222222', accent_color: '#8c8c8c', light_bg: '#f5f5f4', dark_bg: '#0b0b0b' },
     { name: 'Royal Navy', primary_color: '#1f3a68', accent_color: '#c2a14d', light_bg: '#f4f5f8', dark_bg: '#0a0e17' },
+];
+const FONTS = [
+    ['modern', 'Modern', 'Grotesk + italic serif accents', "'Inter Tight Variable', sans-serif"],
+    ['serif', 'Editorial', 'All-serif, magazine feel', "'Instrument Serif', serif"],
+    ['classic', 'Classic', 'Traditional luxury serif', "'Fraunces Variable', serif"],
 ];
 const COLORS = [
     ['primary_color', 'Primary colour', 'Buttons, links and highlights'],
@@ -103,7 +108,11 @@ const del = (arr, i) => arr.splice(i, 1);
             </template>
 
             <template v-else-if="tab === 'home'">
-                <h3 class="text-xl">About section</h3>
+                <h3 class="text-xl">Hero</h3>
+                <div><label class="field-label">Headline</label><input v-model="s.home.hero_title" class="input" /></div>
+                <div><label class="field-label">Intro text</label><textarea v-model="s.home.hero_text" rows="3" class="input"></textarea></div>
+                <p class="text-xs text-muted">Wrap a word in *stars* to show it in the italic accent font.</p>
+                <h3 class="pt-4 text-xl">About section</h3>
                 <div><label class="field-label">Small heading</label><input v-model="s.home.about_eyebrow" class="input" /></div>
                 <div><label class="field-label">Title</label><input v-model="s.home.about_title" class="input" /></div>
                 <div><label class="field-label">Text</label><textarea v-model="s.home.about_text" class="input" rows="4"></textarea></div>
@@ -157,9 +166,11 @@ const del = (arr, i) => arr.splice(i, 1);
                 </div>
                 <div>
                     <label class="field-label">Heading font</label>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" @click="s.appearance.heading_font = 'serif'" :class="['rounded-xl border p-4 text-left', s.appearance.heading_font !== 'sans' ? 'border-brand bg-brand/10' : 'border-line']"><span class="block text-2xl" style="font-family: 'Fraunces Variable', serif">Elegant serif</span><span class="text-xs text-muted">Luxury, editorial feel</span></button>
-                        <button type="button" @click="s.appearance.heading_font = 'sans'" :class="['rounded-xl border p-4 text-left', s.appearance.heading_font === 'sans' ? 'border-brand bg-brand/10' : 'border-line']"><span class="block text-2xl font-semibold" style="font-family: 'Inter Variable', sans-serif">Modern sans</span><span class="text-xs text-muted">Clean, minimal feel</span></button>
+                    <div class="grid gap-2 sm:grid-cols-3">
+                        <button v-for="[v, title, sub, fam] in FONTS" :key="v" type="button" @click="s.appearance.heading_font = v"
+                                :class="['rounded-xl border p-4 text-left', (s.appearance.heading_font || 'modern') === v ? 'border-brand bg-brand/10' : 'border-line']">
+                            <span class="block text-2xl" :style="{ fontFamily: fam }">{{ title }}</span><span class="text-xs text-muted">{{ sub }}</span>
+                        </button>
                     </div>
                 </div>
                 <div class="rounded-xl border border-dashed border-brand/50 bg-brand/5 p-3 text-xs text-muted">Changes preview live in this admin panel. Click <b>Save this tab</b> to publish them to the website, or reload the page to discard.</div>

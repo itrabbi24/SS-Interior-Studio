@@ -21,7 +21,7 @@ onMounted(async () => (departments.value = (await api.get('/team')).data));
 </script>
 
 <template>
-    <PageHero eyebrow="Our team" title="The people behind every space" text="Architects, engineers, managers and master craftsmen — one in-house team from first sketch to final coat of paint." />
+    <PageHero eyebrow="Our team" title="The *studio*" text="Architects, engineers, managers and master craftsmen — one in-house team from first sketch to final coat of paint." />
     <section class="container-x space-y-20">
         <template v-if="departments">
             <div v-for="(d, k) in departments" :key="d.id">

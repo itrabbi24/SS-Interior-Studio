@@ -19,7 +19,7 @@ const chip = (a) => ['rounded-full px-5 py-2 text-sm', a ? 'bg-ink text-paper' :
 </script>
 
 <template>
-    <PageHero eyebrow="Journal" title="Ideas, stories & practical advice" text="Notes from our studio and sites — to help you plan a better space." />
+    <PageHero eyebrow="Journal" title="Field *notes* from the studio" text="Notes from our studio and sites — to help you plan a better space." />
     <section class="container-x">
         <div v-if="data?.categories.length > 1" class="mb-10 flex flex-wrap gap-2">
             <button @click="go({ category: undefined, page: undefined })" :class="chip(!route.query.category)">All</button>

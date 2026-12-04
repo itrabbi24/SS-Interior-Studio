@@ -25,7 +25,7 @@ class SiteSettings
         return [
             'general' => [
                 'site_name' => 'SS Interior Studio',
-                'tagline' => 'Fusing creativity with design',
+                'tagline' => 'Interior architecture & build, Dhaka',
                 'logo' => '/brand/logo.webp',
                 'logo_dark' => '/brand/logo-dark.webp',
                 'favicon' => '/favicon.png',
@@ -61,34 +61,36 @@ class SiteSettings
                 'facebook_pixel_id' => '',
             ],
             'home' => [
-                'about_eyebrow' => 'About the studio',
-                'about_title' => 'We design thoughtful, livable spaces.',
-                'about_text' => 'SS Interior Studio is a Dhaka-based team of architects, engineers and craftsmen. We turn homes, offices, restaurants and showrooms into spaces that work beautifully every day — planned in detail, built by our own crews, delivered on time.',
+                'hero_title' => 'Rooms with *character*, built to be lived in.',
+                'hero_text' => 'An architecture-led interior studio in Dhaka. We plan, draw and build homes, workplaces and hospitality spaces — with our own engineers and craftsmen on every site.',
+                'about_eyebrow' => 'The studio',
+                'about_title' => 'One team from the *first sketch* to the last screw.',
+                'about_text' => 'Architects, structural, civil and mechanical engineers, project managers and master craftsmen work under one roof. That means one budget, one schedule and one team accountable for the result — no hand-offs, no surprises.',
                 'about_image' => null,
-                'about_points' => ['In-house architects & engineers', 'Own carpentry & finishing teams', 'Transparent budgets & timelines', 'Warranty on workmanship'],
+                'about_points' => ['Architects & engineers in-house', 'Own carpentry, paint & MEP crews', 'Fixed budgets, shared timelines', 'Site supervision every day'],
                 'stats' => [
-                    ['value' => '7+', 'label' => 'Years of practice'],
-                    ['value' => '250+', 'label' => 'Projects delivered'],
-                    ['value' => '420+', 'label' => 'Happy clients'],
-                    ['value' => '25+', 'label' => 'Specialists in-house'],
+                    ['value' => '2019', 'label' => 'Studio founded'],
+                    ['value' => '250+', 'label' => 'Spaces delivered'],
+                    ['value' => '420+', 'label' => 'Clients served'],
+                    ['value' => '25+', 'label' => 'People in the team'],
                 ],
-                'process_title' => 'From first meeting to final handover',
+                'process_title' => 'How a project *unfolds*',
                 'process' => [
-                    ['title' => 'Meet the designer', 'text' => 'We visit your space, listen to how you live or work, and agree on scope and budget.'],
-                    ['title' => 'Concept & 3D layout', 'text' => '2D plans and photoreal 3D views let you see every corner before work begins.'],
-                    ['title' => 'Build & craft', 'text' => 'Our own engineers, carpenters and finishing crews execute on a clear schedule.'],
-                    ['title' => 'Smooth delivery', 'text' => 'A detailed walkthrough, snag list closed, and your space handed over ready to use.'],
+                    ['title' => 'Listen', 'text' => 'A site visit and an honest conversation about how you live or work, what you need and what you can spend.'],
+                    ['title' => 'Draw', 'text' => 'Space plans, 2D drawings and 3D views so every decision is made on paper before anything is built.'],
+                    ['title' => 'Build', 'text' => 'Our engineers and craftsmen execute on a shared schedule with daily supervision and clear reporting.'],
+                    ['title' => 'Hand over', 'text' => 'A walkthrough, a closed snag list and a space that is ready to use from day one.'],
                 ],
-                'cta_title' => 'Have a space in mind? Let’s design it together.',
-                'cta_text' => 'Book a free consultation with our design team — in studio or at your site.',
+                'cta_title' => 'Got a space? Let’s *talk* about it.',
+                'cta_text' => 'Free first consultation — at our studio or on your site.',
                 'cta_image' => null,
             ],
             'appearance' => [
                 'primary_color' => '#3b55a6',     // buttons, links, highlights
-                'accent_color' => '#a8844f',      // small headings, icons, dividers
-                'light_bg' => '#f7f5f2',          // page background in light mode
-                'dark_bg' => '#0e0f12',           // page background in dark mode
-                'heading_font' => 'serif',        // serif (Fraunces) | sans (Inter)
+                'accent_color' => '#b3643f',      // clay accent: dots, small labels, highlights
+                'light_bg' => '#efece6',          // limestone page background in light mode
+                'dark_bg' => '#0b0b0c',           // page background in dark mode
+                'heading_font' => 'modern',       // modern (Inter Tight + serif italics) | serif (Instrument Serif) | classic (Fraunces)
                 'default_theme' => 'system',      // system | light | dark
                 'team_layout' => 'cards',         // cards | grid | minimal | circle
                 'portfolio_layout' => 'masonry',  // masonry | grid

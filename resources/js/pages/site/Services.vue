@@ -14,7 +14,7 @@ onMounted(async () => (services.value = (await api.get('/services')).data));
 </script>
 
 <template>
-    <PageHero eyebrow="Services" title="Everything your space needs, from sketch to handover" text="One accountable team of architects, engineers and craftsmen — so design intent survives all the way to the finished room." />
+    <PageHero eyebrow="Services" title="Sketch to *handover*" text="One accountable team of architects, engineers and craftsmen — so design intent survives all the way to the finished room." />
     <section class="container-x space-y-6">
         <template v-if="services">
             <RouterLink v-for="(s, k) in services" :key="s.id" :to="`/services/${s.slug}`" v-reveal

@@ -1,24 +1,22 @@
 <script setup>
+import { computed } from 'vue';
 import { useSite } from '@/stores/site';
-import { ArrowRight, Phone } from 'lucide-vue-next';
+// v2: the big call-to-action now lives in the footer; this is a slim scrolling ticker of services linking to contact.
 const site = useSite();
+const words = computed(() => {
+    const list = site.services.map((s) => s.title);
+    return list.length ? list : ['Residential', 'Workplace', 'Hospitality', 'Retail', 'Architecture', 'Renovation'];
+});
 </script>
 
 <template>
-    <section class="container-x mt-24">
-        <div class="relative overflow-hidden rounded-[2rem] bg-[#121419] px-6 py-16 text-white ring-1 ring-white/5 sm:px-14 sm:py-20" v-reveal>
-            <img v-if="site.settings.home?.cta_image_url" :src="site.settings.home.cta_image_url" alt="" class="absolute inset-0 size-full object-cover opacity-25" loading="lazy" />
-            <div class="absolute -right-24 -bottom-24 size-96 rounded-full bg-brand/40 blur-3xl"></div>
-            <div class="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-                <div class="max-w-2xl">
-                    <h2 class="text-3xl leading-tight sm:text-5xl">{{ site.settings.home?.cta_title }}</h2>
-                    <p class="mt-4 text-white/70">{{ site.settings.home?.cta_text }}</p>
-                </div>
-                <div class="flex flex-wrap gap-3">
-                    <RouterLink to="/contact-us" class="btn bg-white text-black hover:bg-brand hover:text-white">Book a consultation <ArrowRight class="size-4" /></RouterLink>
-                    <a :href="`tel:${site.settings.contact?.phone}`" class="btn border border-white/30 hover:border-white"><Phone class="size-4" /> Call now</a>
-                </div>
-            </div>
+    <RouterLink to="/contact-us" class="group mt-28 block overflow-hidden border-y border-line py-6" aria-label="Start a project">
+        <div class="marquee flex w-max items-center gap-10 whitespace-nowrap" style="--marquee-speed: 45s">
+            <template v-for="n in 2" :key="n">
+                <span v-for="w in words" :key="`${n}-${w}`" class="flex items-center gap-10 font-display text-3xl text-ink/80 transition group-hover:text-ink sm:text-5xl">
+                    {{ w }} <span class="size-2 rounded-full bg-gold sm:size-3"></span>
+                </span>
+            </template>
         </div>
-    </section>
+    </RouterLink>
 </template>

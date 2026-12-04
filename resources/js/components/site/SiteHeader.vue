@@ -1,94 +1,115 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
-import { Menu, X, Phone, ChevronDown, ArrowUpRight } from 'lucide-vue-next';
+import { ArrowUpRight, Phone, Mail } from 'lucide-vue-next';
 import { useSite } from '@/stores/site';
-import ThemeToggle from './ThemeToggle.vue';
 import { useTheme } from '@/lib/theme';
+import { pad } from '@/lib/text';
+import api from '@/lib/api';
+import ThemeToggle from './ThemeToggle.vue';
 
+/*
+ * v2 header: a floating capsule centred at the top. It tucks away while scrolling down and returns on scroll up.
+ * "Menu" opens a full-screen dark index with numbered links and a project photo preview.
+ */
 const site = useSite();
 const route = useRoute();
 const { isDark } = useTheme();
 const open = ref(false);
+const hidden = ref(false);
 const scrolled = ref(false);
-const onScroll = () => (scrolled.value = scrollY > 24);
+let lastY = 0;
+const onScroll = () => {
+    const y = scrollY;
+    scrolled.value = y > 40;
+    hidden.value = y > 320 && y > lastY && !open.value;
+    lastY = y;
+};
 onMounted(() => { onScroll(); addEventListener('scroll', onScroll, { passive: true }); });
-onUnmounted(() => removeEventListener('scroll', onScroll));
+onUnmounted(() => { removeEventListener('scroll', onScroll); document.body.classList.remove('overflow-hidden'); });
 watch(() => route.fullPath, () => (open.value = false));
 watch(open, (v) => document.body.classList.toggle('overflow-hidden', v));
 
-// Over the home hero the header is transparent with light text.
-const overHero = computed(() => route.name === 'home' && !scrolled.value && !open.value);
-const logo = computed(() => (isDark.value || overHero.value) ? site.settings.general?.logo_dark_url : site.settings.general?.logo_url);
-
+const logo = computed(() => (isDark.value ? site.settings.general?.logo_dark_url : site.settings.general?.logo_url));
 const links = [
-    { to: '/', label: 'Home' },
-    { to: '/services', label: 'Services', dropdown: true },
-    { to: '/portfolio', label: 'Portfolio' },
-    { to: '/team', label: 'Our Team' },
+    { to: '/portfolio', label: 'Work' },
+    { to: '/services', label: 'Services' },
+    { to: '/team', label: 'Studio' },
     { to: '/blog', label: 'Journal' },
     { to: '/contact-us', label: 'Contact' },
 ];
-const isActive = (to) => (to === '/' ? route.path === '/' : route.path.startsWith(to));
+const isActive = (to) => route.path.startsWith(to);
+
+// Menu preview images: a few project covers, swapped as you hover links.
+const previews = ref([]);
+const hover = ref(0);
+watch(open, async (v) => {
+    if (v && !previews.value.length) {
+        try { previews.value = (await api.get('/projects', { params: { per_page: 5 }, silent: true })).data.projects.data.map((p) => p.cover_url).filter(Boolean); } catch { /* optional */ }
+    }
+});
 </script>
 
 <template>
-    <header :class="['fixed inset-x-0 top-0 z-50 transition-all duration-500',
-                     overHero ? 'text-white' : 'border-b border-line/70 bg-paper/85 text-ink backdrop-blur-xl',
-                     scrolled ? 'py-2' : 'py-3 sm:py-4']">
-        <div class="container-x flex items-center justify-between gap-4">
+    <header :class="['fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-transform duration-500 sm:px-5 sm:pt-4', hidden ? '-translate-y-28' : '']">
+        <div :class="['mx-auto flex max-w-[1180px] items-center justify-between gap-3 rounded-full border py-2 pr-2 pl-5 transition-all duration-500',
+                      scrolled || open ? 'border-line bg-surface/80 shadow-[0_8px_30px_-12px_rgba(0,0,0,.25)] backdrop-blur-xl' : 'border-transparent bg-transparent']">
             <RouterLink to="/" class="shrink-0" aria-label="SS Interior Studio — home">
-                <img :src="logo" :alt="site.settings.general?.site_name" width="140" height="64"
-                     :class="['w-auto transition-all duration-500', scrolled ? 'h-9' : 'h-11 sm:h-12']" />
+                <img :src="logo" :alt="site.settings.general?.site_name" width="120" height="54" class="h-8 w-auto sm:h-9" />
             </RouterLink>
 
-            <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
-                <div v-for="l in links" :key="l.to" class="group relative">
-                    <RouterLink :to="l.to"
-                                :class="['inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition',
-                                         isActive(l.to) ? (overHero ? 'bg-white/15' : 'bg-surface-2') : 'opacity-80 hover:opacity-100']">
-                        {{ l.label }} <ChevronDown v-if="l.dropdown && site.services.length" class="size-3.5 transition group-hover:rotate-180" />
-                    </RouterLink>
-                    <div v-if="l.dropdown && site.services.length"
-                         class="invisible absolute top-full left-0 pt-3 opacity-0 transition-all duration-300 group-hover:visible group-hover:opacity-100">
-                        <div class="card w-72 p-2 text-ink shadow-2xl shadow-black/10">
-                            <RouterLink v-for="s in site.services" :key="s.id" :to="`/services/${s.slug}`"
-                                        class="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm hover:bg-surface-2">
-                                {{ s.title }} <ArrowUpRight class="size-3.5 text-muted" />
-                            </RouterLink>
-                        </div>
-                    </div>
-                </div>
+            <nav class="hidden items-center lg:flex" aria-label="Main">
+                <RouterLink v-for="(l, k) in links" :key="l.to" :to="l.to"
+                            :class="['group relative px-4 py-2 text-[13px] font-medium transition', isActive(l.to) ? 'text-ink' : 'text-muted hover:text-ink']">
+                    <sup class="mr-0.5 text-[9px] text-gold">{{ pad(k + 1) }}</sup>{{ l.label }}
+                    <span :class="['absolute inset-x-4 bottom-1 h-px origin-left bg-ink transition-transform duration-300', isActive(l.to) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100']"></span>
+                </RouterLink>
             </nav>
 
-            <div class="flex items-center gap-2">
-                <a :href="`tel:${site.settings.contact?.phone}`" class="hidden items-center gap-2 text-sm font-medium xl:flex">
-                    <Phone class="size-4" /> {{ site.settings.contact?.phone }}
-                </a>
-                <ThemeToggle :class="overHero ? 'border-white/30' : ''" />
-                <RouterLink to="/contact-us" :class="['hidden sm:inline-flex', overHero ? 'btn bg-white text-black hover:bg-white/90' : 'btn-primary']">Book a consultation</RouterLink>
-                <button class="grid size-10 place-items-center rounded-full border lg:hidden" :class="overHero ? 'border-white/30' : 'border-line'"
+            <div class="flex items-center gap-1.5">
+                <ThemeToggle />
+                <RouterLink to="/contact-us" class="group hidden items-center gap-2 rounded-full bg-ink py-1.5 pr-1.5 pl-5 text-[13px] font-medium text-paper transition hover:bg-brand hover:text-brand-ink sm:inline-flex">
+                    Start a project
+                    <span class="grid size-8 place-items-center rounded-full bg-paper text-ink transition group-hover:rotate-45"><ArrowUpRight class="size-4" /></span>
+                </RouterLink>
+                <button class="inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-[13px] font-medium lg:hidden"
                         @click="open = !open" :aria-expanded="open" aria-label="Toggle menu">
-                    <X v-if="open" class="size-5" /><Menu v-else class="size-5" />
+                    <span class="relative block h-2.5 w-4">
+                        <span :class="['absolute inset-x-0 top-0 h-px bg-current transition', open ? 'top-1/2 rotate-45' : '']"></span>
+                        <span :class="['absolute inset-x-0 bottom-0 h-px bg-current transition', open ? 'bottom-1/2 -rotate-45' : '']"></span>
+                    </span>
+                    {{ open ? 'Close' : 'Menu' }}
                 </button>
             </div>
         </div>
-
     </header>
-    <!-- Mobile menu is teleported: the header's backdrop-blur would otherwise clip a fixed child. -->
+
+    <!-- Full-screen menu (teleported: a blurred parent would clip a fixed child) -->
     <Teleport to="body">
-        <Transition enter-from-class="opacity-0 -translate-y-4" leave-to-class="opacity-0 -translate-y-4"
-                    enter-active-class="transition duration-300" leave-active-class="transition duration-200">
-            <div v-if="open" class="fixed inset-x-0 top-0 bottom-0 z-40 pt-20 overflow-y-auto bg-paper px-5 pt-6 pb-10 lg:hidden">
-                <nav class="flex flex-col" aria-label="Mobile">
-                    <RouterLink v-for="l in links" :key="l.to" :to="l.to"
-                                :class="['border-b border-line py-4 font-display text-3xl', isActive(l.to) ? 'text-brand' : '']">{{ l.label }}</RouterLink>
-                </nav>
-                <div class="mt-8 space-y-3 text-sm text-muted">
-                    <a :href="`tel:${site.settings.contact?.phone}`" class="flex items-center gap-2"><Phone class="size-4" /> {{ site.settings.contact?.phone }}</a>
-                    <p>{{ site.settings.contact?.email }}</p>
+        <Transition enter-from-class="opacity-0" leave-to-class="opacity-0" enter-active-class="transition duration-500" leave-active-class="transition duration-300">
+            <div v-if="open" class="fixed inset-0 z-40 overflow-y-auto bg-night text-white">
+                <div class="container-x grid min-h-full gap-10 pt-28 pb-10 lg:grid-cols-2">
+                    <nav class="flex flex-col justify-center" aria-label="Mobile">
+                        <RouterLink v-for="(l, k) in [{ to: '/', label: 'Home' }, ...links]" :key="l.to" :to="l.to" @mouseenter="hover = k"
+                                    class="group flex items-baseline gap-4 border-b border-white/10 py-3 sm:py-4"
+                                    :style="{ transitionDelay: `${k * 40}ms` }">
+                            <span class="w-7 text-xs text-white/40">{{ pad(k) }}</span>
+                            <span class="font-display text-5xl transition group-hover:translate-x-2 group-hover:text-white sm:text-6xl"
+                                  :class="(l.to === '/' ? route.path === '/' : isActive(l.to)) ? 'text-white' : 'text-white/60'">{{ l.label }}</span>
+                        </RouterLink>
+                    </nav>
+                    <div class="flex flex-col justify-end gap-8">
+                        <div v-if="previews.length" class="relative hidden aspect-[4/3] overflow-hidden rounded-[1.5rem] lg:block">
+                            <img v-for="(src, k) in previews" :key="src" :src="src" alt="" :class="['absolute inset-0 size-full object-cover transition duration-700', k === hover % previews.length ? 'scale-100 opacity-100' : 'scale-105 opacity-0']" />
+                        </div>
+                        <div class="grid gap-3 text-sm text-white/70 sm:grid-cols-2">
+                            <a :href="`tel:${site.settings.contact?.phone}`" class="flex items-center gap-2 hover:text-white"><Phone class="size-4" /> {{ site.settings.contact?.phone }}</a>
+                            <a :href="`mailto:${site.settings.contact?.email}`" class="flex items-center gap-2 break-all hover:text-white"><Mail class="size-4 shrink-0" /> {{ site.settings.contact?.email }}</a>
+                            <p class="sm:col-span-2">{{ site.settings.contact?.address }}</p>
+                        </div>
+                        <RouterLink to="/contact-us" class="btn w-full bg-white text-black hover:bg-brand hover:text-white sm:w-auto sm:self-start">Start a project <ArrowUpRight class="size-4" /></RouterLink>
+                    </div>
                 </div>
-                <RouterLink to="/contact-us" class="btn-brand mt-8 w-full">Book a consultation</RouterLink>
             </div>
         </Transition>
     </Teleport>

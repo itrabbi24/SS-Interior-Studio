@@ -112,9 +112,10 @@ class LegacyImportSeeder extends Seeder
         // Hero slides from the best project photos, if none exist yet.
         if (! HeroSlide::exists()) {
             $copy = [
-                ['Interior design & build studio', 'Fusing creativity with design', 'Homes, offices and restaurants across Dhaka — designed in detail and built by our own team.'],
-                ['Residential interiors', 'Innovate your home with intent', 'Thoughtful layouts, warm materials and lighting that make every room feel like yours.'],
-                ['Commercial & office', 'Workspaces that work beautifully', 'From buying houses to aviation offices — spaces that reflect your brand and help teams thrive.'],
+                // v2 copy — written fresh, nothing reused from the old site.
+                ['Residential', 'Rooms with character', 'Homes planned around how you actually live.'],
+                ['Workplace', 'Offices people want to come to', 'Fit-outs that carry your brand into every corner.'],
+                ['Hospitality', 'Drawn and built in-house', 'One team from the first sketch to the last screw.'],
             ];
             $projects = Project::whereNotNull('cover_image')->orderBy('sort_order')->get()->values();
             foreach ($copy as $i => [$eyebrow, $title, $sub]) {

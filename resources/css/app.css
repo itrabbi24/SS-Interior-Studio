@@ -1,41 +1,51 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
-@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/inter-tight';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/fraunces'; /* kept for the optional "classic serif" heading style */
 
 @source '../js/**/*.vue';
 @source '../views/**/*.blade.php';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Design tokens: warm gallery-white in light mode, deep charcoal in dark. Brand blue from the SS logo "e". */
+/*
+ * v2 "Atelier" design language — editorial, architectural, calm.
+ * Limestone + charcoal base, logo blue for actions, clay accent. Tight grotesk headings with italic serif accents (<em>).
+ * --*-base vars are injected from Admin → Settings → Appearance (see app.blade.php / lib/theme.js).
+ */
 :root {
-    /* --*-base vars are injected from Admin → Settings → Appearance (see app.blade.php / lib/theme.js). */
-    --paper: var(--light-bg, #f7f5f2);
-    --surface: color-mix(in oklab, var(--paper) 30%, #ffffff);
-    --surface-2: color-mix(in oklab, var(--paper) 94%, #000000);
-    --ink: #17181c;
-    --muted: #5f6168;
-    --line: #e3ded6;
+    --paper: var(--light-bg, #efece6);
+    --surface: color-mix(in oklab, var(--paper) 45%, #ffffff);
+    --surface-2: color-mix(in oklab, var(--paper) 92%, #000000);
+    --ink: #121212;
+    --muted: #67645e;
+    --line: color-mix(in oklab, var(--paper) 82%, #000000);
     --brand: var(--brand-base, #3b55a6);
     --brand-ink: #ffffff;
-    --gold: var(--accent-base, #a8844f);
-    --heading-font: var(--heading-font-base, 'Fraunces Variable', ui-serif, Georgia, serif);
+    --gold: var(--accent-base, #b3643f);
+    --night: #0b0b0c;
+    --heading-font: var(--heading-font-base, 'Inter Tight Variable', ui-sans-serif, system-ui, sans-serif);
+    --heading-weight: var(--heading-weight-base, 600);
+    --serif: 'Instrument Serif', ui-serif, Georgia, serif;
 }
 .dark {
-    --paper: var(--dark-bg, #0e0f12);
-    --surface: color-mix(in oklab, var(--paper) 93%, #ffffff);
-    --surface-2: color-mix(in oklab, var(--paper) 87%, #ffffff);
-    --ink: #eeece8;
-    --muted: #9a9ca3;
-    --line: #2a2d35;
-    --brand: color-mix(in oklab, var(--brand-base, #3b55a6) 58%, white);
-    --brand-ink: #0e0f12;
-    --gold: color-mix(in oklab, var(--accent-base, #a8844f) 75%, white);
+    --paper: var(--dark-bg, #0b0b0c);
+    --surface: color-mix(in oklab, var(--paper) 94%, #ffffff);
+    --surface-2: color-mix(in oklab, var(--paper) 88%, #ffffff);
+    --ink: #ece9e3;
+    --muted: #96938c;
+    --line: color-mix(in oklab, var(--paper) 84%, #ffffff);
+    --brand: color-mix(in oklab, var(--brand-base, #3b55a6) 55%, white);
+    --brand-ink: #0b0b0c;
+    --gold: color-mix(in oklab, var(--accent-base, #b3643f) 72%, white);
 }
 
 @theme inline {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
     --font-display: var(--heading-font);
+    --font-serif: var(--serif);
     --color-paper: var(--paper);
     --color-surface: var(--surface);
     --color-surface-2: var(--surface-2);
@@ -45,28 +55,31 @@
     --color-brand: var(--brand);
     --color-brand-ink: var(--brand-ink);
     --color-gold: var(--gold);
+    --color-night: var(--night);
 }
 
 @layer base {
     html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
     body { transition: background-color .3s, color .3s; }
     ::selection { background: var(--brand); color: var(--brand-ink); }
-    h1, h2, h3, .font-display { font-family: var(--heading-font); font-optical-sizing: auto; letter-spacing: -0.02em; }
+    h1, h2, h3, .font-display { font-family: var(--heading-font); font-weight: var(--heading-weight); letter-spacing: -0.035em; }
+    /* Italic serif accent inside headings: <h1>Rooms with <em>character</em></h1> */
+    h1 em, h2 em, h3 em, .font-display em, .serif-accent { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
     :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
     img { content-visibility: auto; }
 }
 
 /* Composable utilities (Tailwind v4 @utility so they can be @apply-ed and used with variants) */
-@utility container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+@utility container-x { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12; }
 @utility eyebrow {
-    @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold;
-    &::before { content: ''; @apply h-px w-8 bg-current; }
+    @apply inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted;
+    &::before { content: ''; @apply size-1.5 rounded-full bg-gold; }
 }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300 disabled:cursor-not-allowed disabled:opacity-60; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition duration-300 disabled:cursor-not-allowed disabled:opacity-60; }
 @utility btn-primary { @apply btn bg-ink text-paper hover:bg-brand hover:text-brand-ink; }
 @utility btn-brand { @apply btn bg-brand text-brand-ink shadow-lg shadow-brand/20 hover:brightness-110; }
 @utility btn-ghost { @apply btn border border-line hover:border-ink; }
-@utility card { @apply rounded-2xl border border-line bg-surface; }
+@utility card { @apply rounded-[1.25rem] border border-line bg-surface; }
 @utility field-label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted; }
 @utility input { @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-brand focus:ring-4 focus:ring-brand/15; }
 @utility prose-cms {
@@ -79,7 +92,7 @@
     & a { @apply text-brand underline underline-offset-4; }
     & img { @apply my-6 rounded-xl; }
     & strong { @apply text-ink; }
-    & blockquote { @apply my-6 border-l-2 border-gold pl-5 italic; }
+    & blockquote { @apply my-8 border-l-2 border-gold pl-6 font-serif text-2xl italic text-ink; }
 }
 
 /* Scroll-reveal (v-reveal directive) */
@@ -102,3 +115,14 @@
 /* Tiptap */
 .tiptap { min-height: 260px; outline: none; padding: 1rem; }
 .tiptap p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; color: var(--muted); pointer-events: none; height: 0; }
+
+/* Infinite marquee (hero image strip, ticker) */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee var(--marquee-speed, 60s) linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 18s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .marquee, .spin-slow { animation: none; } }
+
+/* Hairline grid texture used behind headers */
+.grid-lines { background-image: linear-gradient(to right, var(--line) 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
