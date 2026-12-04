@@ -1,61 +1,69 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SS Interior Studio — Website & CMS (v2)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Modern, SEO-friendly single-page website for **SS Interior Studio** (Dhaka) with a full admin CMS.
 
-## About Laravel
+- **Stack:** Laravel 13 · Vue 3 (SPA, Vue Router, Pinia) · Tailwind CSS 4 · MySQL 8 · Sanctum
+- **UI:** vue-sonner toasts · SweetAlert2 confirmations · Tiptap rich-text editor · drag & drop ordering
+- **Light / dark / system theme**, fully responsive (mobile → desktop)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Website** — Home (hero slider, about, stats, services, featured portfolio, process, testimonials, team, journal, CTA) ·
+Services + detail · Portfolio with category filters and per-project photo galleries (masonry / grid / carousel + full-screen
+lightbox with swipe & keyboard) · Team (4 switchable designs) · Journal (blog) · Contact form (spam honeypot, rate limited) ·
+WhatsApp button.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**CMS (`/admin`)** — Dashboard · Projects & galleries (bulk photo upload, auto WebP optimisation, captions, drag reorder,
+choose cover) · Categories · Hero slider · Services · Team & departments (drag between departments, change team page design) ·
+Testimonials · Journal articles · Messages inbox · Site settings (brand, logos, contact, hours, social, home-page texts,
+theme colours & presets, heading font, SEO & tracking IDs, footer) · My account.
 
-## Learning Laravel
+**SEO** — Server-rendered `<title>`, description, canonical, Open Graph and JSON-LD (`InteriorDesigner`) per URL, real 404
+status codes, `/sitemap.xml`, `/robots.txt`, 301 redirects from old-site URLs (`/portfolio/{id}`, `/service-details`).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Local setup
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```bash
+composer install
+npm install
+cp .env.example .env && php artisan key:generate
+# set DB_* and ADMIN_EMAIL / ADMIN_PASSWORD in .env
+php artisan migrate --seed
+php artisan storage:link
+npm run build        # or: npm run dev
+php artisan serve
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Admin login: `/admin/login` with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `.env` (a random password is printed if left empty).
 
-## Laravel Sponsors
+### Importing content from the old site (one time)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Import the old SQL dump into a separate database, then set in `.env`:
 
-### Premium Partners
+```
+LEGACY_DB_DATABASE=ss_legacy
+LEGACY_PUBLIC_PATH="/path/to/old-site/public"
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+and run `php artisan db:seed --class=LegacyImportSeeder`. It imports portfolio categories, projects (extracting the photos
+embedded in the old project descriptions into real galleries) and team members with photos. Safe to re-run.
 
-## Contributing
+## Production deployment
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. `.env`: `APP_ENV=production`, `APP_DEBUG=false`, correct `APP_URL` (https), DB credentials, a strong `ADMIN_PASSWORD`.
+2. `composer install --no-dev --optimize-autoloader`
+3. `npm ci && npm run build` (or upload the built `public/build` folder)
+4. `php artisan migrate --force --seed` (first deploy) · `php artisan storage:link`
+5. `php artisan optimize`
+6. Point the web root to `public/`. Make `storage/` and `bootstrap/cache/` writable.
+7. Change the admin password from **Admin → My account** after first login.
+8. Submit `https://your-domain/sitemap.xml` in Google Search Console.
 
-## Code of Conduct
+## Tests
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan test
+```
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+Developed by [RotexIT](https://rotexit.com)

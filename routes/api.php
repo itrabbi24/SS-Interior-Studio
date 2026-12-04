@@ -1,0 +1,65 @@
+<?php
+
+use App\Http\Controllers\Api\Admin;
+use App\Http\Controllers\Api\PublicController;
+use Illuminate\Support\Facades\Route;
+
+/*
+| Public API (consumed by the Vue SPA)
+*/
+Route::controller(PublicController::class)->group(function () {
+    Route::get('site', 'site');
+    Route::get('home', 'home');
+    Route::get('services', 'services');
+    Route::get('services/{slug}', 'service');
+    Route::get('projects', 'projects');
+    Route::get('projects/{slug}', 'project');
+    Route::get('team', 'team');
+    Route::get('posts', 'posts');
+    Route::get('posts/{slug}', 'post');
+    Route::post('contact', 'contact')->middleware('throttle:5,1');
+});
+
+/*
+| Admin API (Sanctum bearer token)
+*/
+Route::prefix('admin')->group(function () {
+    Route::post('login', [Admin\AuthController::class, 'login'])->middleware('throttle:6,1');
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get('me', [Admin\AuthController::class, 'me']);
+        Route::post('logout', [Admin\AuthController::class, 'logout']);
+        Route::put('profile', [Admin\AuthController::class, 'updateProfile']);
+        Route::get('dashboard', Admin\DashboardController::class);
+
+        Route::get('settings', [Admin\SettingsController::class, 'index']);
+        Route::put('settings/{group}', [Admin\SettingsController::class, 'update']);
+        Route::post('upload', [Admin\UploadController::class, 'store']);
+
+        $crud = [
+            'slides' => Admin\HeroSlideController::class,
+            'services' => Admin\ServiceController::class,
+            'project-categories' => Admin\ProjectCategoryController::class,
+            'projects' => Admin\ProjectController::class,
+            'team-departments' => Admin\TeamDepartmentController::class,
+            'team-members' => Admin\TeamMemberController::class,
+            'post-categories' => Admin\PostCategoryController::class,
+            'posts' => Admin\PostController::class,
+            'testimonials' => Admin\TestimonialController::class,
+        ];
+        foreach ($crud as $uri => $controller) {
+            Route::post("$uri/reorder", [$controller, 'reorder']);
+            Route::apiResource($uri, $controller)->parameters([$uri => 'id']);
+        }
+
+        Route::post('projects/{project:id}/images', [Admin\ProjectController::class, 'uploadImages']);
+        Route::post('projects/{project:id}/images/reorder', [Admin\ProjectController::class, 'reorderImages']);
+        Route::put('projects/{project:id}/images/{image}', [Admin\ProjectController::class, 'updateImage']);
+        Route::delete('projects/{project:id}/images/{image}', [Admin\ProjectController::class, 'deleteImage']);
+
+        Route::get('messages', [Admin\MessageController::class, 'index']);
+        Route::get('messages/{message}', [Admin\MessageController::class, 'show']);
+        Route::post('messages/{message}/toggle-read', [Admin\MessageController::class, 'toggleRead']);
+        Route::delete('messages/{message}', [Admin\MessageController::class, 'destroy']);
+    });
+});

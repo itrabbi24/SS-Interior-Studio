@@ -1,0 +1,56 @@
+<script setup>
+import { ref, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
+import draggable from 'vuedraggable';
+import { Plus, Trash2, GripVertical, Check, Pencil, X } from 'lucide-vue-next';
+import { useCrud } from '@/lib/crud';
+import PageHeader from '@/components/admin/PageHeader.vue';
+
+// Shared screen for portfolio categories and blog categories (configured via route meta).
+const route = useRoute();
+const { resource, title, count } = route.meta;
+const crud = useCrud(resource, { label: 'category' });
+const name = ref('');
+const editing = ref(null);
+onMounted(() => crud.load());
+
+async function add() {
+    if (!name.value.trim()) return;
+    await crud.save({ name: name.value.trim() });
+    name.value = '';
+    crud.load();
+}
+async function rename(c) {
+    await crud.save({ id: c.id, name: editing.value.name, slug: editing.value.slug });
+    editing.value = null;
+    crud.load();
+}
+</script>
+
+<template>
+    <div class="max-w-3xl">
+        <PageHeader :title="title" :subtitle="resource === 'project-categories' ? 'Used as filters on the portfolio page. Drag to reorder.' : 'Group your journal articles.'" />
+        <form @submit.prevent="add" class="card mb-5 flex gap-2 p-3">
+            <input v-model="name" class="input" placeholder="New category name…" />
+            <button class="btn-brand shrink-0"><Plus class="size-4" /> Add</button>
+        </form>
+        <draggable v-model="crud.items.value" item-key="id" handle=".handle" class="space-y-2" :disabled="resource !== 'project-categories'" @end="crud.reorder()">
+            <template #item="{ element: c }">
+                <div class="card flex items-center gap-3 p-3">
+                    <button v-if="resource === 'project-categories'" class="handle grid size-8 cursor-grab place-items-center text-muted" aria-label="Drag"><GripVertical class="size-4" /></button>
+                    <template v-if="editing?.id === c.id">
+                        <input v-model="editing.name" class="input" @keydown.enter.prevent="rename(c)" />
+                        <input v-model="editing.slug" class="input max-w-48" placeholder="slug" />
+                        <button class="grid size-9 shrink-0 place-items-center rounded-lg bg-brand text-brand-ink" @click="rename(c)" aria-label="Save"><Check class="size-4" /></button>
+                        <button class="grid size-9 shrink-0 place-items-center rounded-lg hover:bg-surface-2" @click="editing = null" aria-label="Cancel"><X class="size-4" /></button>
+                    </template>
+                    <template v-else>
+                        <div class="flex-1"><p class="font-semibold">{{ c.name }}</p><p class="text-xs text-muted">/{{ c.slug }} · {{ c[count] }} item(s)</p></div>
+                        <button class="grid size-9 place-items-center rounded-lg hover:bg-surface-2" @click="editing = { ...c }" aria-label="Rename"><Pencil class="size-4" /></button>
+                        <button class="grid size-9 place-items-center rounded-lg text-red-500 hover:bg-red-500/10" @click="crud.remove(c, c.name)" aria-label="Delete"><Trash2 class="size-4" /></button>
+                    </template>
+                </div>
+            </template>
+        </draggable>
+    </div>
+</template>

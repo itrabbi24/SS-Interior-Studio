@@ -1,0 +1,154 @@
+<script setup>
+import { ref, computed, onMounted } from 'vue';
+import draggable from 'vuedraggable';
+import { toast } from 'vue-sonner';
+import { Plus, Pencil, Trash2, GripVertical, Star, Palette, FolderPlus } from 'lucide-vue-next';
+import api from '@/lib/api';
+import { useCrud } from '@/lib/crud';
+import { useSite } from '@/stores/site';
+import { confirmDelete } from '@/lib/confirm';
+import PageHeader from '@/components/admin/PageHeader.vue';
+import Drawer from '@/components/admin/Drawer.vue';
+import ImageField from '@/components/admin/ImageField.vue';
+import Toggle from '@/components/admin/Toggle.vue';
+import ListInput from '@/components/admin/ListInput.vue';
+import TeamCard from '@/components/site/TeamCard.vue';
+
+const members = useCrud('team-members', { label: 'member' });
+const depts = useCrud('team-departments', { label: 'department' });
+const site = useSite();
+const form = ref(null);
+const deptForm = ref(null);
+const layout = ref('cards');
+
+onMounted(async () => {
+    await Promise.all([members.load(), depts.load()]);
+    layout.value = (await api.get('/admin/settings')).data.appearance.team_layout;
+});
+
+// Members grouped per department, each list draggable; dropping into another group moves the member.
+const groups = computed(() => [...depts.items.value.map((d) => ({ dept: d, list: members.items.value.filter((m) => m.team_department_id === d.id) })),
+    { dept: { id: null, name: 'No department' }, list: members.items.value.filter((m) => !m.team_department_id) }].filter((g) => g.dept.id || g.list.length));
+
+async function onDrop(group, evt) {
+    if (evt.added) {
+        const m = evt.added.element;
+        m.team_department_id = group.dept.id;
+        await api.put(`/admin/team-members/${m.id}`, { name: m.name, team_department_id: group.dept.id });
+    }
+    const ordered = groups.value.flatMap((g) => g.list);
+    await members.reorder(ordered);
+}
+function setList(group, list) {
+    const others = members.items.value.filter((m) => !list.includes(m) && m.team_department_id !== group.dept.id);
+    members.items.value = [...others, ...list];
+}
+
+const edit = (m, deptId = null) => (form.value = m
+    ? { ...m, qualifications: [...(m.qualifications || [])] }
+    : { name: '', designation: '', bio: '', qualifications: [], photo: null, team_department_id: deptId ?? depts.items.value[0]?.id ?? null, is_active: true, is_featured: false });
+async function submit() {
+    const payload = { ...form.value };
+    delete payload.department;
+    await members.save(payload);
+    form.value = null;
+    members.load();
+}
+async function saveDept() {
+    await depts.save(deptForm.value);
+    deptForm.value = null;
+    depts.load();
+}
+async function removeDept(d) {
+    if (!(await confirmDelete(`“${d.name}”`, 'Members in it will be kept but moved to “No department”.'))) return;
+    await api.delete(`/admin/team-departments/${d.id}`);
+    toast.success('Department deleted');
+    await Promise.all([depts.load(), members.load()]);
+}
+async function saveLayout(v) {
+    layout.value = v;
+    await api.put('/admin/settings/appearance', { values: { team_layout: v } });
+    site.settings.appearance.team_layout = v;
+    toast.success('Team design updated on the website');
+}
+const sample = { name: 'Tasmia Jaman', designation: 'Principal Architect', qualifications: ['B.Arch'], photo_url: null };
+</script>
+
+<template>
+    <div>
+        <PageHeader title="Team" subtitle="Departments and members. Drag members to reorder or move between departments.">
+            <button class="btn-ghost" @click="deptForm = { name: '', is_active: true }"><FolderPlus class="size-4" /> Department</button>
+            <button class="btn-brand" @click="edit()"><Plus class="size-4" /> Add member</button>
+        </PageHeader>
+
+        <!-- Design switcher -->
+        <section class="card mb-8 p-5">
+            <div class="mb-4 flex items-center gap-2"><Palette class="size-4 text-brand" /><h2 class="text-lg">Team page design</h2><span class="text-xs text-muted">— applies instantly to the website</span></div>
+            <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                <button v-for="v in ['cards', 'grid', 'circle', 'minimal']" :key="v" type="button" @click="saveLayout(v)"
+                        :class="['overflow-hidden rounded-xl border-2 p-3 text-left transition', layout === v ? 'border-brand' : 'border-line hover:border-muted']">
+                    <div class="pointer-events-none mx-auto h-40 origin-top scale-[.6] overflow-hidden" :class="v === 'minimal' ? 'w-[160%] -ml-[30%]' : 'w-40'"><TeamCard :member="sample" :layout="v" /></div>
+                    <p class="-mt-10 text-sm font-semibold capitalize">{{ v }}</p>
+                </button>
+            </div>
+        </section>
+
+        <div class="space-y-8">
+            <section v-for="g in groups" :key="g.dept.id ?? 'none'">
+                <div class="mb-3 flex items-center gap-2">
+                    <h2 class="text-xl">{{ g.dept.name }}</h2>
+                    <span class="text-xs text-muted">({{ g.list.length }})</span>
+                    <span v-if="g.dept.id && !g.dept.is_active" class="rounded-full bg-surface-2 px-2 text-xs text-muted">Hidden</span>
+                    <span class="flex-1"></span>
+                    <template v-if="g.dept.id">
+                        <button class="grid size-8 place-items-center rounded-lg hover:bg-surface-2" @click="edit(null, g.dept.id)" aria-label="Add member here"><Plus class="size-4" /></button>
+                        <button class="grid size-8 place-items-center rounded-lg hover:bg-surface-2" @click="deptForm = { ...g.dept }" aria-label="Edit department"><Pencil class="size-4" /></button>
+                        <button class="grid size-8 place-items-center rounded-lg text-red-500 hover:bg-red-500/10" @click="removeDept(g.dept)" aria-label="Delete department"><Trash2 class="size-4" /></button>
+                    </template>
+                </div>
+                <draggable :model-value="g.list" @update:model-value="setList(g, $event)" item-key="id" group="team" handle=".handle"
+                           class="grid min-h-16 gap-2 rounded-xl sm:grid-cols-2 xl:grid-cols-3" @change="onDrop(g, $event)">
+                    <template #item="{ element: m }">
+                        <div class="card flex items-center gap-3 p-3">
+                            <button class="handle cursor-grab text-muted" aria-label="Drag"><GripVertical class="size-4" /></button>
+                            <img v-if="m.photo_url" :src="m.photo_url" alt="" class="size-11 rounded-full object-cover" />
+                            <span v-else class="grid size-11 place-items-center rounded-full bg-surface-2 text-sm font-semibold text-muted">{{ m.name[0] }}</span>
+                            <div class="min-w-0 flex-1">
+                                <p class="flex items-center gap-1 truncate text-sm font-semibold">{{ m.name }} <Star v-if="m.is_featured" class="size-3 shrink-0 fill-gold text-gold" /></p>
+                                <p class="truncate text-xs text-muted">{{ m.designation }}</p>
+                            </div>
+                            <span v-if="!m.is_active" class="text-[10px] text-muted uppercase">Hidden</span>
+                            <button class="grid size-8 place-items-center rounded-lg hover:bg-surface-2" @click="edit(m)" aria-label="Edit"><Pencil class="size-4" /></button>
+                            <button class="grid size-8 place-items-center rounded-lg text-red-500 hover:bg-red-500/10" @click="members.remove(m, m.name)" aria-label="Delete"><Trash2 class="size-4" /></button>
+                        </div>
+                    </template>
+                </draggable>
+            </section>
+        </div>
+
+        <Drawer :open="!!form" :title="form?.id ? 'Edit member' : 'New member'" @close="form = null">
+            <form v-if="form" id="member-form" class="space-y-4" @submit.prevent="submit">
+                <ImageField :key="form.id" v-model="form.photo" :url="form.photo_url" label="Photo" folder="team" aspect="aspect-[4/5] max-w-56" hint="Portrait photo works best." />
+                <div><label class="field-label">Name *</label><input v-model="form.name" class="input" required /></div>
+                <div><label class="field-label">Designation</label><input v-model="form.designation" class="input" placeholder="e.g. Senior Architect" /></div>
+                <div><label class="field-label">Department</label><select v-model="form.team_department_id" class="input"><option :value="null">— None —</option><option v-for="d in depts.items.value" :key="d.id" :value="d.id">{{ d.name }}</option></select></div>
+                <ListInput v-model="form.qualifications" label="Qualifications / credentials" placeholder="e.g. B.Arch (BUET)" />
+                <div><label class="field-label">Short bio</label><textarea v-model="form.bio" class="input" rows="3"></textarea></div>
+                <Toggle v-model="form.is_featured" label="Featured" hint="Show on the home page team section" />
+                <Toggle v-model="form.is_active" label="Show on website" />
+            </form>
+            <template #footer>
+                <button class="btn-ghost" @click="form = null">Cancel</button>
+                <button class="btn-brand" form="member-form" :disabled="members.saving.value">Save member</button>
+            </template>
+        </Drawer>
+
+        <Drawer :open="!!deptForm" :title="deptForm?.id ? 'Edit department' : 'New department'" @close="deptForm = null">
+            <form v-if="deptForm" id="dept-form" class="space-y-4" @submit.prevent="saveDept">
+                <div><label class="field-label">Name *</label><input v-model="deptForm.name" class="input" required /></div>
+                <Toggle v-model="deptForm.is_active" label="Show on website" />
+            </form>
+            <template #footer><button class="btn-brand" form="dept-form">Save</button></template>
+        </Drawer>
+    </div>
+</template>
