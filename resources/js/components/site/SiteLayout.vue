@@ -14,6 +14,8 @@ const progress = ref(0);
 const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; progress.value = h > 0 ? scrollY / h : 0; };
 onMounted(() => addEventListener('scroll', onScroll, { passive: true }));
 onUnmounted(() => removeEventListener('scroll', onScroll));
+// Templates can't access window globals (scrollTo), so wrap it here.
+const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 </script>
 
 <template>
@@ -36,7 +38,7 @@ onUnmounted(() => removeEventListener('scroll', onScroll));
         <MessageCircle class="size-7" />
     </a>
     <Transition enter-from-class="opacity-0 translate-y-3" leave-to-class="opacity-0 translate-y-3">
-        <button v-if="progress > 0.15" @click="scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top"
+        <button v-if="progress > 0.15" @click="toTop" aria-label="Back to top"
                 class="fixed right-5 bottom-22 z-40 grid size-11 place-items-center rounded-full border border-line bg-surface/90 text-ink shadow-lg backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-gold hover:text-gold sm:right-7 sm:bottom-24">
             <ArrowUp class="size-4" />
         </button>
