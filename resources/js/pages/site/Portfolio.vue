@@ -52,7 +52,7 @@ const chip = (active) => ['shrink-0 rounded-full px-5 py-2 text-sm font-medium t
         <p v-else class="py-20 text-center text-muted">{{ $t("No projects in this category yet.") }}</p>
 
         <div v-if="meta && meta.current_page < meta.last_page" class="mt-12 text-center">
-            <button class="btn-ghost" :disabled="loading" @click="load(true)">{{ loading ? $t('Loading…') : $t('Load more projects') }}</button>
+            <button class="btn-ghost" :disabled="loading" :aria-busy="!!(loading)" @click="load(true)">{{ loading ? $t('Loading…') : $t('Load more projects') }}</button>
         </div>
     </section>
     <CtaBand />

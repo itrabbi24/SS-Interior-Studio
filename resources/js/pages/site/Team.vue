@@ -86,7 +86,7 @@ onMounted(async () => (departments.value = (await api.get('/team')).data));
                 <div class="mb-8 flex items-center justify-center gap-5" v-reveal>
                     <h2 class="text-2xl sm:text-3xl">{{ d.name }}</h2>
                     <span class="h-px flex-1 bg-line"></span>
-                    <span class="text-sm text-muted">{{ d.members.length }}</span>
+                    <span class="text-sm text-muted">{{ $n(d.members.length) }}</span>
                 </div>
                 <div :class="gridFor()">
                     <div v-for="(m, i) in d.members" :key="m.id" :class="itemFor()" v-reveal="(i % 4) * 70"><TeamCard :member="m" :layout="layout" /></div>

@@ -2,6 +2,8 @@
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
 import flatpickr from 'flatpickr';
 import 'flatpickr/dist/flatpickr.min.css';
+import { Bangla } from 'flatpickr/dist/l10n/bn.js';
+import { locale } from '@/lib/i18n';
 import { CalendarDays, X } from 'lucide-vue-next';
 
 /*
@@ -24,6 +26,7 @@ onMounted(() => {
         altFormat: props.time ? 'j M Y, h:i K' : 'j M Y',
         defaultDate: norm(props.modelValue),
         disableMobile: true,
+        locale: locale.value === 'bn' ? Bangla : 'default', // month/day names in Bangla
         onChange: (_, str) => emit('update:modelValue', str || null),
     });
 });

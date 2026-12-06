@@ -83,7 +83,7 @@ const nice = (n) => fmtNumber(n);
                             <span v-if="showLabel(i)" class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] whitespace-nowrap text-muted">{{ fmtDay(d.date) }}</span>
                             <div v-if="hover === i" class="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 rounded-xl border border-line bg-surface px-3 py-2 text-xs whitespace-nowrap shadow-xl">
                                 <p class="font-semibold">{{ fmtDay(d.date, true) }}</p>
-                                <p class="mt-0.5 text-muted"><span class="font-semibold text-ink">{{ d.visitors }}</span> {{ $t("visitors ·") }} <span class="font-semibold text-ink">{{ d.views }}</span> {{ $t("views") }}</p>
+                                <p class="mt-0.5 text-muted"><span class="font-semibold text-ink">{{ $n(d.visitors) }}</span> {{ $t("visitors ·") }} <span class="font-semibold text-ink">{{ $n(d.views) }}</span> {{ $t("views") }}</p>
                             </div>
                         </div>
                     </div>
@@ -92,7 +92,7 @@ const nice = (n) => fmtNumber(n);
                     <table class="w-full text-sm">
                         <thead class="sticky top-0 bg-surface text-left text-xs text-muted"><tr><th class="py-2">{{ $t("Date") }}</th><th class="py-2 text-right">{{ $t("Visitors") }}</th><th class="py-2 text-right">{{ $t("Page views") }}</th></tr></thead>
                         <tbody class="divide-y divide-line">
-                            <tr v-for="d in [...r.series].reverse()" :key="d.date"><td class="py-2">{{ fmtDay(d.date, true) }}</td><td class="py-2 text-right tabular-nums">{{ d.visitors }}</td><td class="py-2 text-right tabular-nums">{{ d.views }}</td></tr>
+                            <tr v-for="d in [...r.series].reverse()" :key="d.date"><td class="py-2">{{ fmtDay(d.date, true) }}</td><td class="py-2 text-right tabular-nums">{{ $n(d.visitors) }}</td><td class="py-2 text-right tabular-nums">{{ $n(d.views) }}</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -107,7 +107,7 @@ const nice = (n) => fmtNumber(n);
                         <li v-for="p in r.pages" :key="p.label" class="text-sm">
                             <div class="flex items-baseline justify-between gap-3">
                                 <a :href="p.label" target="_blank" class="truncate font-medium hover:text-brand">{{ (p.title || p.label).replace(/\s*\|\s*SS Interior Studio$/, '') }}</a>
-                                <span class="shrink-0 text-xs text-muted tabular-nums"><b class="text-ink">{{ p.views }}</b> {{ $t("views ·") }} {{ p.visitors }} {{ $t("visitors") }}</span>
+                                <span class="shrink-0 text-xs text-muted tabular-nums"><b class="text-ink">{{ $n(p.views) }}</b> {{ $t("views ·") }} {{ $n(p.visitors) }} {{ $t("visitors") }}</span>
                             </div>
                             <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-2"><div class="h-full rounded-full bg-brand" :style="{ width: `${(p.views / r.pages[0].views) * 100}%` }"></div></div>
                             <p class="mt-0.5 truncate text-[11px] text-muted">{{ p.label }}</p>
@@ -138,7 +138,7 @@ const nice = (n) => fmtNumber(n);
                             <li v-for="s in r.sources" :key="s.label" class="flex items-center gap-3 text-sm">
                                 <Globe class="size-4 text-muted" />
                                 <span class="flex-1 truncate">{{ s.label }}</span>
-                                <span class="text-xs tabular-nums text-muted">{{ s.visitors }} {{ $t("visitors") }}</span>
+                                <span class="text-xs tabular-nums text-muted">{{ $n(s.visitors) }} {{ $t("visitors") }}</span>
                             </li>
                             <li v-if="!r.sources.length" class="flex items-center gap-2 text-sm text-muted"><Globe class="size-4" /> {{ $t("No referrals yet.") }}</li>
                         </ul>

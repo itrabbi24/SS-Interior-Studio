@@ -80,10 +80,32 @@
     @apply inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted;
     &::before { content: ''; @apply size-1.5 rounded-full bg-gold; }
 }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition duration-300 disabled:cursor-not-allowed disabled:opacity-60; }
-@utility btn-primary { @apply btn bg-ink text-paper hover:bg-brand hover:text-brand-ink; }
-@utility btn-brand { @apply btn bg-brand text-brand-ink shadow-lg shadow-brand/20 hover:brightness-110; }
-@utility btn-ghost { @apply btn border border-line hover:border-ink; }
+/* Buttons: lift + shadow + shine on hover, press on click (ripple added in lib/buttons.js), spinner while aria-busy. */
+@utility btn {
+    @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-medium transition duration-300 select-none disabled:cursor-not-allowed disabled:opacity-60;
+    transition-property: transform, box-shadow, background-color, color, border-color, filter;
+    &::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .28) 50%, transparent 70%);
+        transform: translateX(-120%); transition: transform .7s ease; }
+    &:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 28px -12px rgb(0 0 0 / .45); }
+    &:hover:not(:disabled)::before { transform: translateX(120%); }
+    &:active:not(:disabled) { transform: translateY(0) scale(.97); box-shadow: 0 4px 12px -6px rgb(0 0 0 / .4); transition-duration: .1s; }
+    &:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+    &[aria-busy='true'] { color: transparent !important; pointer-events: none; opacity: 1; }
+    &[aria-busy='true'] > * { visibility: hidden; }
+    &[aria-busy='true']::after { content: ''; position: absolute; left: 50%; top: 50%; width: 1.15rem; height: 1.15rem; margin: -.575rem 0 0 -.575rem;
+        border-radius: 9999px; border: 2px solid var(--btn-spin, currentColor); border-right-color: transparent; animation: btn-spin .7s linear infinite; }
+}
+@utility btn-primary { @apply btn bg-ink text-paper hover:bg-brand hover:text-brand-ink; --btn-spin: var(--color-paper); }
+@utility btn-brand { @apply btn bg-brand text-brand-ink shadow-lg shadow-brand/20 hover:brightness-110; --btn-spin: var(--color-brand-ink); }
+@utility btn-ghost { @apply btn border border-line hover:border-ink hover:bg-ink hover:text-paper; --btn-spin: var(--color-ink);
+    &::before { background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .18) 50%, transparent 70%); } }
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+/* click ripple (lib/buttons.js) */
+.btn-ripple { position: absolute; z-index: -1; border-radius: 9999px; pointer-events: none; background: currentColor; opacity: .25;
+    transform: scale(0); animation: btn-ripple .6s ease-out forwards; }
+@keyframes btn-ripple { to { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .btn-ripple { display: none; } }
 @utility card { @apply rounded-[1.25rem] border border-line bg-surface; }
 @utility field-label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted; }
 @utility input { @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-brand focus:ring-4 focus:ring-brand/15; }

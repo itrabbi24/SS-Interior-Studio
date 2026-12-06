@@ -613,4 +613,8 @@ export default {
     'Photo gallery strip': 'ছবির গ্যালারি স্ট্রিপ',
     'Blog': 'ব্লগ',
     'Testimonials ': 'মতামত',
+    // team card style names
+    'Spotlight': 'স্পটলাইট', 'Cards': 'কার্ড', 'Overlay': 'ওভারলে', 'Grid': 'গ্রিড', 'Circle': 'গোল', 'Minimal': 'সাধারণ',
+    'Studio founded': 'স্টুডিও প্রতিষ্ঠা',
+    'light': 'লাইট', 'dark': 'ডার্ক',
 };

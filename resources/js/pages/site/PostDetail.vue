@@ -28,7 +28,7 @@ const minutes = (html) => Math.max(1, Math.round(strip(html, 100000).split(' ').
         <div class="container-x max-w-3xl">
             <RouterLink to="/blog" class="text-sm text-muted hover:text-ink">{{ $t("← Journal") }}</RouterLink>
             <template v-if="data">
-                <p class="mt-8 text-xs font-semibold tracking-[0.2em] text-gold uppercase">{{ data.post.category?.name }} · {{ fmt(data.post.published_at) }} · {{ minutes(data.post.body) }} {{ $t("min read") }}</p>
+                <p class="mt-8 text-xs font-semibold tracking-[0.2em] text-gold uppercase">{{ data.post.category?.name }} · {{ fmt(data.post.published_at) }} · {{ $n(minutes(data.post.body)) }} {{ $t("min read") }}</p>
                 <h1 class="mt-4 text-4xl leading-tight sm:text-6xl">{{ data.post.title }}</h1>
                 <p v-if="data.post.excerpt" class="mt-6 text-xl text-muted">{{ data.post.excerpt }}</p>
             </template>

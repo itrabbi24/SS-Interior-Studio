@@ -96,6 +96,7 @@ async function moveDept(d, dir) {
     depts.items.value = list;
     await depts.reorder(list);
 }
+const STYLE_NAMES = { spotlight: 'Spotlight', cards: 'Cards', overlay: 'Overlay', grid: 'Grid', circle: 'Circle', minimal: 'Minimal' };
 const sample = { name: 'Tasmia Jaman', designation: 'Principal Architect', qualifications: ['B.Arch'], photo_url: null };
 </script>
 
@@ -126,7 +127,7 @@ const sample = { name: 'Tasmia Jaman', designation: 'Principal Architect', quali
                 <button v-for="v in ['spotlight', 'cards', 'overlay', 'grid', 'circle', 'minimal']" :key="v" type="button" @click="saveLayout(v)"
                         :class="['overflow-hidden rounded-xl border-2 p-3 text-left transition', layout === v ? 'border-brand' : 'border-line hover:border-muted']">
                     <div class="pointer-events-none mx-auto h-40 origin-top scale-[.6] overflow-hidden" :class="v === 'minimal' ? 'w-[160%] -ml-[30%]' : 'w-40'"><TeamCard :member="sample" :layout="v" /></div>
-                    <p class="-mt-10 text-sm font-semibold capitalize">{{ v }}</p>
+                    <p class="-mt-10 text-sm font-semibold capitalize">{{ $t(STYLE_NAMES[v] || v) }}</p>
                 </button>
             </div>
         </section>
@@ -135,7 +136,7 @@ const sample = { name: 'Tasmia Jaman', designation: 'Principal Architect', quali
             <section v-for="g in groups" :key="g.dept.id ?? 'none'">
                 <div class="mb-3 flex items-center gap-2">
                     <h2 class="text-xl">{{ g.dept.name }}</h2>
-                    <span class="text-xs text-muted">({{ g.list.length }})</span>
+                    <span class="text-xs text-muted">({{ $n(g.list.length) }})</span>
                     <span v-if="g.dept.id && !g.dept.is_active" class="rounded-full bg-surface-2 px-2 text-xs text-muted">{{ $t("Hidden") }}</span>
                     <span class="flex-1"></span>
                     <template v-if="g.dept.id">
@@ -182,7 +183,7 @@ const sample = { name: 'Tasmia Jaman', designation: 'Principal Architect', quali
             </form>
             <template #footer>
                 <button class="btn-ghost" @click="form = null">{{ $t("Cancel") }}</button>
-                <button class="btn-brand" form="member-form" :disabled="members.saving.value">{{ $t("Save member") }}</button>
+                <button class="btn-brand" form="member-form" :disabled="members.saving.value" :aria-busy="!!(members.saving.value)">{{ $t("Save member") }}</button>
             </template>
         </Drawer>
 

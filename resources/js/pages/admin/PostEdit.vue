@@ -51,7 +51,7 @@ async function save() {
         <RouterLink to="/admin/posts" class="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink"><ArrowLeft class="size-4" /> {{ $t("All articles") }}</RouterLink>
         <PageHeader :title="id ? $t('Edit article') : $t('New article')">
             <a v-if="id && form.slug" :href="`/blog/${form.slug}`" target="_blank" class="btn-ghost"><ExternalLink class="size-4" /> {{ $t("View") }}</a>
-            <button class="btn-brand" :disabled="saving" @click="save">{{ saving ? $t('Saving…') : $t('Save article') }}</button>
+            <button class="btn-brand" :disabled="saving" :aria-busy="!!(saving)" @click="save">{{ saving ? $t('Saving…') : $t('Save article') }}</button>
         </PageHeader>
         <div class="grid gap-6 xl:grid-cols-3">
             <section class="card space-y-4 p-6 xl:col-span-2">

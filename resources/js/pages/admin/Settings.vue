@@ -74,7 +74,7 @@ const del = (arr, i) => arr.splice(i, 1);
     <div v-if="s" class="max-w-4xl">
         <PageHeader :title="$t('Site settings')" :subtitle="$t('Everything shown across the website. Each tab saves separately.')">
             <button class="btn-ghost" :title="$t('Use if the website doesn\'t show a change')" @click="clearCache">{{ $t("Clear cache") }}</button>
-            <button class="btn-brand" :disabled="saving || trRef?.saving" @click="save">{{ saving || trRef?.saving ? $t('Saving…') : $t('Save this tab') }}</button>
+            <button class="btn-brand" :disabled="saving || trRef?.saving" :aria-busy="!!(saving || trRef?.saving)" @click="save">{{ saving || trRef?.saving ? $t('Saving…') : $t('Save this tab') }}</button>
         </PageHeader>
         <div class="mb-6 flex gap-1 overflow-x-auto rounded-2xl border border-line bg-surface p-1 [scrollbar-width:none]">
             <button v-for="[k, l] in tabs" :key="k" @click="tab = k" :class="['shrink-0 rounded-xl px-4 py-2 text-sm font-medium transition', tab === k ? 'bg-brand text-brand-ink' : 'text-muted hover:text-ink']">{{ $t(l) }}</button>
@@ -220,7 +220,7 @@ const del = (arr, i) => arr.splice(i, 1);
                 <div>
                     <label class="field-label">{{ $t("Default theme for new visitors") }}</label>
                     <div class="grid grid-cols-3 gap-2">
-                        <button v-for="m in ['system', 'light', 'dark']" :key="m" type="button" @click="s.appearance.default_theme = m" :class="['rounded-xl border p-3 text-sm capitalize', s.appearance.default_theme === m ? 'border-brand bg-brand/10 text-brand' : 'border-line']">{{ m === 'system' ? $t('Follow device') : m }}</button>
+                        <button v-for="m in ['system', 'light', 'dark']" :key="m" type="button" @click="s.appearance.default_theme = m" :class="['rounded-xl border p-3 text-sm capitalize', s.appearance.default_theme === m ? 'border-brand bg-brand/10 text-brand' : 'border-line']">{{ m === 'system' ? $t('Follow device') : $t(m) }}</button>
                     </div>
                     <p class="mt-1 text-xs text-muted">{{ $t("Visitors can still switch with the sun/moon button. Your own preview:") }} <button class="text-brand underline" @click="theme.toggle()">{{ $t("toggle now") }}</button></p>
                 </div>
@@ -233,8 +233,8 @@ const del = (arr, i) => arr.splice(i, 1);
             </template>
 
             <template v-else-if="tab === 'seo'">
-                <div><label class="field-label">{{ $t("Default page title") }} <span class="float-right normal-case">{{ s.seo.title.length }}/60</span></label><input v-model="s.seo.title" class="input" /></div>
-                <div><label class="field-label">{{ $t("Default description") }} <span class="float-right normal-case">{{ s.seo.description.length }}/160</span></label><textarea v-model="s.seo.description" class="input" rows="3"></textarea></div>
+                <div><label class="field-label">{{ $t("Default page title") }} <span class="float-right normal-case">{{ $n(s.seo.title.length) }}/60</span></label><input v-model="s.seo.title" class="input" /></div>
+                <div><label class="field-label">{{ $t("Default description") }} <span class="float-right normal-case">{{ $n(s.seo.description.length) }}/160</span></label><textarea v-model="s.seo.description" class="input" rows="3"></textarea></div>
                 <div><label class="field-label">{{ $t("Keywords") }}</label><textarea v-model="s.seo.keywords" class="input" rows="2"></textarea></div>
                 <ImageField v-model="s.seo.og_image" :url="s.seo.og_image_url" :label="$t('Social share image (1200×630)')" folder="brand" aspect="aspect-[1200/630] max-w-md" :hint="$t('Shown when the site link is shared on Facebook/WhatsApp.')" />
                 <div class="grid gap-4 sm:grid-cols-3">
@@ -254,7 +254,7 @@ const del = (arr, i) => arr.splice(i, 1);
                 </div>
             </template>
         </section>
-        <div class="mt-5 flex justify-end"><button class="btn-brand" :disabled="saving" @click="save">{{ saving ? $t('Saving…') : $t('Save this tab') }}</button></div>
+        <div class="mt-5 flex justify-end"><button class="btn-brand" :disabled="saving" :aria-busy="!!(saving)" @click="save">{{ saving ? $t('Saving…') : $t('Save this tab') }}</button></div>
     </div>
     <div v-else class="grid h-64 place-items-center"><Loader2 class="size-7 animate-spin text-brand" /></div>
 </template>

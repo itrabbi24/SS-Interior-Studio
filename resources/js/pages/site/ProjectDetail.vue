@@ -62,7 +62,7 @@ async function share() {
 
                 <button v-if="p.cover_url" @click="openCover" class="group relative mt-10 block w-full overflow-hidden rounded-3xl bg-surface-2">
                     <img :src="p.cover_url" :alt="p.title" fetchpriority="high" class="aspect-[4/3] w-full object-cover transition duration-1000 group-hover:scale-[1.02] sm:aspect-[21/9]" />
-                    <span v-if="p.images.length" class="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-sm text-white backdrop-blur"><Expand class="size-4" /> {{ $t("View") }} {{ p.images.length }} {{ $t("photos") }}</span>
+                    <span v-if="p.images.length" class="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-sm text-white backdrop-blur"><Expand class="size-4" /> {{ $t("View") }} {{ $n(p.images.length) }} {{ $t("photos") }}</span>
                 </button>
 
                 <div v-if="facts.length || p.excerpt || p.body" class="mt-12 grid gap-12 lg:grid-cols-12">
@@ -83,7 +83,7 @@ async function share() {
 
         <!-- GALLERY: layout chosen per project in admin (masonry / grid / carousel) -->
         <section v-if="p?.images.length" class="container-x mt-20">
-            <h2 class="mb-8 text-3xl">{{ $t("Project gallery") }} <span class="text-lg text-muted">({{ p.images.length }})</span></h2>
+            <h2 class="mb-8 text-3xl">{{ $t("Project gallery") }} <span class="text-lg text-muted">({{ $n(p.images.length) }})</span></h2>
             <div v-if="p.gallery_layout === 'carousel'" class="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4">
                 <button v-for="(img, k) in p.images" :key="img.id" @click="lb = k" class="w-[85%] shrink-0 snap-center overflow-hidden rounded-2xl sm:w-[60%] lg:w-[45%]">
                     <img :src="img.url" :alt="img.caption || `${p.title} photo ${k + 1}`" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105" />

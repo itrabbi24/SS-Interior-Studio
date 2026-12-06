@@ -34,7 +34,7 @@ onMounted(async () => {
             <div v-for="p in crud.items.value" :key="p.id" class="card group overflow-hidden">
                 <RouterLink :to="`/admin/projects/${p.id}`" class="relative block aspect-[4/3] bg-surface-2">
                     <img v-if="p.cover_url" :src="p.cover_url" alt="" class="size-full object-cover" loading="lazy" />
-                    <span class="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-xs text-white backdrop-blur"><Images class="size-3.5" /> {{ p.images_count }}</span>
+                    <span class="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-xs text-white backdrop-blur"><Images class="size-3.5" /> {{ $n(p.images_count) }}</span>
                     <span v-if="p.is_featured" class="absolute top-3 right-3 grid size-7 place-items-center rounded-full bg-gold text-white" :title="$t('Featured on home page')"><Star class="size-3.5 fill-current" /></span>
                 </RouterLink>
                 <div class="flex items-start justify-between gap-2 p-4">

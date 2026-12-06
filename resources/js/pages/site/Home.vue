@@ -89,7 +89,7 @@ onBeforeUnmount(() => clearInterval(timer));
                     <img v-if="heroImages[1]" :src="heroImages[(current + 1) % heroImages.length]" alt="" class="aspect-square size-full object-cover transition-opacity duration-700" />
                 </div>
                 <div class="float-slow absolute top-10 -right-2 rounded-2xl border border-line bg-surface/95 px-4 py-3 shadow-xl backdrop-blur sm:-right-8">
-                    <p class="font-display text-2xl text-brand">{{ new Date().getFullYear() - founded }}{{ $t("+ yrs") }}</p>
+                    <p class="font-display text-2xl text-brand">{{ $n(new Date().getFullYear() - founded) }}{{ $t("+ yrs") }}</p>
                     <p class="text-xs text-muted">{{ $t("designing & building") }}</p>
                 </div>
                 <Illustration name="chair" class="pointer-events-none absolute -right-6 -bottom-10 hidden w-36 text-brand/70 sm:block" />

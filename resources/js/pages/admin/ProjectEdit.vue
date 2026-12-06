@@ -99,7 +99,7 @@ const layouts = [['masonry', 'Masonry', Columns3], ['grid', 'Square grid', Layou
         <RouterLink to="/admin/projects" class="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink"><ArrowLeft class="size-4" /> {{ $t("All projects") }}</RouterLink>
         <PageHeader :title="id ? form.title || $t('Edit project') : $t('New project')">
             <a v-if="id && form.slug" :href="`/portfolio/${form.slug}`" target="_blank" class="btn-ghost"><ExternalLink class="size-4" /> {{ $t("View live") }}</a>
-            <button class="btn-brand" :disabled="saving" @click="save">{{ saving ? $t('Saving…') : id ? $t('Save changes') : $t('Create project') }}</button>
+            <button class="btn-brand" :disabled="saving" :aria-busy="!!(saving)" @click="save">{{ saving ? $t('Saving…') : id ? $t('Save changes') : $t('Create project') }}</button>
         </PageHeader>
 
         <div class="grid gap-6 xl:grid-cols-3">
@@ -113,7 +113,7 @@ const layouts = [['masonry', 'Masonry', Columns3], ['grid', 'Square grid', Layou
                 <!-- GALLERY -->
                 <section class="card p-6">
                     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-                        <div><h2 class="text-xl">{{ $t("Photo gallery") }} <span class="text-sm text-muted">({{ images.length }})</span></h2><p class="text-xs text-muted">{{ $t("Drag to reorder · ★ sets the cover · photos are auto-optimised") }}</p></div>
+                        <div><h2 class="text-xl">{{ $t("Photo gallery") }} <span class="text-sm text-muted">({{ $n(images.length) }})</span></h2><p class="text-xs text-muted">{{ $t("Drag to reorder · ★ sets the cover · photos are auto-optimised") }}</p></div>
                         <button class="btn-primary" :disabled="!id || uploading" @click="fileInput.click()"><UploadCloud class="size-4" /> {{ $t("Add photos") }}</button>
                     </div>
                     <div :class="['mb-5 rounded-xl border-2 border-dashed p-8 text-center text-sm transition', drag ? 'border-brand bg-brand/5' : 'border-line', !id && 'opacity-50']"

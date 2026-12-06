@@ -31,7 +31,7 @@ async function rename(c) {
 
 <template>
     <div class="max-w-3xl">
-        <PageHeader :title="title" :subtitle="resource === 'project-categories' ? $t('Used as filters on the portfolio page. Drag to reorder.') : $t('Group your journal articles.')" />
+        <PageHeader :title="$t(title)" :subtitle="resource === 'project-categories' ? $t('Used as filters on the portfolio page. Drag to reorder.') : $t('Group your journal articles.')" />
         <form @submit.prevent="add" class="card mb-5 flex gap-2 p-3">
             <input v-model="name" class="input" :placeholder="$t('New category name…')" />
             <button class="btn-brand shrink-0"><Plus class="size-4" /> {{ $t("Add") }}</button>

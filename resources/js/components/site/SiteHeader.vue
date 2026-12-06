@@ -62,7 +62,7 @@ watch(open, async (v) => {
             <nav class="hidden items-center lg:flex" :aria-label="$t('Main')">
                 <RouterLink v-for="(l, k) in links" :key="l.to" :to="l.to"
                             :class="['group relative px-4 py-2 text-[13px] font-medium transition', isActive(l.to) ? 'text-ink' : 'text-muted hover:text-ink']">
-                    <sup class="mr-0.5 text-[9px] text-gold">{{ pad(k + 1) }}</sup>{{ $t(l.label) }}
+                    <sup class="mr-0.5 text-[9px] text-gold">{{ $n(pad(k + 1)) }}</sup>{{ $t(l.label) }}
                     <span :class="['absolute inset-x-4 bottom-1 h-px origin-left bg-ink transition-transform duration-300', isActive(l.to) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100']"></span>
                 </RouterLink>
             </nav>
@@ -93,7 +93,7 @@ watch(open, async (v) => {
                         <RouterLink v-for="(l, k) in [{ to: '/', label: $t('Home') }, ...links]" :key="l.to" :to="l.to" @mouseenter="hover = k"
                                     class="group flex items-baseline gap-4 border-b border-white/10 py-3 sm:py-4"
                                     :style="{ transitionDelay: `${k * 40}ms` }">
-                            <span class="w-7 text-xs text-white/40">{{ pad(k) }}</span>
+                            <span class="w-7 text-xs text-white/40">{{ $n(pad(k)) }}</span>
                             <span class="font-display text-5xl transition group-hover:translate-x-2 group-hover:text-white sm:text-6xl"
                                   :class="(l.to === '/' ? route.path === '/' : isActive(l.to)) ? 'text-white' : 'text-white/60'">{{ $t(l.label) }}</span>
                         </RouterLink>

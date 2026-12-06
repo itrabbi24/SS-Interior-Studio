@@ -55,7 +55,7 @@ async function submit() {
                     </div>
                 </div>
                 <label class="flex items-center gap-2 text-sm"><input v-model="form.remember" type="checkbox" class="size-4 accent-[var(--brand)]" /> {{ $t("Keep me signed in for 30 days") }}</label>
-                <button class="btn-brand w-full" :disabled="busy"><LogIn class="size-4" /> {{ busy ? $t('Signing in…') : $t('Sign in') }}</button>
+                <button class="btn-brand w-full" :disabled="busy" :aria-busy="!!(busy)"><LogIn class="size-4" /> {{ busy ? $t('Signing in…') : $t('Sign in') }}</button>
                 <RouterLink to="/" class="block text-center text-sm text-muted hover:text-ink">{{ $t("← Back to website") }}</RouterLink>
             </form>
             <p class="mt-6 text-center text-xs text-muted">{{ $t("Developed by") }} <a href="https://rotexit.com" target="_blank" rel="noopener" class="font-semibold text-brand hover:underline">{{ $t("RotexIT") }}</a></p>

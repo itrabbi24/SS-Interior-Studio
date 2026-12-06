@@ -44,7 +44,7 @@ async function submit() {
             </div>
             <div><label class="field-label" for="c-msg">{{ $t("About your project *") }}</label><textarea id="c-msg" v-model="form.message" rows="6" class="input" :placeholder="$t('Type of space, size, location, timeline…')"></textarea><p v-if="errors.message" class="mt-1 text-xs text-red-500">{{ errors.message[0] }}</p></div>
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <button class="btn-brand" :disabled="sending"><Send class="size-4" /> {{ sending ? $t('Sending…') : $t('Send message') }}</button>
+                <button class="btn-brand" :disabled="sending" :aria-busy="!!(sending)"><Send class="size-4" /> {{ sending ? $t('Sending…') : $t('Send message') }}</button>
                 <p class="text-xs text-muted">{{ $t("Phone or email — we need at least one to reach you.") }}</p>
             </div>
         </form>

@@ -44,18 +44,18 @@ const hello = () => { const h = new Date().getHours(); return t(h < 12 ? 'Good m
         <RouterLink v-if="stats" to="/admin/analytics" class="card mt-6 grid gap-6 p-6 transition hover:border-brand/40 lg:grid-cols-[1fr_1.4fr_1fr]">
             <div>
                 <p class="flex items-center gap-2 text-sm text-muted"><BarChart3 class="size-4 text-brand" /> {{ $t("Visitors · last 7 days") }}</p>
-                <p class="mt-3 font-display text-4xl">{{ stats.totals.visitors }}</p>
+                <p class="mt-3 font-display text-4xl">{{ $n(stats.totals.visitors) }}</p>
                 <p v-if="stats.totals.change !== null" :class="['mt-1 inline-flex items-center gap-1 text-xs font-medium', stats.totals.change >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500']">
                     <component :is="stats.totals.change >= 0 ? TrendingUp : TrendingDown" class="size-3.5" /> {{ stats.totals.change >= 0 ? '+' : '' }}{{ stats.totals.change }}{{ $t("% vs previous week") }} </p>
                 <div class="mt-4 flex gap-5 text-sm">
-                    <div><p class="font-semibold">{{ stats.totals.views }}</p><p class="text-xs text-muted">{{ $t("page views") }}</p></div>
+                    <div><p class="font-semibold">{{ $n(stats.totals.views) }}</p><p class="text-xs text-muted">{{ $t("page views") }}</p></div>
                     <div><p class="font-semibold">{{ stats.totals.today }}</p><p class="text-xs text-muted">{{ $t("today") }}</p></div>
                     <div><p class="flex items-center gap-1.5 font-semibold">{{ stats.totals.online }} <span v-if="stats.totals.online" class="size-2 animate-pulse rounded-full bg-emerald-500"></span></p><p class="text-xs text-muted">{{ $t("right now") }}</p></div>
                 </div>
             </div>
             <div class="flex h-32 items-end gap-1.5">
                 <div v-for="d in stats.series" :key="d.date" class="flex h-full flex-1 flex-col items-center justify-end gap-1" :title="`${d.visitors} visitors · ${d.views} views`">
-                    <span class="text-[10px] tabular-nums text-muted">{{ d.visitors }}</span>
+                    <span class="text-[10px] tabular-nums text-muted">{{ $n(d.visitors) }}</span>
                     <div class="w-full rounded-t-[4px] bg-brand" :style="{ height: d.visitors ? `${Math.max(3, (d.visitors / peak(stats.series)) * 80)}%` : '2px', opacity: d.visitors ? 1 : 0.25 }"></div>
                     <span class="text-[10px] text-muted">{{ dayName(d.date) }}</span>
                 </div>
@@ -63,7 +63,7 @@ const hello = () => { const h = new Date().getHours(); return t(h < 12 ? 'Good m
             <div class="text-sm">
                 <p class="mb-2 text-xs text-muted">{{ $t("Top pages") }}</p>
                 <p v-for="p in stats.pages.slice(0, 3)" :key="p.label" class="flex justify-between gap-3 border-b border-line py-1.5 last:border-0">
-                    <span class="truncate">{{ (p.title || p.label).replace(/\s*\|\s*SS Interior Studio$/, '') }}</span><span class="tabular-nums text-muted">{{ p.views }}</span>
+                    <span class="truncate">{{ (p.title || p.label).replace(/\s*\|\s*SS Interior Studio$/, '') }}</span><span class="tabular-nums text-muted">{{ $n(p.views) }}</span>
                 </p>
                 <p v-if="!stats.pages.length" class="text-muted">{{ $t("No visits yet.") }}</p>
                 <p class="mt-3 inline-flex items-center gap-1 text-brand">{{ $t("Full analytics") }} <ArrowRight class="size-3.5" /></p>
@@ -82,7 +82,7 @@ const hello = () => { const h = new Date().getHours(); return t(h < 12 ? 'Good m
                 <div class="mb-4 flex items-center justify-between"><h2 class="text-xl">{{ $t("Recently updated projects") }}</h2><RouterLink to="/admin/projects" class="inline-flex items-center gap-1 text-sm text-brand">{{ $t("All") }} <ArrowRight class="size-3.5" /></RouterLink></div>
                 <RouterLink v-for="p in data?.projects" :key="p.id" :to="`/admin/projects/${p.id}`" class="flex items-center gap-4 border-b border-line py-3 last:border-0">
                     <img v-if="p.cover_url" :src="p.cover_url" alt="" class="size-12 rounded-lg object-cover" />
-                    <div class="min-w-0 flex-1"><p class="truncate text-sm font-semibold">{{ p.title }}</p><p class="text-xs text-muted">{{ p.category?.name }} · {{ p.images_count }} {{ $t("photos") }}</p></div>
+                    <div class="min-w-0 flex-1"><p class="truncate text-sm font-semibold">{{ p.title }}</p><p class="text-xs text-muted">{{ p.category?.name }} · {{ $n(p.images_count) }} {{ $t("photos") }}</p></div>
                     <span :class="['rounded-full px-2 py-0.5 text-[11px]', p.is_published ? 'bg-emerald-500/15 text-emerald-600' : 'bg-surface-2 text-muted']">{{ p.is_published ? $t('Live') : $t('Draft') }}</span>
                 </RouterLink>
             </section>

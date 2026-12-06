@@ -60,7 +60,7 @@ async function submit() {
             </form>
             <template #footer>
                 <button class="btn-ghost" @click="form = null">{{ $t("Cancel") }}</button>
-                <button class="btn-brand" form="slide-form" :disabled="crud.saving.value">{{ crud.saving.value ? $t('Saving…') : $t('Save slide') }}</button>
+                <button class="btn-brand" form="slide-form" :disabled="crud.saving.value" :aria-busy="!!(crud.saving.value)">{{ crud.saving.value ? $t('Saving…') : $t('Save slide') }}</button>
             </template>
         </Drawer>
     </div>

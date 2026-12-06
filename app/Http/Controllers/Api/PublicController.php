@@ -24,7 +24,7 @@ class PublicController extends Controller
     {
         return [
             'settings' => SiteSettings::public(),
-            'services' => Service::where('is_active', true)->orderBy('sort_order')->get(['id', 'title', 'slug', 'icon']),
+            'services' => Service::where('is_active', true)->orderBy('sort_order')->get(['id', 'title', 'slug', 'icon', 'translations']),
         ];
     }
 
@@ -36,7 +36,7 @@ class PublicController extends Controller
             'gallery' => ProjectImage::whereIn('project_id', Project::published()->select('id'))
                 ->latest('id')->limit(12)->get(['id', 'path', 'project_id']),
             'services' => Service::where('is_active', true)->orderBy('sort_order')->take(6)->get(),
-            'projects' => Project::published()->with('category:id,name,slug')
+            'projects' => Project::published()->with('category:id,name,slug,translations')
                 ->orderByDesc('is_featured')->orderBy('sort_order')->latest('id')->take(8)->get(),
             'testimonials' => Testimonial::where('is_active', true)->orderBy('sort_order')->get(),
             'team' => TeamMember::where('is_active', true)->where('is_featured', true)->orderBy('sort_order')->take(4)->get(),
@@ -55,13 +55,13 @@ class PublicController extends Controller
 
         return [
             'service' => $service,
-            'others' => Service::where('is_active', true)->whereKeyNot($service->id)->orderBy('sort_order')->get(['id', 'title', 'slug', 'icon']),
+            'others' => Service::where('is_active', true)->whereKeyNot($service->id)->orderBy('sort_order')->get(['id', 'title', 'slug', 'icon', 'translations']),
         ];
     }
 
     public function projects(Request $request)
     {
-        $q = Project::published()->with('category:id,name,slug')->withCount('images')
+        $q = Project::published()->with('category:id,name,slug,translations')->withCount('images')
             ->orderByDesc('is_featured')->orderBy('sort_order')->latest('id');
         if ($cat = $request->query('category')) {
             $q->whereHas('category', fn ($c) => $c->where('slug', $cat));
@@ -75,7 +75,7 @@ class PublicController extends Controller
 
     public function project(string $slug)
     {
-        $project = Project::published()->with(['category:id,name,slug', 'images'])
+        $project = Project::published()->with(['category:id,name,slug,translations', 'images'])
             ->where(fn ($q) => $q->where('slug', $slug)->orWhere('legacy_id', is_numeric($slug) ? (int) $slug : -1))
             ->firstOrFail();
 
@@ -95,7 +95,7 @@ class PublicController extends Controller
 
     public function posts(Request $request)
     {
-        $q = Post::published()->with('category:id,name,slug')->latest('published_at');
+        $q = Post::published()->with('category:id,name,slug,translations')->latest('published_at');
         if ($cat = $request->query('category')) {
             $q->whereHas('category', fn ($c) => $c->where('slug', $cat));
         }
@@ -108,7 +108,7 @@ class PublicController extends Controller
 
     public function post(string $slug)
     {
-        $post = Post::published()->with('category:id,name,slug')->where('slug', $slug)->firstOrFail();
+        $post = Post::published()->with('category:id,name,slug,translations')->where('slug', $slug)->firstOrFail();
 
         return [
             'post' => $post,
