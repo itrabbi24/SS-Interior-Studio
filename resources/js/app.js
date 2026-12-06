@@ -4,8 +4,14 @@ import { createHead } from '@unhead/vue/client';
 import App from './App.vue';
 import router from './router';
 import reveal from './lib/reveal';
+import i18n, { locale } from './lib/i18n';
+import { watch } from 'vue';
+import { useSite } from './stores/site';
 
-createApp(App).use(createPinia()).use(createHead()).use(router).directive('reveal', reveal).mount('#app');
+const pinia = createPinia();
+createApp(App).use(pinia).use(createHead()).use(i18n).use(router).directive('reveal', reveal).mount('#app');
+// Language switched: reload translated site settings (pages re-fetch via the :key on RouterView in the layouts).
+watch(locale, () => useSite(pinia).load(true));
 
 // Remove the 3D first-load loader (resources/views/partials/loader.blade.php) once the first page is ready.
 // Page data then shows its own skeletons. Safety timeout so the loader can never get stuck.

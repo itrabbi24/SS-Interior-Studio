@@ -1,4 +1,5 @@
 <script setup>
+import { fmtDate } from '@/lib/i18n';
 import { ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import api from '@/lib/api';
@@ -17,7 +18,7 @@ watch(() => route.params.slug, async (slug) => {
     data.value = null; missing.value = false;
     try { data.value = (await api.get(`/posts/${slug}`)).data; } catch { missing.value = true; }
 }, { immediate: true });
-const fmt = (d) => d && new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmt = (d) => fmtDate(d, { day: 'numeric', month: 'long', year: 'numeric' });
 const minutes = (html) => Math.max(1, Math.round(strip(html, 100000).split(' ').length / 200));
 </script>
 
@@ -25,9 +26,9 @@ const minutes = (html) => Math.max(1, Math.round(strip(html, 100000).split(' ').
     <NotFound v-if="missing" />
     <article v-else class="pt-32 sm:pt-40">
         <div class="container-x max-w-3xl">
-            <RouterLink to="/blog" class="text-sm text-muted hover:text-ink">← Journal</RouterLink>
+            <RouterLink to="/blog" class="text-sm text-muted hover:text-ink">{{ $t("← Journal") }}</RouterLink>
             <template v-if="data">
-                <p class="mt-8 text-xs font-semibold tracking-[0.2em] text-gold uppercase">{{ data.post.category?.name }} · {{ fmt(data.post.published_at) }} · {{ minutes(data.post.body) }} min read</p>
+                <p class="mt-8 text-xs font-semibold tracking-[0.2em] text-gold uppercase">{{ data.post.category?.name }} · {{ fmt(data.post.published_at) }} · {{ minutes(data.post.body) }} {{ $t("min read") }}</p>
                 <h1 class="mt-4 text-4xl leading-tight sm:text-6xl">{{ data.post.title }}</h1>
                 <p v-if="data.post.excerpt" class="mt-6 text-xl text-muted">{{ data.post.excerpt }}</p>
             </template>
@@ -39,7 +40,7 @@ const minutes = (html) => Math.max(1, Math.round(strip(html, 100000).split(' ').
             <div v-if="data.post.tags?.length" class="mt-10 flex flex-wrap gap-2"><span v-for="t in data.post.tags" :key="t" class="rounded-full border border-line px-3 py-1 text-xs text-muted">#{{ t }}</span></div>
         </div>
         <section v-if="data?.related.length" class="container-x mt-24">
-            <h2 class="mb-8 text-3xl">Keep reading</h2>
+            <h2 class="mb-8 text-3xl">{{ $t("Keep reading") }}</h2>
             <div class="grid gap-10 md:grid-cols-3"><PostCard v-for="r in data.related" :key="r.id" :post="r" /></div>
         </section>
         <CtaBand />

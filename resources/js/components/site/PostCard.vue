@@ -1,6 +1,7 @@
 <script setup>
+import { fmtDate } from '@/lib/i18n';
 defineProps({ post: Object });
-const fmt = (d) => (d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+const fmt = (d) => fmtDate(d);
 </script>
 
 <template>
@@ -12,7 +13,7 @@ const fmt = (d) => (d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric'
                 <span class="text-center font-display text-2xl text-ink/50">{{ post.title }}</span>
             </div>
         </div>
-        <p class="mt-5 text-xs font-semibold tracking-[0.2em] text-gold uppercase">{{ post.category?.name || 'Journal' }} · {{ fmt(post.published_at) }}</p>
+        <p class="mt-5 text-xs font-semibold tracking-[0.2em] text-gold uppercase">{{ post.category?.name || $t('Journal') }} · {{ fmt(post.published_at) }}</p>
         <h3 class="mt-2 text-2xl leading-snug transition group-hover:text-brand">{{ post.title }}</h3>
         <p v-if="post.excerpt" class="mt-2 line-clamp-2 text-sm text-muted">{{ post.excerpt }}</p>
     </RouterLink>

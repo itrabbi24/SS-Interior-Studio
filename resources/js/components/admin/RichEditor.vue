@@ -44,19 +44,19 @@ const btn = (active) => ['grid size-8 place-items-center rounded-lg transition',
         <label v-if="label" class="field-label">{{ label }}</label>
         <div class="overflow-hidden rounded-xl border border-line bg-surface focus-within:border-brand">
             <div v-if="editor" class="flex flex-wrap gap-1 border-b border-line p-1.5 [&_svg]:size-4">
-                <button type="button" :class="btn(editor.isActive('bold'))" @click="editor.chain().focus().toggleBold().run()" title="Bold"><Bold /></button>
-                <button type="button" :class="btn(editor.isActive('italic'))" @click="editor.chain().focus().toggleItalic().run()" title="Italic"><Italic /></button>
-                <button type="button" :class="btn(editor.isActive('heading', { level: 2 }))" @click="editor.chain().focus().toggleHeading({ level: 2 }).run()" title="Heading"><Heading2 /></button>
-                <button type="button" :class="btn(editor.isActive('heading', { level: 3 }))" @click="editor.chain().focus().toggleHeading({ level: 3 }).run()" title="Sub-heading"><Heading3 /></button>
-                <button type="button" :class="btn(editor.isActive('bulletList'))" @click="editor.chain().focus().toggleBulletList().run()" title="Bullet list"><List /></button>
-                <button type="button" :class="btn(editor.isActive('orderedList'))" @click="editor.chain().focus().toggleOrderedList().run()" title="Numbered list"><ListOrdered /></button>
-                <button type="button" :class="btn(editor.isActive('blockquote'))" @click="editor.chain().focus().toggleBlockquote().run()" title="Quote"><Quote /></button>
-                <button type="button" :class="btn(false)" @click="editor.chain().focus().setHorizontalRule().run()" title="Divider"><Minus /></button>
-                <button type="button" :class="btn(editor.isActive('link'))" @click="setLink" title="Link"><Link2 /></button>
-                <button type="button" :class="btn(false)" @click="addImage" title="Insert image"><ImagePlus /></button>
+                <button type="button" :class="btn(editor.isActive('bold'))" @click="editor.chain().focus().toggleBold().run()" :title="$t('Bold')"><Bold /></button>
+                <button type="button" :class="btn(editor.isActive('italic'))" @click="editor.chain().focus().toggleItalic().run()" :title="$t('Italic')"><Italic /></button>
+                <button type="button" :class="btn(editor.isActive('heading', { level: 2 }))" @click="editor.chain().focus().toggleHeading({ level: 2 }).run()" :title="$t('Heading')"><Heading2 /></button>
+                <button type="button" :class="btn(editor.isActive('heading', { level: 3 }))" @click="editor.chain().focus().toggleHeading({ level: 3 }).run()" :title="$t('Sub-heading')"><Heading3 /></button>
+                <button type="button" :class="btn(editor.isActive('bulletList'))" @click="editor.chain().focus().toggleBulletList().run()" :title="$t('Bullet list')"><List /></button>
+                <button type="button" :class="btn(editor.isActive('orderedList'))" @click="editor.chain().focus().toggleOrderedList().run()" :title="$t('Numbered list')"><ListOrdered /></button>
+                <button type="button" :class="btn(editor.isActive('blockquote'))" @click="editor.chain().focus().toggleBlockquote().run()" :title="$t('Quote')"><Quote /></button>
+                <button type="button" :class="btn(false)" @click="editor.chain().focus().setHorizontalRule().run()" :title="$t('Divider')"><Minus /></button>
+                <button type="button" :class="btn(editor.isActive('link'))" @click="setLink" :title="$t('Link')"><Link2 /></button>
+                <button type="button" :class="btn(false)" @click="addImage" :title="$t('Insert image')"><ImagePlus /></button>
                 <span class="flex-1"></span>
-                <button type="button" :class="btn(false)" @click="editor.chain().focus().undo().run()" title="Undo"><Undo2 /></button>
-                <button type="button" :class="btn(false)" @click="editor.chain().focus().redo().run()" title="Redo"><Redo2 /></button>
+                <button type="button" :class="btn(false)" @click="editor.chain().focus().undo().run()" :title="$t('Undo')"><Undo2 /></button>
+                <button type="button" :class="btn(false)" @click="editor.chain().focus().redo().run()" :title="$t('Redo')"><Redo2 /></button>
             </div>
             <EditorContent :editor="editor" />
         </div>

@@ -3,12 +3,13 @@
 use App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Api\AnalyticsController;
 use App\Http\Controllers\Api\PublicController;
+use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 
 /*
 | Public API (consumed by the Vue SPA)
 */
-Route::controller(PublicController::class)->group(function () {
+Route::controller(PublicController::class)->middleware(SetLocale::class)->group(function () {
     Route::get('site', 'site');
     Route::get('home', 'home');
     Route::get('services', 'services');
@@ -27,7 +28,7 @@ Route::controller(PublicController::class)->group(function () {
 // Visitor analytics beacon (SPA calls this on each page change).
 Route::post('track', [AnalyticsController::class, 'track'])->middleware('throttle:60,1');
 
-Route::prefix('admin')->group(function () {
+Route::prefix('admin')->middleware(SetLocale::class.':admin')->group(function () {
     Route::post('login', [Admin\AuthController::class, 'login'])->middleware('throttle:6,1');
 
     Route::middleware('auth:sanctum')->group(function () {
@@ -37,6 +38,8 @@ Route::prefix('admin')->group(function () {
         Route::get('dashboard', Admin\DashboardController::class);
 
         Route::get('settings', [Admin\SettingsController::class, 'index']);
+        Route::get('settings/translations', [Admin\SettingsController::class, 'translations']);
+        Route::put('settings/translations/{locale}', [Admin\SettingsController::class, 'updateTranslations']);
         Route::put('settings/{group}', [Admin\SettingsController::class, 'update']);
         Route::post('upload', [Admin\UploadController::class, 'store']);
 

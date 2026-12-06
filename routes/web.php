@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SpaController;
+use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 
 Route::get('sitemap.xml', [SeoController::class, 'sitemap']);
@@ -13,4 +14,4 @@ Route::permanentRedirect('login', '/admin/login');
 Route::permanentRedirect('dashboard', '/admin');
 
 // Everything else is rendered by the Vue SPA; SpaController injects per-page SEO meta server-side.
-Route::get('{any?}', SpaController::class)->where('any', '^(?!api|storage|build|up).*$');
+Route::get('{any?}', SpaController::class)->where('any', '^(?!api|storage|build|up).*$')->middleware(SetLocale::class);

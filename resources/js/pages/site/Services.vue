@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '@/lib/i18n';
 import { ref, onMounted } from 'vue';
 import { Check } from 'lucide-vue-next';
 import api from '@/lib/api';
@@ -8,13 +9,13 @@ import Icon from '@/components/site/Icon.vue';
 import Skeleton from '@/components/site/Skeleton.vue';
 import CtaBand from '@/components/site/CtaBand.vue';
 
-useSeo({ title: 'Interior Design Services', description: 'Residential, office, restaurant, showroom and commercial interior design, 3D visualisation and turnkey fit-out in Dhaka.' });
+useSeo(() => ({ title: t('Interior Design Services'), description: t('Residential, office, restaurant, showroom and commercial interior design, 3D visualisation and turnkey fit-out in Dhaka.') }));
 const services = ref(null);
 onMounted(async () => (services.value = (await api.get('/services')).data));
 </script>
 
 <template>
-    <PageHero eyebrow="Services" title="Sketch to *handover*" text="One accountable team of architects, engineers and craftsmen — so design intent survives all the way to the finished room." />
+    <PageHero :eyebrow="$t('Services')" :title="$t('Sketch to *handover*')" :text="$t('One accountable team of architects, engineers and craftsmen — so design intent survives all the way to the finished room.')" />
     <section class="container-x space-y-6 pt-12">
         <template v-if="services">
             <RouterLink v-for="(s, k) in services" :key="s.id" :to="`/services/${s.slug}`" v-reveal

@@ -13,6 +13,16 @@ class SiteSettings
 {
     public const CACHE_KEY = 'site_settings';
 
+    /** Settings text that has a Bangla version (Admin → Settings → বাংলা). Lists are overlaid item by item. */
+    public const TRANSLATABLE = [
+        'general' => ['site_name', 'tagline'],
+        'contact' => ['address', 'hours'],
+        'seo' => ['title', 'description'],
+        'home' => ['hero_title', 'hero_text', 'about_eyebrow', 'about_title', 'about_text', 'about_points', 'stats',
+            'process_title', 'process', 'cta_title', 'cta_text', 'why_title', 'why_items', 'faq'],
+        'footer' => ['about', 'copyright', 'credit_text'],
+    ];
+
     /** Image keys per group, resolved to *_url on read. */
     public const IMAGE_KEYS = [
         'general' => ['logo', 'logo_dark', 'favicon'],
@@ -30,6 +40,7 @@ class SiteSettings
                 'logo_dark' => '/brand/logo-dark.webp',
                 'favicon' => '/favicon.png',
                 'founded_year' => 2019,
+                'enable_bangla' => false, // EN/BN language switch on site + admin (English is always the default)
             ],
             'contact' => [
                 'phone' => '01949405772',
@@ -153,6 +164,71 @@ class SiteSettings
         });
     }
 
+    /** Stored Bangla (etc.) overrides: ['bn' => ['home' => ['hero_title' => '…']]]. */
+    public static function translations(): array
+    {
+        $v = Setting::where('key', 'translations')->value('value');
+
+        return is_array($v) ? $v : [];
+    }
+
+    public static function putTranslations(string $locale, array $values): void
+    {
+        $clean = [];
+        foreach (self::TRANSLATABLE as $group => $keys) {
+            $clean[$group] = array_intersect_key($values[$group] ?? [], array_flip($keys));
+        }
+        $row = Setting::firstOrNew(['key' => 'translations']);
+        $row->value = array_merge(is_array($row->value) ? $row->value : [], [$locale => $clean]);
+        $row->save();
+        self::flush();
+    }
+
+    /** All settings with the given locale's text laid over the English (blank → English). */
+    public static function localized(?string $locale = null): array
+    {
+        $locale ??= app()->getLocale();
+        if ($locale === 'en') {
+            return self::all();
+        }
+
+        return Cache::rememberForever(self::CACHE_KEY.'_'.$locale, function () use ($locale) {
+            $out = self::all();
+            foreach (self::translations()[$locale] ?? [] as $group => $values) {
+                foreach ($values as $k => $v) {
+                    if (array_key_exists($k, $out[$group] ?? [])) {
+                        $out[$group][$k] = self::overlay($out[$group][$k], $v);
+                    }
+                }
+            }
+
+            return $out;
+        });
+    }
+
+    private static function overlay($base, $tr)
+    {
+        if (is_array($base) && is_array($tr)) {
+            foreach ($tr as $k => $v) {
+                if (array_key_exists($k, $base)) {
+                    $base[$k] = self::overlay($base[$k], $v);
+                }
+            }
+
+            return $base;
+        }
+
+        return is_string($tr) && trim($tr) !== '' ? $tr : $base;
+    }
+
+    public static function flush(): void
+    {
+        Cache::forget(self::CACHE_KEY);
+        foreach (Locale::SUPPORTED as $l) {
+            Cache::forget(self::CACHE_KEY.'_'.$l);
+        }
+    }
+
     public static function get(string $path, $default = null)
     {
         return data_get(self::all(), $path, $default);
@@ -164,12 +240,12 @@ class SiteSettings
         $current = Setting::firstOrNew(['key' => $group]);
         $current->value = array_merge(is_array($current->value) ? $current->value : [], $values);
         $current->save();
-        Cache::forget(self::CACHE_KEY);
+        self::flush();
     }
 
     /** Settings safe to expose publicly (no tracking ids leaking is fine; they are public anyway). */
     public static function public(): array
     {
-        return self::all();
+        return self::localized();
     }
 }

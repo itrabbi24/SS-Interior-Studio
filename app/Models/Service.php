@@ -4,11 +4,15 @@ namespace App\Models;
 
 use App\Models\Concerns\HasSlug;
 use App\Support\Media;
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 
 class Service extends Model
 {
-    use HasSlug;
+    use HasSlug, HasTranslations;
+
+    /** Columns with a Bangla version (translations.bn.*). */
+    protected array $translatable = ['title', 'excerpt', 'body', 'features', 'meta_title', 'meta_description'];
 
     protected $guarded = ['id'];
 

@@ -14,7 +14,7 @@ const kind = computed(() => {
 </script>
 
 <template>
-    <div class="space-y-6" role="status" aria-label="Loading">
+    <div class="space-y-6" role="status" :aria-label="$t('Loading')">
         <div class="flex items-end justify-between gap-4">
             <div class="space-y-3"><Skeleton class="h-8 w-48" /><Skeleton class="h-4 w-72 max-w-[60vw]" /></div>
             <Skeleton class="h-10 w-32 !rounded-full" />

@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 import { ref } from 'vue';
 import { toast } from 'vue-sonner';
 import api from '@/lib/api';
@@ -25,16 +26,16 @@ export function useCrud(resource, { label = 'item' } = {}) {
             const { data } = form.id
                 ? await api.put(`/admin/${resource}/${form.id}`, form)
                 : await api.post(`/admin/${resource}`, form);
-            toast.success(form.id ? `${cap(label)} updated` : `${cap(label)} created`);
+            toast.success(t(form.id ? '{label} updated' : '{label} created', { label: t(cap(label)) }));
             return data;
         } finally { saving.value = false; }
     }
 
     async function remove(item, name) {
-        if (!(await confirmDelete(name ? `“${name}”` : `this ${label}`))) return false;
+        if (!(await confirmDelete(name ? `“${name}”` : t('this {label}', { label: t(label) })))) return false;
         await api.delete(`/admin/${resource}/${item.id}`);
         items.value = items.value.filter((i) => i.id !== item.id);
-        toast.success(`${cap(label)} deleted`);
+        toast.success(t('{label} deleted', { label: t(cap(label)) }));
         return true;
     }
 
@@ -43,13 +44,13 @@ export function useCrud(resource, { label = 'item' } = {}) {
         item[field] = !prev;
         try {
             await api.put(`/admin/${resource}/${item.id}`, { ...strip(item), [field]: item[field] });
-            toast.success('Saved');
+            toast.success(t('Saved'));
         } catch { item[field] = prev; }
     }
 
     async function reorder(list = items.value) {
         await api.post(`/admin/${resource}/reorder`, { ids: list.map((i) => i.id) });
-        toast.success('Order saved');
+        toast.success(t('Order saved'));
     }
 
     return { items, meta, loading, saving, load, save, remove, toggle, reorder };

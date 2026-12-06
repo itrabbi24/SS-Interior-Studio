@@ -35,8 +35,8 @@ const clear = () => { fp?.clear(); emit('update:modelValue', null); };
 <template>
     <div class="relative">
         <CalendarDays class="pointer-events-none absolute top-1/2 left-3.5 z-10 size-4 -translate-y-1/2 text-muted" />
-        <input ref="el" type="text" :placeholder="placeholder" class="input" />
-        <button v-if="modelValue" type="button" @click="clear" class="absolute top-1/2 right-3 z-10 -translate-y-1/2 text-muted hover:text-ink" aria-label="Clear date"><X class="size-4" /></button>
+        <input ref="el" type="text" :placeholder="$t(placeholder)" class="input" />
+        <button v-if="modelValue" type="button" @click="clear" class="absolute top-1/2 right-3 z-10 -translate-y-1/2 text-muted hover:text-ink" :aria-label="$t('Clear date')"><X class="size-4" /></button>
     </div>
 </template>
 

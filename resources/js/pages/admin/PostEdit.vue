@@ -1,4 +1,6 @@
 <script setup>
+import TransFields from '@/components/admin/TransFields.vue';
+import { t } from '@/lib/i18n';
 import DatePicker from '@/components/admin/DatePicker.vue';
 import { ref, computed, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -34,10 +36,10 @@ async function save() {
         delete payload.category;
         if (id.value) {
             await api.put(`/admin/posts/${id.value}`, payload);
-            toast.success('Article saved');
+            toast.success(t('Article saved'));
         } else {
             const { data } = await api.post('/admin/posts', payload);
-            toast.success('Article created');
+            toast.success(t('Article created'));
             router.replace(`/admin/posts/${data.id}`);
         }
     } finally { saving.value = false; }
@@ -46,26 +48,27 @@ async function save() {
 
 <template>
     <div v-if="form">
-        <RouterLink to="/admin/posts" class="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink"><ArrowLeft class="size-4" /> All articles</RouterLink>
-        <PageHeader :title="id ? 'Edit article' : 'New article'">
-            <a v-if="id && form.slug" :href="`/blog/${form.slug}`" target="_blank" class="btn-ghost"><ExternalLink class="size-4" /> View</a>
-            <button class="btn-brand" :disabled="saving" @click="save">{{ saving ? 'Saving…' : 'Save article' }}</button>
+        <RouterLink to="/admin/posts" class="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink"><ArrowLeft class="size-4" /> {{ $t("All articles") }}</RouterLink>
+        <PageHeader :title="id ? $t('Edit article') : $t('New article')">
+            <a v-if="id && form.slug" :href="`/blog/${form.slug}`" target="_blank" class="btn-ghost"><ExternalLink class="size-4" /> {{ $t("View") }}</a>
+            <button class="btn-brand" :disabled="saving" @click="save">{{ saving ? $t('Saving…') : $t('Save article') }}</button>
         </PageHeader>
         <div class="grid gap-6 xl:grid-cols-3">
             <section class="card space-y-4 p-6 xl:col-span-2">
-                <div><label class="field-label">Title *</label><input v-model="form.title" class="input text-lg" required /></div>
-                <div><label class="field-label">Excerpt</label><textarea v-model="form.excerpt" class="input" rows="2"></textarea></div>
-                <RichEditor v-model="form.body" label="Content" />
+                <div><label class="field-label">{{ $t("Title *") }}</label><input v-model="form.title" class="input text-lg" required /></div>
+                <div><label class="field-label">{{ $t("Excerpt") }}</label><textarea v-model="form.excerpt" class="input" rows="2"></textarea></div>
+                <RichEditor v-model="form.body" :label="$t('Content')" />
             </section>
             <aside class="space-y-5">
                 <section class="card space-y-4 p-6">
-                    <Toggle v-model="form.is_published" label="Published" />
-                    <div><label class="field-label">Publish date</label><!-- was: <input type="datetime-local"> --><DatePicker v-model="form.published_at" time /></div>
-                    <div><label class="field-label">Category</label><select v-model="form.post_category_id" class="input"><option :value="null">— None —</option><option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option></select></div>
-                    <ImageField v-model="form.cover_image" :url="form.cover_url" label="Cover image" folder="posts" />
-                    <ListInput v-model="form.tags" label="Tags" />
-                    <div><label class="field-label">URL slug</label><input v-model="form.slug" class="input" placeholder="auto from title" /></div>
+                    <Toggle v-model="form.is_published" :label="$t('Published')" />
+                    <div><label class="field-label">{{ $t("Publish date") }}</label><!-- was: <input type="datetime-local"> --><DatePicker v-model="form.published_at" time /></div>
+                    <div><label class="field-label">{{ $t("Category") }}</label><select v-model="form.post_category_id" class="input"><option :value="null">{{ $t("— None —") }}</option><option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option></select></div>
+                    <ImageField v-model="form.cover_image" :url="form.cover_url" :label="$t('Cover image')" folder="posts" />
+                    <ListInput v-model="form.tags" :label="$t('Tags')" />
+                    <div><label class="field-label">{{ $t("URL slug") }}</label><input v-model="form.slug" class="input" :placeholder="$t('auto from title')" /></div>
                 </section>
+                <TransFields :form="form" :fields="[{ key: 'title', label: 'Title' }, { key: 'excerpt', label: 'Excerpt', type: 'textarea' }, { key: 'body', label: 'Content', type: 'rich' }, { key: 'meta_title', label: 'Meta title' }, { key: 'meta_description', label: 'Meta description', type: 'textarea' }]" />
                 <SeoFields :form="form" :fallback-title="form.title" :fallback-desc="form.excerpt" :path="`/blog/${form.slug || '…'}`" />
             </aside>
         </div>

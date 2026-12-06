@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '@/lib/i18n';
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { Search, CornerDownLeft, FolderKanban, Newspaper, Users, Briefcase, Inbox, Plus, Settings, Zap } from 'lucide-vue-next';
@@ -14,20 +15,20 @@ const input = ref(null);
 
 const ICON = { Project: FolderKanban, Article: Newspaper, Team: Users, Service: Briefcase, Message: Inbox, Action: Zap };
 const ACTIONS = [
-    { type: 'Action', title: 'New project', to: '/admin/projects/new', icon: Plus },
-    { type: 'Action', title: 'New article', to: '/admin/posts/new', icon: Plus },
-    { type: 'Action', title: 'Add team member', to: '/admin/team', icon: Users },
-    { type: 'Action', title: 'Site settings', to: '/admin/settings', icon: Settings },
-    { type: 'Action', title: 'Read messages', to: '/admin/messages', icon: Inbox },
+    { type: 'Action', title: t('New project'), to: '/admin/projects/new', icon: Plus },
+    { type: 'Action', title: t('New article'), to: '/admin/posts/new', icon: Plus },
+    { type: 'Action', title: t('Add team member'), to: '/admin/team', icon: Users },
+    { type: 'Action', title: t('Site settings'), to: '/admin/settings', icon: Settings },
+    { type: 'Action', title: t('Read messages'), to: '/admin/messages', icon: Inbox },
 ];
 const list = computed(() => (q.value.trim().length < 2 ? ACTIONS : results.value));
 
-let t;
+let timer;
 watch(q, (v) => {
     index.value = 0;
-    clearTimeout(t);
+    clearTimeout(timer);
     if (v.trim().length < 2) return (results.value = []);
-    t = setTimeout(async () => { results.value = (await api.get('/admin/search', { params: { q: v }, silent: true })).data.results; }, 200);
+    timer = setTimeout(async () => { results.value = (await api.get('/admin/search', { params: { q: v }, silent: true })).data.results; }, 200);
 });
 watch(open, async (v) => { if (v) { q.value = ''; await nextTick(); input.value?.focus(); } });
 
@@ -56,10 +57,10 @@ defineExpose({ show: () => (open.value = true) });
                 <div class="mx-auto w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl">
                     <div class="flex items-center gap-3 border-b border-line px-4">
                         <Search class="size-5 text-muted" />
-                        <input ref="input" v-model="q" class="h-14 flex-1 bg-transparent text-base outline-none" placeholder="Search projects, articles, team, messages…" />
-                        <kbd class="rounded-md border border-line px-1.5 text-[11px] text-muted">Esc</kbd>
+                        <input ref="input" v-model="q" class="h-14 flex-1 bg-transparent text-base outline-none" :placeholder="$t('Search projects, articles, team, messages…')" />
+                        <kbd class="rounded-md border border-line px-1.5 text-[11px] text-muted">{{ $t("Esc") }}</kbd>
                     </div>
-                    <p v-if="q.trim().length < 2" class="px-4 pt-3 text-[11px] font-semibold tracking-wider text-muted uppercase">Quick actions</p>
+                    <p v-if="q.trim().length < 2" class="px-4 pt-3 text-[11px] font-semibold tracking-wider text-muted uppercase">{{ $t("Quick actions") }}</p>
                     <ul class="max-h-[50vh] overflow-y-auto p-2">
                         <li v-for="(r, k) in list" :key="k">
                             <button @click="go(r)" @mouseenter="index = k"
@@ -70,7 +71,7 @@ defineExpose({ show: () => (open.value = true) });
                                 <CornerDownLeft v-if="k === index" class="size-3.5" />
                             </button>
                         </li>
-                        <li v-if="q.trim().length >= 2 && !list.length" class="px-3 py-8 text-center text-sm text-muted">Nothing found for “{{ q }}”.</li>
+                        <li v-if="q.trim().length >= 2 && !list.length" class="px-3 py-8 text-center text-sm text-muted">{{ $t("Nothing found for “") }}{{ q }}”.</li>
                     </ul>
                 </div>
             </div>

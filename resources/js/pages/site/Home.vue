@@ -60,16 +60,13 @@ onBeforeUnmount(() => clearInterval(timer));
         <div class="container-x relative grid items-center gap-14 lg:grid-cols-12">
             <div class="lg:col-span-6">
                 <p class="rise rise-1 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-medium text-ink">
-                    <Sparkles class="size-3.5 text-gold" /> Interior design & build studio · Dhaka
-                </p>
+                    <Sparkles class="size-3.5 text-gold" /> {{ $t("Interior design & build studio · Dhaka") }} </p>
                 <h1 class="rise rise-2 mt-6 text-[2.6rem] leading-[1.08] sm:text-6xl lg:text-[4rem]" v-html="emph(home.hero_title)"></h1>
                 <p class="rise rise-3 mt-6 max-w-lg text-lg leading-relaxed text-muted">{{ home.hero_text }}</p>
                 <div class="rise rise-4 mt-9 flex flex-wrap items-center gap-3">
-                    <RouterLink to="/contact-us" class="btn-brand shine">Book a free consultation <ArrowRight class="size-4" /></RouterLink>
+                    <RouterLink to="/contact-us" class="btn-brand shine">{{ $t("Book a free consultation") }} <ArrowRight class="size-4" /></RouterLink>
                     <RouterLink to="/portfolio" class="group inline-flex items-center gap-2 px-3 py-2 text-sm font-medium">
-                        <span class="grid size-10 place-items-center rounded-full border border-line transition group-hover:border-brand group-hover:bg-brand group-hover:text-white"><ArrowUpRight class="size-4" /></span>
-                        Explore our work
-                    </RouterLink>
+                        <span class="grid size-10 place-items-center rounded-full border border-line transition group-hover:border-brand group-hover:bg-brand group-hover:text-white"><ArrowUpRight class="size-4" /></span> {{ $t("Explore our work") }} </RouterLink>
                 </div>
                 <dl class="rise rise-4 mt-12 flex flex-wrap gap-x-10 gap-y-5">
                     <div v-for="s in (home.stats || []).slice(1, 4)" :key="s.label">
@@ -83,7 +80,7 @@ onBeforeUnmount(() => clearInterval(timer));
             <div class="relative mx-auto w-full max-w-[520px] lg:col-span-6 lg:mr-0">
                 <div class="rise rise-2 relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-3xl bg-surface-2 shadow-2xl shadow-brand/20 ring-8 ring-surface">
                     <template v-for="(src, k) in heroImages" :key="src">
-                        <img v-if="k === current" :src="src" alt="SS Interior Studio project" :fetchpriority="k === 0 ? 'high' : 'auto'"
+                        <img v-if="k === current" :src="src" :alt="$t('SS Interior Studio project')" :fetchpriority="k === 0 ? 'high' : 'auto'"
                              class="kenburns absolute inset-0 size-full object-cover" />
                     </template>
                     <Skeleton v-if="!heroImages.length" class="absolute inset-0" />
@@ -92,8 +89,8 @@ onBeforeUnmount(() => clearInterval(timer));
                     <img v-if="heroImages[1]" :src="heroImages[(current + 1) % heroImages.length]" alt="" class="aspect-square size-full object-cover transition-opacity duration-700" />
                 </div>
                 <div class="float-slow absolute top-10 -right-2 rounded-2xl border border-line bg-surface/95 px-4 py-3 shadow-xl backdrop-blur sm:-right-8">
-                    <p class="font-display text-2xl text-brand">{{ new Date().getFullYear() - founded }}+ yrs</p>
-                    <p class="text-xs text-muted">designing & building</p>
+                    <p class="font-display text-2xl text-brand">{{ new Date().getFullYear() - founded }}{{ $t("+ yrs") }}</p>
+                    <p class="text-xs text-muted">{{ $t("designing & building") }}</p>
                 </div>
                 <Illustration name="chair" class="pointer-events-none absolute -right-6 -bottom-10 hidden w-36 text-brand/70 sm:block" />
             </div>
@@ -117,11 +114,11 @@ onBeforeUnmount(() => clearInterval(timer));
     <section v-if="on('about')" :style="ord('about')" class="container-x grid items-center gap-14 py-24 lg:grid-cols-2">
         <div class="relative">
             <div class="aspect-[5/6] max-w-md overflow-hidden rounded-t-[999px] rounded-b-2xl bg-surface-2" v-reveal:img>
-                <img v-if="home.about_image_url || data?.projects[1]" :src="home.about_image_url || data.projects[1].cover_url" alt="Our studio's work" loading="lazy" class="size-full object-cover" />
+                <img v-if="home.about_image_url || data?.projects[1]" :src="home.about_image_url || data.projects[1].cover_url" :alt="$t('Our studio\'s work')" loading="lazy" class="size-full object-cover" />
             </div>
             <div class="absolute right-0 bottom-8 w-56 rounded-2xl bg-brand p-5 text-white shadow-xl lg:right-8">
                 <Illustration name="plan" class="w-full text-white/70" />
-                <p class="mt-3 text-sm">2D plans & 3D views before a single wall is touched.</p>
+                <p class="mt-3 text-sm">{{ $t("2D plans & 3D views before a single wall is touched.") }}</p>
             </div>
         </div>
         <div>
@@ -132,14 +129,14 @@ onBeforeUnmount(() => clearInterval(timer));
                     <span class="grid size-7 shrink-0 place-items-center rounded-full bg-gold/15 text-gold"><Check class="size-4" /></span>{{ p }}
                 </li>
             </ul>
-            <RouterLink to="/team" class="btn-primary mt-9">Meet the studio <ArrowRight class="size-4" /></RouterLink>
+            <RouterLink to="/team" class="btn-primary mt-9">{{ $t("Meet the studio") }} <ArrowRight class="size-4" /></RouterLink>
         </div>
     </section>
 
     <!-- SERVICES -->
     <section v-if="on('services')" :style="ord('services')" class="relative bg-surface py-24">
         <div class="container-x">
-            <SectionHeading eyebrow="What we do" title="Services shaped around *you*" center text="From a single bedroom to a full office floor — one team designs it, builds it and hands you the keys." />
+            <SectionHeading :eyebrow="$t('What we do')" :title="$t('Services shaped around *you*')" center :text="$t('From a single bedroom to a full office floor — one team designs it, builds it and hands you the keys.')" />
             <div v-if="data" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 <RouterLink v-for="(s, k) in data.services" :key="s.id" :to="`/services/${s.slug}`" v-reveal="(k % 3) * 90"
                             class="group relative overflow-hidden rounded-3xl border border-line bg-paper p-7 transition duration-500 hover:-translate-y-1 hover:border-transparent hover:bg-brand hover:text-white hover:shadow-2xl hover:shadow-brand/25">
@@ -147,7 +144,7 @@ onBeforeUnmount(() => clearInterval(timer));
                     <span class="grid size-14 place-items-center rounded-2xl bg-gold/15 text-gold transition group-hover:bg-white/15 group-hover:text-white [&>svg]:size-6"><Icon :name="s.icon" /></span>
                     <h3 class="mt-6 text-2xl">{{ s.title }}</h3>
                     <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-muted transition group-hover:text-white/75">{{ s.excerpt }}</p>
-                    <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand transition group-hover:text-gold">Discover <ArrowRight class="size-4 transition group-hover:translate-x-1" /></span>
+                    <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand transition group-hover:text-gold">{{ $t("Discover") }} <ArrowRight class="size-4 transition group-hover:translate-x-1" /></span>
                 </RouterLink>
             </div>
             <div v-else class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><Skeleton v-for="n in 6" :key="n" class="h-64" /></div>
@@ -156,8 +153,8 @@ onBeforeUnmount(() => clearInterval(timer));
 
     <!-- PROJECTS: bento -->
     <section v-if="on('projects')" :style="ord('projects')" class="container-x py-24">
-        <SectionHeading eyebrow="Portfolio" title="Spaces we’ve *brought to life*">
-            <RouterLink to="/portfolio" class="btn-ghost shrink-0">View all projects <ArrowRight class="size-4" /></RouterLink>
+        <SectionHeading :eyebrow="$t('Portfolio')" :title="$t('Spaces we’ve *brought to life*')">
+            <RouterLink to="/portfolio" class="btn-ghost shrink-0">{{ $t("View all projects") }} <ArrowRight class="size-4" /></RouterLink>
         </SectionHeading>
         <div v-if="data" class="grid auto-rows-[220px] gap-4 sm:auto-rows-[260px] sm:grid-cols-2 lg:grid-cols-4">
             <RouterLink v-for="(p, k) in data.projects.slice(0, 5)" :key="p.id" :to="`/portfolio/${p.slug}`" v-reveal:img="k * 90"
@@ -182,7 +179,7 @@ onBeforeUnmount(() => clearInterval(timer));
         <Illustration name="arch" class="pointer-events-none absolute -right-10 -bottom-10 w-80 text-white/10" />
         <div class="container-x relative">
             <div class="mx-auto mb-14 max-w-2xl text-center" v-reveal>
-                <p class="text-xs font-semibold tracking-[0.2em] text-gold uppercase">How we work</p>
+                <p class="text-xs font-semibold tracking-[0.2em] text-gold uppercase">{{ $t("How we work") }}</p>
                 <h2 class="mt-3 text-3xl sm:text-5xl" v-html="emph(home.process_title)"></h2>
             </div>
             <ol class="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -208,7 +205,7 @@ onBeforeUnmount(() => clearInterval(timer));
 
     <!-- TESTIMONIALS -->
     <section v-if="on('testimonials') && appearance.show_testimonials && data?.testimonials.length" :style="ord('testimonials')" class="container-x py-20">
-        <SectionHeading eyebrow="Testimonials" title="Kind words from *clients*" center />
+        <SectionHeading :eyebrow="$t('Testimonials')" :title="$t('Kind words from *clients*')" center />
         <div class="grid gap-5 md:grid-cols-3">
             <figure v-for="t in data.testimonials.slice(0, 3)" :key="t.id" class="lift flex flex-col rounded-3xl border border-line bg-surface p-7">
                 <div class="flex text-gold"><Star v-for="n in t.rating" :key="n" class="size-4 fill-current" /></div>
@@ -223,8 +220,8 @@ onBeforeUnmount(() => clearInterval(timer));
 
     <!-- TEAM -->
     <section v-if="on('team') && data?.team.length" :style="ord('team')" class="container-x py-20">
-        <SectionHeading eyebrow="Our people" title="The hands behind the *work*">
-            <RouterLink to="/team" class="btn-ghost shrink-0">Full team <ArrowRight class="size-4" /></RouterLink>
+        <SectionHeading :eyebrow="$t('Our people')" :title="$t('The hands behind the *work*')">
+            <RouterLink to="/team" class="btn-ghost shrink-0">{{ $t("Full team") }} <ArrowRight class="size-4" /></RouterLink>
         </SectionHeading>
         <div class="grid grid-cols-2 gap-5 lg:grid-cols-4">
             <div v-for="(m, k) in data.team.slice(0, 4)" :key="m.id" v-reveal="k * 80">
@@ -235,8 +232,8 @@ onBeforeUnmount(() => clearInterval(timer));
 
     <!-- JOURNAL -->
     <section v-if="on('blog') && appearance.show_blog_on_home && data?.posts.length" :style="ord('blog')" class="container-x py-20">
-        <SectionHeading eyebrow="Journal" title="Ideas for your *next room*">
-            <RouterLink to="/blog" class="btn-ghost shrink-0">All articles <ArrowRight class="size-4" /></RouterLink>
+        <SectionHeading :eyebrow="$t('Journal')" :title="$t('Ideas for your *next room*')">
+            <RouterLink to="/blog" class="btn-ghost shrink-0">{{ $t("All articles") }} <ArrowRight class="size-4" /></RouterLink>
         </SectionHeading>
         <div class="grid gap-8 md:grid-cols-3">
             <div v-for="(p, k) in data.posts" :key="p.id" v-reveal="k * 80"><PostCard :post="p" /></div>
@@ -248,8 +245,8 @@ onBeforeUnmount(() => clearInterval(timer));
         <div class="grid gap-12 lg:grid-cols-12">
             <div class="lg:col-span-4">
                 <div class="lg:sticky lg:top-32">
-                    <SectionHeading eyebrow="Why us" :title="home.why_title" class="!mb-6" />
-                    <p class="text-muted">Interior work is a big decision. Here is what you can count on when you work with us.</p>
+                    <SectionHeading :eyebrow="$t('Why us')" :title="home.why_title" class="!mb-6" />
+                    <p class="text-muted">{{ $t("Interior work is a big decision. Here is what you can count on when you work with us.") }}</p>
                     <Illustration name="chair" class="mt-8 hidden w-48 text-brand/60 lg:block" />
                 </div>
             </div>
@@ -265,11 +262,11 @@ onBeforeUnmount(() => clearInterval(timer));
 
     <!-- PHOTO GALLERY STRIP (new) — recent project photos, scrolls gently -->
     <section v-if="on('gallery') && data?.gallery?.length" :style="ord('gallery')" class="overflow-hidden py-20">
-        <div class="container-x"><SectionHeading eyebrow="From our sites" title="A closer look at the *details*" center /></div>
+        <div class="container-x"><SectionHeading :eyebrow="$t('From our sites')" :title="$t('A closer look at the *details*')" center /></div>
         <div class="marquee flex w-max gap-4" style="--marquee-speed: 80s">
             <RouterLink v-for="(g, k) in [...data.gallery, ...data.gallery]" :key="k" to="/portfolio"
                         :class="['shrink-0 overflow-hidden rounded-2xl bg-surface-2', k % 2 ? 'h-56 w-44 sm:h-72 sm:w-56' : 'h-56 w-72 sm:h-72 sm:w-96']">
-                <img :src="g.url" alt="Project detail" loading="lazy" class="size-full object-cover transition duration-700 hover:scale-105" />
+                <img :src="g.url" :alt="$t('Project detail')" loading="lazy" class="size-full object-cover transition duration-700 hover:scale-105" />
             </RouterLink>
         </div>
     </section>
@@ -278,9 +275,9 @@ onBeforeUnmount(() => clearInterval(timer));
     <section v-if="on('faq') && home.faq?.length" :style="ord('faq')" class="bg-surface py-24">
         <div class="container-x grid gap-12 lg:grid-cols-12">
             <div class="lg:col-span-5">
-                <SectionHeading eyebrow="FAQ" title="Questions we *often hear*" class="!mb-6" />
-                <p class="text-muted">Can’t find your answer? Call us or send a message — we usually reply within a working day.</p>
-                <RouterLink to="/contact-us" class="btn-brand mt-8">Ask a question <ArrowRight class="size-4" /></RouterLink>
+                <SectionHeading :eyebrow="$t('FAQ')" :title="$t('Questions we *often hear*')" class="!mb-6" />
+                <p class="text-muted">{{ $t("Can’t find your answer? Call us or send a message — we usually reply within a working day.") }}</p>
+                <RouterLink to="/contact-us" class="btn-brand mt-8">{{ $t("Ask a question") }} <ArrowRight class="size-4" /></RouterLink>
             </div>
             <div class="divide-y divide-line rounded-3xl border border-line bg-paper lg:col-span-7">
                 <details v-for="(f, k) in home.faq" :key="k" class="group px-6 py-5" :open="k === 0">

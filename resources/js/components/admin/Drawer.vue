@@ -20,7 +20,7 @@ watch(() => props.open, (v) => document.body.classList.toggle('overflow-hidden',
             <section v-if="open" :class="['fixed inset-y-0 right-0 z-[61] flex w-full flex-col bg-paper shadow-2xl', wide ? 'max-w-3xl' : 'max-w-xl']" role="dialog" aria-modal="true">
                 <header class="flex items-center justify-between border-b border-line px-6 py-4">
                     <h2 class="text-2xl">{{ title }}</h2>
-                    <button @click="emit('close')" class="grid size-10 place-items-center rounded-full hover:bg-surface-2" aria-label="Close"><X class="size-5" /></button>
+                    <button @click="emit('close')" class="grid size-10 place-items-center rounded-full hover:bg-surface-2" :aria-label="$t('Close')"><X class="size-5" /></button>
                 </header>
                 <div class="flex-1 overflow-y-auto p-6"><slot /></div>
                 <footer v-if="$slots.footer" class="flex justify-end gap-2 border-t border-line px-6 py-4"><slot name="footer" /></footer>

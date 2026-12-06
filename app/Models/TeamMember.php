@@ -3,11 +3,17 @@
 namespace App\Models;
 
 use App\Support\Media;
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class TeamMember extends Model
 {
+    use HasTranslations;
+
+    /** Columns with a Bangla version (translations.bn.*). */
+    protected array $translatable = ['name', 'designation', 'bio', 'qualifications'];
+
     protected $guarded = ['id'];
 
     protected $casts = ['is_active' => 'boolean', 'is_featured' => 'boolean', 'qualifications' => 'array', 'socials' => 'array'];

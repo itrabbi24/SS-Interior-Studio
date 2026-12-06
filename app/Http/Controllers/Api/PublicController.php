@@ -127,12 +127,12 @@ class PublicController extends Controller
             'message' => 'required|string|max:5000',
             'website' => 'prohibited', // honeypot: bots fill hidden fields
         ], [
-            'email.required_without' => 'Please give us a phone number or an email so we can reply.',
-            'phone.required_without' => 'Please give us a phone number or an email so we can reply.',
-            'website.prohibited' => 'Your message could not be sent.',
+            'email.required_without' => __('Please give us a phone number or an email so we can reply.'),
+            'phone.required_without' => __('Please give us a phone number or an email so we can reply.'),
+            'website.prohibited' => __('Your message could not be sent.'),
         ]);
         ContactMessage::create($data + ['ip' => $request->ip()]);
 
-        return response()->json(['message' => 'Thank you! We will get back to you shortly.'], 201);
+        return response()->json(['message' => __('Thank you! We will get back to you shortly.')], 201);
     }
 }

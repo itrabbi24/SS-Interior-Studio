@@ -1,4 +1,5 @@
 <script setup>
+import { fmtDateTime, t } from '@/lib/i18n';
 import { ref, onMounted, watch } from 'vue';
 import { toast } from 'vue-sonner';
 import { Search, Check, Trash2, RotateCcw, Bug, ChevronLeft, ChevronRight } from 'lucide-vue-next';
@@ -17,52 +18,52 @@ const detail = ref(null);
 async function load() {
     list.value = (await api.get('/admin/error-logs', { params: { search: search.value || undefined, status: onlyOpen.value ? 'open' : undefined, page: page.value } })).data;
 }
-let t;
-watch(search, () => { clearTimeout(t); t = setTimeout(() => { page.value = 1; load(); }, 300); });
+let timer;
+watch(search, () => { clearTimeout(timer); timer = setTimeout(() => { page.value = 1; load(); }, 300); });
 watch([onlyOpen, page], load);
 onMounted(load);
 
 const open = async (e) => (detail.value = (await api.get(`/admin/error-logs/${e.id}`)).data);
 async function toggle(e) {
     const r = (await api.post(`/admin/error-logs/${e.id}/toggle`)).data;
-    toast.success(r.resolved ? 'Marked as resolved' : 'Re-opened');
+    toast.success(t(r.resolved ? 'Marked as resolved' : 'Re-opened'));
     if (detail.value?.id === e.id) detail.value.resolved = r.resolved;
     load();
 }
 async function remove(e) {
-    if (!(await confirmDelete(`error ${e.ref}`))) return;
+    if (!(await confirmDelete(t('error {ref}', { ref: e.ref })))) return;
     await api.delete(`/admin/error-logs/${e.id}`);
     detail.value = null;
-    toast.success('Deleted');
+    toast.success(t('Deleted'));
     load();
 }
 async function clearResolved() {
-    if (!(await confirmDelete('all resolved errors'))) return;
+    if (!(await confirmDelete(t('all resolved errors')))) return;
     const r = (await api.delete('/admin/error-logs/resolved')).data;
-    toast.success(`${r.deleted} removed`);
+    toast.success(t('{n} removed', { n: r.deleted }));
     load();
 }
-const when = (d) => new Date(d).toLocaleString();
+const when = (d) => fmtDateTime(d);
 </script>
 
 <template>
     <div>
-        <PageHeader title="Error log" subtitle="Server errors with a reference code. Visitors see the same code on the error page — search it here.">
-            <button class="btn-ghost" @click="clearResolved"><Trash2 class="size-4" /> Clear resolved</button>
+        <PageHeader :title="$t('Error log')" :subtitle="$t('Server errors with a reference code. Visitors see the same code on the error page — search it here.')">
+            <button class="btn-ghost" @click="clearResolved"><Trash2 class="size-4" /> {{ $t("Clear resolved") }}</button>
         </PageHeader>
 
         <div class="mb-5 flex flex-wrap items-center gap-3">
             <div class="relative min-w-64 flex-1">
                 <Search class="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
-                <input v-model="search" class="input pl-9" placeholder="Search reference (e.g. 7KQ2ZP1M), message or URL" />
+                <input v-model="search" class="input pl-9" :placeholder="$t('Search reference (e.g. 7KQ2ZP1M), message or URL')" />
             </div>
-            <label class="flex items-center gap-2 text-sm"><input v-model="onlyOpen" type="checkbox" class="size-4 accent-current" /> Unresolved only</label>
-            <span v-if="list" class="rounded-full bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-500">{{ list.open }} open</span>
+            <label class="flex items-center gap-2 text-sm"><input v-model="onlyOpen" type="checkbox" class="size-4 accent-current" /> {{ $t("Unresolved only") }}</label>
+            <span v-if="list" class="rounded-full bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-500">{{ list.open }} {{ $t("open") }}</span>
         </div>
 
         <div class="card overflow-hidden">
             <div v-if="list && !list.data.length" class="grid place-items-center gap-2 py-16 text-center text-muted">
-                <Bug class="size-8" /><p>No errors here. 🎉</p>
+                <Bug class="size-8" /><p>{{ $t("No errors here. 🎉") }}</p>
             </div>
             <button v-for="e in list?.data || []" :key="e.id" @click="open(e)"
                     class="flex w-full items-start gap-4 border-b border-line px-5 py-4 text-left transition last:border-0 hover:bg-surface-2/60">
@@ -88,20 +89,20 @@ const when = (d) => new Date(d).toLocaleString();
             <div v-if="detail" class="space-y-4 text-sm">
                 <div class="rounded-xl bg-red-500/10 p-4 font-mono text-red-600 dark:text-red-400 break-words">{{ detail.message }}</div>
                 <dl class="grid grid-cols-[100px_1fr] gap-x-3 gap-y-2">
-                    <dt class="text-muted">Type</dt><dd class="font-mono text-xs break-all">{{ detail.type }}</dd>
-                    <dt class="text-muted">Location</dt><dd class="font-mono text-xs break-all">{{ detail.file }}:{{ detail.line }}</dd>
-                    <dt class="text-muted">Request</dt><dd class="break-all">{{ detail.method }} {{ detail.url }}</dd>
-                    <dt class="text-muted">When</dt><dd>{{ when(detail.created_at) }}</dd>
-                    <dt class="text-muted">IP</dt><dd>{{ detail.ip }}</dd>
-                    <dt class="text-muted">Browser</dt><dd class="text-xs text-muted">{{ detail.user_agent }}</dd>
+                    <dt class="text-muted">{{ $t("Type") }}</dt><dd class="font-mono text-xs break-all">{{ detail.type }}</dd>
+                    <dt class="text-muted">{{ $t("Location") }}</dt><dd class="font-mono text-xs break-all">{{ detail.file }}:{{ detail.line }}</dd>
+                    <dt class="text-muted">{{ $t("Request") }}</dt><dd class="break-all">{{ detail.method }} {{ detail.url }}</dd>
+                    <dt class="text-muted">{{ $t("When") }}</dt><dd>{{ when(detail.created_at) }}</dd>
+                    <dt class="text-muted">{{ $t("IP") }}</dt><dd>{{ detail.ip }}</dd>
+                    <dt class="text-muted">{{ $t("Browser") }}</dt><dd class="text-xs text-muted">{{ detail.user_agent }}</dd>
                 </dl>
-                <div><p class="field-label">Stack trace</p><pre class="max-h-96 overflow-auto rounded-xl bg-surface-2 p-3 text-[11px] leading-relaxed">{{ detail.trace }}</pre></div>
-                <p class="text-xs text-muted">Also written to <code>storage/logs/errors-YYYY-MM-DD.log</code> on the server.</p>
+                <div><p class="field-label">{{ $t("Stack trace") }}</p><pre class="max-h-96 overflow-auto rounded-xl bg-surface-2 p-3 text-[11px] leading-relaxed">{{ detail.trace }}</pre></div>
+                <p class="text-xs text-muted">{{ $t("Also written to") }} <code>storage/logs/errors-YYYY-MM-DD.log</code> {{ $t("on the server.") }}</p>
             </div>
             <template #footer>
-                <button v-if="detail" class="btn-ghost text-red-500" @click="remove(detail)"><Trash2 class="size-4" /> Delete</button>
+                <button v-if="detail" class="btn-ghost text-red-500" @click="remove(detail)"><Trash2 class="size-4" /> {{ $t("Delete") }}</button>
                 <button v-if="detail" class="btn-brand" @click="toggle(detail)">
-                    <template v-if="detail.resolved"><RotateCcw class="size-4" /> Re-open</template><template v-else><Check class="size-4" /> Mark resolved</template>
+                    <template v-if="detail.resolved"><RotateCcw class="size-4" /> {{ $t("Re-open") }}</template><template v-else><Check class="size-4" /> {{ $t("Mark resolved") }}</template>
                 </button>
             </template>
         </Drawer>

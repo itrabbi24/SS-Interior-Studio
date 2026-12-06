@@ -28,6 +28,9 @@ abstract class CrudController extends Controller
 
     protected bool $paginate = false;
 
+    /** Bangla versions of text columns, sent by the admin forms' "বাংলা" section (models without HasTranslations never get it). */
+    protected const TRANSLATION_RULES = ['translations' => 'sometimes|nullable|array', 'translations.bn' => 'nullable|array'];
+
     abstract protected function rules(Request $request, ?Model $item = null): array;
 
     protected function query(Request $request): Builder
@@ -61,7 +64,7 @@ abstract class CrudController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate($this->rules($request));
+        $data = $request->validate($this->rules($request) + self::TRANSLATION_RULES);
         $item = $this->model::create($this->prepare($data));
         $this->afterSave($item, $request);
 
@@ -71,7 +74,7 @@ abstract class CrudController extends Controller
     public function update(Request $request, $id)
     {
         $item = $this->model::findOrFail($id);
-        $data = $request->validate($this->rules($request, $item));
+        $data = $request->validate($this->rules($request, $item) + self::TRANSLATION_RULES);
         foreach ($this->imageFields as $f) {
             if (array_key_exists($f, $data) && $item->{$f} && $item->{$f} !== $data[$f]) {
                 Media::delete($item->{$f});

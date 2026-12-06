@@ -19,8 +19,8 @@ const remove = (i) => (model.value = model.value.filter((_, k) => k !== i));
     <div>
         <label v-if="label" class="field-label">{{ label }}</label>
         <div class="flex gap-2">
-            <input v-model="draft" class="input" :placeholder="placeholder" @keydown.enter.prevent="add" />
-            <button type="button" class="btn-ghost shrink-0 px-4" @click="add" aria-label="Add"><Plus class="size-4" /></button>
+            <input v-model="draft" class="input" :placeholder="$t(placeholder)" @keydown.enter.prevent="add" />
+            <button type="button" class="btn-ghost shrink-0 px-4" @click="add" :aria-label="$t('Add')"><Plus class="size-4" /></button>
         </div>
         <div v-if="model?.length" class="mt-2 flex flex-wrap gap-2">
             <span v-for="(v, i) in model" :key="i" class="inline-flex items-center gap-1.5 rounded-full bg-surface-2 py-1 pr-1.5 pl-3 text-xs">

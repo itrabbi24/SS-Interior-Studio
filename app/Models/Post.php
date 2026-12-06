@@ -4,12 +4,16 @@ namespace App\Models;
 
 use App\Models\Concerns\HasSlug;
 use App\Support\Media;
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Post extends Model
 {
-    use HasSlug;
+    use HasSlug, HasTranslations;
+
+    /** Columns with a Bangla version (translations.bn.*). */
+    protected array $translatable = ['title', 'excerpt', 'body', 'meta_title', 'meta_description'];
 
     protected $guarded = ['id'];
 

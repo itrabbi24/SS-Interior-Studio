@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-default-theme="{{ $settings['appearance']['default_theme'] ?? 'system' }}">
+<html lang="{{ app()->getLocale() }}" data-default-theme="{{ $settings['appearance']['default_theme'] ?? 'system' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,6 +9,7 @@
     <meta name="robots" content="{{ $meta['robots'] }}">
     <link rel="canonical" href="{{ $meta['canonical'] }}">
     <meta property="og:site_name" content="{{ $settings['general']['site_name'] }}">
+    <meta property="og:locale" content="{{ app()->getLocale() === 'bn' ? 'bn_BD' : 'en_US' }}">
     <meta property="og:type" content="{{ $meta['type'] }}">
     <meta property="og:title" content="{{ $meta['title'] }}">
     <meta property="og:description" content="{{ $meta['description'] }}">
@@ -31,6 +32,7 @@
             d.classList.toggle('dark', dark);
         })();
         window.__SITE__ = @json($settings, JSON_HEX_TAG);
+        window.__LOCALE__ = @json(app()->getLocale());
     </script>
     @php($ap = $settings['appearance'])
     {{-- Theme colours & heading font chosen in Admin → Settings → Appearance --}}

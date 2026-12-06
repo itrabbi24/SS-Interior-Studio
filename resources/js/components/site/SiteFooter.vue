@@ -21,7 +21,7 @@ const top = () => scrollTo({ top: 0, behavior: 'smooth' });
             <!-- CTA -->
             <div class="grid gap-10 border-b border-white/10 pb-16 lg:grid-cols-12 lg:items-end">
                 <div class="lg:col-span-8">
-                    <p class="eyebrow !text-white/50">Start a project</p>
+                    <p class="eyebrow !text-white/50">{{ $t("Start a project") }}</p>
                     <h2 class="mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl" v-html="emph(s.home?.cta_title)"></h2>
                     <p class="mt-6 max-w-lg text-white/60">{{ s.home?.cta_text }}</p>
                 </div>
@@ -40,7 +40,7 @@ const top = () => scrollTo({ top: 0, behavior: 'smooth' });
                     <p class="mt-5 max-w-xs leading-relaxed text-white/50">{{ s.footer?.about }}</p>
                 </div>
                 <div class="lg:col-span-2">
-                    <p class="mb-4 text-[11px] tracking-[0.22em] text-white/40 uppercase">Index</p>
+                    <p class="mb-4 text-[11px] tracking-[0.22em] text-white/40 uppercase">{{ $t("Index") }}</p>
                     <ul class="space-y-2">
                         <li v-for="[to, l] in [['/portfolio','Work'],['/services','Services'],['/team','Studio'],['/blog','Journal'],['/contact-us','Contact']]" :key="to">
                             <RouterLink :to="to" class="link-slide text-white/80 transition hover:text-white">{{ l }}</RouterLink>
@@ -48,13 +48,13 @@ const top = () => scrollTo({ top: 0, behavior: 'smooth' });
                     </ul>
                 </div>
                 <div class="lg:col-span-3">
-                    <p class="mb-4 text-[11px] tracking-[0.22em] text-white/40 uppercase">Services</p>
+                    <p class="mb-4 text-[11px] tracking-[0.22em] text-white/40 uppercase">{{ $t("Services") }}</p>
                     <ul class="space-y-2">
                         <li v-for="sv in site.services" :key="sv.id"><RouterLink :to="`/services/${sv.slug}`" class="link-slide text-white/80 transition hover:text-white">{{ sv.title }}</RouterLink></li>
                     </ul>
                 </div>
                 <div class="lg:col-span-3">
-                    <p class="mb-4 text-[11px] tracking-[0.22em] text-white/40 uppercase">Visit</p>
+                    <p class="mb-4 text-[11px] tracking-[0.22em] text-white/40 uppercase">{{ $t("Visit") }}</p>
                     <p class="text-white/80">{{ s.contact?.address }}</p>
                     <dl class="mt-4 space-y-1">
                         <div v-for="h in s.contact?.hours || []" :key="h.day" class="flex justify-between gap-4 text-white/50"><dt>{{ h.day }}</dt><dd>{{ h.time }}</dd></div>
@@ -74,7 +74,7 @@ const top = () => scrollTo({ top: 0, behavior: 'smooth' });
             <div class="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-white/40 sm:flex-row">
                 <p>{{ site.copyright }}</p>
                 <a v-if="s.footer?.credit_text" :href="s.footer.credit_url || '#'" target="_blank" rel="noopener" class="inline-flex items-center gap-1 transition hover:text-white">{{ s.footer.credit_text }} <ArrowUpRight class="size-3" /></a>
-                <button @click="top" class="inline-flex items-center gap-1.5 transition hover:text-white">Back to top <ArrowUp class="size-3" /></button>
+                <button @click="top" class="inline-flex items-center gap-1.5 transition hover:text-white">{{ $t("Back to top") }} <ArrowUp class="size-3" /></button>
             </div>
         </div>
 

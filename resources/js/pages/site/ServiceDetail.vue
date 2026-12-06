@@ -27,7 +27,7 @@ watch(() => route.params.slug, async (slug) => {
     <NotFound v-if="missing" />
     <div v-else>
         <section class="container-x pt-32 sm:pt-40">
-            <RouterLink to="/services" class="text-sm text-muted hover:text-ink">← All services</RouterLink>
+            <RouterLink to="/services" class="text-sm text-muted hover:text-ink">{{ $t("← All services") }}</RouterLink>
             <div v-if="data" class="mt-8 grid gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-8">
                     <span class="inline-grid size-14 place-items-center rounded-2xl bg-brand/10 text-brand [&>svg]:size-6"><Icon :name="data.service.icon" /></span>
@@ -41,15 +41,15 @@ watch(() => route.params.slug, async (slug) => {
                 </div>
                 <aside class="lg:col-span-4">
                     <div class="card sticky top-28 p-6">
-                        <h2 class="text-xl">Other services</h2>
+                        <h2 class="text-xl">{{ $t("Other services") }}</h2>
                         <nav class="mt-4 flex flex-col">
                             <RouterLink v-for="o in data.others" :key="o.id" :to="`/services/${o.slug}`" class="flex items-center justify-between border-b border-line py-3 text-sm last:border-0 hover:text-brand">
                                 {{ o.title }} <ArrowRight class="size-4" />
                             </RouterLink>
                         </nav>
                         <div class="mt-6 rounded-2xl bg-brand p-6 text-brand-ink">
-                            <p class="font-display text-2xl">Need this for your space?</p>
-                            <p class="mt-2 text-sm opacity-80">Talk to a designer today.</p>
+                            <p class="font-display text-2xl">{{ $t("Need this for your space?") }}</p>
+                            <p class="mt-2 text-sm opacity-80">{{ $t("Talk to a designer today.") }}</p>
                             <a :href="`tel:${site.settings.contact?.phone}`" class="btn mt-5 w-full bg-white text-black"><Phone class="size-4" /> {{ site.settings.contact?.phone }}</a>
                         </div>
                     </div>

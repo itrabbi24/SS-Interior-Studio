@@ -17,7 +17,7 @@ class SpaController extends Controller
 {
     public function __invoke(Request $request, ?string $any = null)
     {
-        $s = SiteSettings::all();
+        $s = SiteSettings::localized();
         $path = trim($request->path(), '/');
         $segments = $path === '' ? [] : explode('/', $path);
         $site = $s['general']['site_name'];
@@ -37,14 +37,14 @@ class SpaController extends Controller
             case '':
                 break;
             case 'admin':
-                $meta = array_merge($page('Admin'), ['robots' => 'noindex,nofollow']);
+                $meta = array_merge($page(__('Admin')), ['robots' => 'noindex,nofollow']);
                 break;
             case 'services':
                 if (isset($segments[1])) {
                     $sv = Service::where('is_active', true)->where('slug', $segments[1])->first();
-                    $meta = $sv ? array_merge($page($sv->meta_title ?: $sv->title, $sv->meta_description ?: $sv->excerpt), ['image' => $sv->image_url ?: $meta['image']]) : $this->notFound($page);
+                    $meta = $sv ? array_merge($page($sv->tr('meta_title') ?: $sv->tr('title'), $sv->tr('meta_description') ?: $sv->tr('excerpt')), ['image' => $sv->image_url ?: $meta['image']]) : $this->notFound($page);
                 } else {
-                    $meta = $page('Interior Design Services', 'Residential, office, restaurant, showroom and commercial interior design, 3D visualisation and turnkey fit-out in Dhaka.');
+                    $meta = $page(__('Interior Design Services'), __('Residential, office, restaurant, showroom and commercial interior design, 3D visualisation and turnkey fit-out in Dhaka.'));
                 }
                 break;
             case 'portfolio':
@@ -53,24 +53,24 @@ class SpaController extends Controller
                     if (! $p && is_numeric($segments[1]) && ($legacy = Project::published()->where('legacy_id', $segments[1])->first())) {
                         return redirect('/portfolio/'.$legacy->slug, 301);
                     }
-                    $meta = $p ? array_merge($page($p->meta_title ?: $p->title, $p->meta_description ?: ($p->excerpt ?: Str::limit(strip_tags((string) $p->body), 160))), ['image' => $p->cover_url ?: $meta['image'], 'type' => 'article']) : $this->notFound($page);
+                    $meta = $p ? array_merge($page($p->tr('meta_title') ?: $p->tr('title'), $p->tr('meta_description') ?: ($p->tr('excerpt') ?: Str::limit(strip_tags((string) $p->tr('body')), 160))), ['image' => $p->cover_url ?: $meta['image'], 'type' => 'article']) : $this->notFound($page);
                 } else {
-                    $meta = $page('Portfolio', 'Explore completed residential, office, restaurant, rooftop and showroom interior projects by SS Interior Studio.');
+                    $meta = $page(__('Portfolio'), __('Explore completed residential, office, restaurant, rooftop and showroom interior projects by SS Interior Studio.'));
                 }
                 break;
             case 'team':
-                $meta = $page('Our Team', 'Meet the architects, engineers and craftsmen behind SS Interior Studio.');
+                $meta = $page(__('Our Team'), __('Meet the architects, engineers and craftsmen behind SS Interior Studio.'));
                 break;
             case 'blog':
                 if (isset($segments[1])) {
                     $post = Post::published()->where('slug', $segments[1])->first();
-                    $meta = $post ? array_merge($page($post->meta_title ?: $post->title, $post->meta_description ?: ($post->excerpt ?: Str::limit(strip_tags((string) $post->body), 160))), ['image' => $post->cover_url ?: $meta['image'], 'type' => 'article']) : $this->notFound($page);
+                    $meta = $post ? array_merge($page($post->tr('meta_title') ?: $post->tr('title'), $post->tr('meta_description') ?: ($post->tr('excerpt') ?: Str::limit(strip_tags((string) $post->tr('body')), 160))), ['image' => $post->cover_url ?: $meta['image'], 'type' => 'article']) : $this->notFound($page);
                 } else {
-                    $meta = $page('Journal', 'Interior design ideas, project stories and tips from SS Interior Studio.');
+                    $meta = $page(__('Journal'), __('Interior design ideas, project stories and tips from SS Interior Studio.'));
                 }
                 break;
             case 'contact-us':
-                $meta = $page('Contact Us', 'Book a consultation with SS Interior Studio — call '.$s['contact']['phone'].' or visit us at '.$s['contact']['address'].'.');
+                $meta = $page(__('Contact Us'), __('Book a consultation with SS Interior Studio — call :phone or visit us at :address.', ['phone' => $s['contact']['phone'], 'address' => $s['contact']['address']]));
                 break;
             default:
                 $meta = $this->notFound($page);
@@ -96,6 +96,6 @@ class SpaController extends Controller
 
     private function notFound(callable $page): array
     {
-        return array_merge($page('Page not found'), ['robots' => 'noindex', 'status' => 404]);
+        return array_merge($page(__('Page not found')), ['robots' => 'noindex', 'status' => 404]);
     }
 }

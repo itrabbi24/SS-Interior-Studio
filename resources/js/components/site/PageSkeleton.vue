@@ -4,7 +4,7 @@ import Skeleton from './Skeleton.vue';
 </script>
 
 <template>
-    <div role="status" aria-label="Loading">
+    <div role="status" :aria-label="$t('Loading')">
         <section class="border-b border-line bg-surface pt-32 pb-12 sm:pt-36">
             <div class="container-x space-y-4">
                 <Skeleton class="h-3 w-28" />
