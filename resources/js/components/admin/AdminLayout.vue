@@ -54,13 +54,13 @@ async function logout() {
 </script>
 
 <template>
-    <div class="min-h-screen bg-paper lg:pl-72">
+    <div class="admin-ui min-h-screen bg-paper lg:pl-72">
         <div v-if="open" class="fixed inset-0 z-40 bg-black/50 lg:hidden" @click="open = false"></div>
-        <aside :class="['fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-line bg-surface transition-transform duration-300 lg:translate-x-0', open ? 'translate-x-0' : '-translate-x-full']">
+        <aside :class="['admin-side fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-line bg-surface transition-transform duration-300 lg:translate-x-0', open ? 'translate-x-0' : '-translate-x-full']">
             <div class="flex h-16 items-center justify-between border-b border-line px-5">
                 <RouterLink to="/admin" class="flex items-center gap-2">
-                    <img src="/brand/logo.webp" :alt="$t('SS Interior')" class="h-8 dark:hidden" />
-                    <img src="/brand/logo-dark.webp" :alt="$t('SS Interior')" class="hidden h-8 dark:block" />
+                    <img src="/brand/logo.webp" :alt="$t('SS Interior')" class="logo-on-light h-8 dark:hidden" />
+                    <img src="/brand/logo-dark.webp" :alt="$t('SS Interior')" class="logo-on-dark hidden h-8 dark:block" />
                     <span class="rounded-md bg-brand/10 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-brand uppercase">{{ $t("CMS") }}</span>
                 </RouterLink>
                 <button class="lg:hidden" @click="open = false" :aria-label="$t('Close menu')"><X class="size-5" /></button>
@@ -83,7 +83,7 @@ async function logout() {
             </div>
         </aside>
 
-        <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-line bg-paper/85 px-4 backdrop-blur-xl sm:px-8">
+        <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 admin-top border-b border-line bg-paper/85 px-4 backdrop-blur-xl sm:px-8">
             <button class="grid size-10 place-items-center rounded-xl border border-line lg:hidden" @click="open = true" :aria-label="$t('Open menu')"><Menu class="size-5" /></button>
             <button @click="palette?.show()" class="flex h-10 flex-1 items-center gap-2 rounded-xl border border-line bg-surface px-3 text-sm text-muted transition hover:border-brand/40 sm:max-w-sm">
                 <Search class="size-4" /> <span class="flex-1 text-left">{{ $t("Search…") }}</span>

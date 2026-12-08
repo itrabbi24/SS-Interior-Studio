@@ -1,12 +1,12 @@
 {{--
     3D site loader (v6). Pure HTML/CSS so it paints before any JS/CSS bundle arrives.
     A slowly turning 3D "room" box (floor, back walls, a window and a little sofa) in the CMS brand colours.
-    It fades in only after 250ms (no flash on fast connections) and resources/js/app.js removes it once the app is ready.
+    Shows immediately on every full page load/reload (client wanted it visible; old: faded in after 250ms) and resources/js/app.js removes it once the app is ready.
 --}}
 <div id="site-loader" role="status" aria-label="Loading">
     <style>
         #site-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--light-bg,#faf7f2);
-            opacity:0;animation:ldIn .4s ease .25s forwards;transition:opacity .5s ease,visibility .5s;
+            opacity:1;/* was: opacity:0;animation:ldIn .4s ease .25s forwards; */transition:opacity .5s ease,visibility .5s;
             --b:var(--brand-base,#1f4d47);--a:var(--accent-base,#c49a5a)}
         .dark #site-loader{background:var(--dark-bg,#0e1716)}
         #site-loader.done{opacity:0!important;visibility:hidden}

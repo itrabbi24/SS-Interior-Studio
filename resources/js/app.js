@@ -21,7 +21,10 @@ const hideLoader = () => {
     el.classList.add('done');
     setTimeout(() => el.remove(), 600);
 };
-router.isReady().then(() => requestAnimationFrame(hideLoader));
+// Keep it up at least ~900ms from page start so it is actually seen on every reload (SPA navigation never reloads).
+const LOADER_MIN_MS = 900;
+router.isReady().then(() => setTimeout(() => requestAnimationFrame(hideLoader), Math.max(0, LOADER_MIN_MS - performance.now())));
+// old: router.isReady().then(() => requestAnimationFrame(hideLoader));
 
 // Visitor analytics (Admin -> Analytics). Public pages only; browsers with an admin login are not counted.
 let firstView = true;

@@ -73,7 +73,10 @@ const top = () => scrollTo({ top: 0, behavior: 'smooth' });
             <!-- Bottom bar -->
             <div class="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-white/40 sm:flex-row">
                 <p>{{ site.copyright }}</p>
-                <a v-if="s.footer?.credit_text" :href="s.footer.credit_url || '#'" target="_blank" rel="noopener" class="inline-flex items-center gap-1 transition hover:text-white">{{ s.footer.credit_text }} <ArrowUpRight class="size-3" /></a>
+                <!-- Developer credit is fixed (not editable from CMS, client rule). Old settings-driven version:
+                <a v-if="s.footer?.credit_text" :href="s.footer.credit_url || '#'" target="_blank" rel="noopener" class="inline-flex items-center gap-1 transition hover:text-white">{ { s.footer.credit_text } } <ArrowUpRight class="size-3" /></a>
+                -->
+                <a href="https://rotexit.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1 transition hover:text-white">{{ $t("Developed by") }} {{ $t("RotexIT") }} <ArrowUpRight class="size-3" /></a>
                 <button @click="top" class="inline-flex items-center gap-1.5 transition hover:text-white">{{ $t("Back to top") }} <ArrowUp class="size-3" /></button>
             </div>
         </div>

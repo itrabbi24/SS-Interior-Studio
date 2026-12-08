@@ -51,24 +51,25 @@ onBeforeUnmount(() => clearInterval(timer));
 
 <template>
     <!-- HERO -->
-    <section class="relative overflow-hidden pt-28 pb-20 sm:pt-32">
+    <section class="relative overflow-hidden pt-[5.25rem] pb-16 sm:pt-32 sm:pb-20">
         <!-- soft background shapes -->
         <div class="pointer-events-none absolute -top-40 -left-40 size-[520px] rounded-full bg-brand/10 blur-3xl"></div>
         <div class="pointer-events-none absolute top-40 -right-32 size-[420px] rounded-full bg-gold/15 blur-3xl"></div>
         <Illustration name="leaf" class="float-slow pointer-events-none absolute bottom-6 left-[44%] hidden w-20 text-gold/60 lg:block" />
 
-        <div class="container-x relative grid items-center gap-14 lg:grid-cols-12">
-            <div class="lg:col-span-6">
+        <div class="container-x relative grid items-center gap-10 max-sm:px-3 sm:gap-14 lg:grid-cols-12">
+            <!-- mobile/tablet: hero text sits in a soft card (client request 2026-12-08); desktop stays open -->
+            <div class="rounded-[1.75rem] border border-line bg-surface/85 p-5 shadow-[0_18px_50px_-24px_rgb(0_0_0/.25)] backdrop-blur-md sm:p-9 lg:col-span-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
                 <p class="rise rise-1 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-medium text-ink">
                     <Sparkles class="size-3.5 text-gold" /> {{ $t("Interior design & build studio · Dhaka") }} </p>
-                <h1 class="rise rise-2 mt-6 text-[2.6rem] leading-[1.08] sm:text-6xl lg:text-[4rem]" v-html="emph(home.hero_title)"></h1>
-                <p class="rise rise-3 mt-6 max-w-lg text-lg leading-relaxed text-muted">{{ home.hero_text }}</p>
+                <h1 class="rise rise-2 mt-6 text-[2.15rem] leading-[1.1] sm:text-6xl lg:text-[4rem]" v-html="emph(home.hero_title)"></h1>
+                <p class="rise rise-3 mt-5 max-w-lg text-base leading-relaxed sm:text-lg text-muted">{{ home.hero_text }}</p>
                 <div class="rise rise-4 mt-9 flex flex-wrap items-center gap-3">
                     <RouterLink to="/contact-us" class="btn-brand shine">{{ $t("Book a free consultation") }} <ArrowRight class="size-4" /></RouterLink>
-                    <RouterLink to="/portfolio" class="group inline-flex items-center gap-2 px-3 py-2 text-sm font-medium">
+                    <RouterLink to="/portfolio" class="group inline-flex items-center gap-2 py-2 text-sm font-medium sm:px-3">
                         <span class="grid size-10 place-items-center rounded-full border border-line transition group-hover:border-brand group-hover:bg-brand group-hover:text-white"><ArrowUpRight class="size-4" /></span> {{ $t("Explore our work") }} </RouterLink>
                 </div>
-                <dl class="rise rise-4 mt-12 flex flex-wrap gap-x-10 gap-y-5">
+                <dl class="rise rise-4 mt-10 flex border-t border-line pt-6 lg:border-0 lg:pt-0 flex-wrap gap-x-10 gap-y-5">
                     <div v-for="s in (home.stats || []).slice(1, 4)" :key="s.label">
                         <dt class="font-display text-3xl text-brand sm:text-4xl"><Counter :value="s.value" /></dt>
                         <dd class="mt-1 text-sm text-muted">{{ s.label }}</dd>

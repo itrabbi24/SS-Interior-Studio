@@ -20,7 +20,7 @@ class SiteSettings
         'seo' => ['title', 'description'],
         'home' => ['hero_title', 'hero_text', 'about_eyebrow', 'about_title', 'about_text', 'about_points', 'stats',
             'process_title', 'process', 'cta_title', 'cta_text', 'why_title', 'why_items', 'faq'],
-        'footer' => ['about', 'copyright', 'credit_text'],
+        'footer' => ['about', 'copyright'], // 'credit_text' removed: developer credit is fixed, not editable
     ];
 
     /** Image keys per group, resolved to *_url on read. */

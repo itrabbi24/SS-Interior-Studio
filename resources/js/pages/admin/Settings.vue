@@ -249,8 +249,8 @@ const del = (arr, i) => arr.splice(i, 1);
                 <div><label class="field-label">{{ $t("Footer about text") }}</label><textarea v-model="s.footer.about" class="input" rows="3"></textarea></div>
                 <div><label class="field-label">{{ $t("Copyright line") }}</label><input v-model="s.footer.copyright" class="input" /><p class="mt-1 text-xs text-muted">{{ $t("{year} is replaced by the current year.") }}</p></div>
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <div><label class="field-label">{{ $t("Developer credit text") }}</label><input v-model="s.footer.credit_text" class="input" /></div>
-                    <div><label class="field-label">{{ $t("Developer credit link") }}</label><input v-model="s.footer.credit_url" class="input" /></div>
+                    <!-- Developer credit not editable (fixed in SiteFooter.vue): <div><label class="field-label">{ { $t("Developer credit text") } }</label><input v-model="s.footer.credit_text" class="input" /></div> -->
+                    <!-- Developer credit not editable (fixed in SiteFooter.vue): <div><label class="field-label">{ { $t("Developer credit link") } }</label><input v-model="s.footer.credit_url" class="input" /></div> -->
                 </div>
             </template>
         </section>

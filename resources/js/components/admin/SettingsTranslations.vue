@@ -18,7 +18,7 @@ const LABELS = {
     about_title: 'Heading', about_text: 'Text', about_points: 'Highlights (checklist)', stats: 'Numbers',
     process_title: 'Section title', process: 'Work process', cta_title: 'Call-to-action band', cta_text: 'Sub-heading',
     why_title: 'Why choose us', why_items: 'Why choose us', faq: 'FAQ', about: 'Footer about text',
-    copyright: 'Copyright line', credit_text: 'Developer credit text',
+    copyright: 'Copyright line', // credit_text: 'Developer credit text', (credit no longer editable)
 };
 const SKIP = ['icon']; // non-text keys inside list items
 const long = (v) => typeof v === 'string' && v.length > 70;
