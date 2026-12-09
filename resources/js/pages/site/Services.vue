@@ -16,7 +16,7 @@ onMounted(async () => (services.value = (await api.get('/services')).data));
 
 <template>
     <PageHero :eyebrow="$t('Services')" :title="$t('Sketch to *handover*')" :text="$t('One accountable team of architects, engineers and craftsmen — so design intent survives all the way to the finished room.')" />
-    <section class="container-x space-y-6 pt-12">
+    <section class="deco-dots container-x space-y-6 pt-12">
         <template v-if="services">
             <RouterLink v-for="(s, k) in services" :key="s.id" :to="`/services/${s.slug}`" v-reveal
                         class="group card grid gap-8 overflow-hidden p-6 transition hover:border-brand/40 hover:shadow-2xl hover:shadow-brand/5 sm:p-10 lg:grid-cols-12 lg:items-center">

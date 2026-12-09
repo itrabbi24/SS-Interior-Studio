@@ -26,7 +26,7 @@ watch(() => route.params.slug, async (slug) => {
 <template>
     <NotFound v-if="missing" />
     <div v-else>
-        <section class="container-x pt-32 sm:pt-40">
+        <section class="deco-grid container-x pt-32 sm:pt-40">
             <RouterLink to="/services" class="text-sm text-muted hover:text-ink">{{ $t("← All services") }}</RouterLink>
             <div v-if="data" class="mt-8 grid gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-8">

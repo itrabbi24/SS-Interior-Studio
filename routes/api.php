@@ -17,6 +17,7 @@ Route::controller(PublicController::class)->middleware(SetLocale::class)->group(
     Route::get('projects', 'projects');
     Route::get('projects/{slug}', 'project');
     Route::get('team', 'team');
+    Route::get('samples', 'samples');
     Route::get('posts', 'posts');
     Route::get('posts/{slug}', 'post');
     Route::post('contact', 'contact')->middleware('throttle:5,1');
@@ -53,6 +54,7 @@ Route::prefix('admin')->middleware(SetLocale::class.':admin')->group(function ()
             'post-categories' => Admin\PostCategoryController::class,
             'posts' => Admin\PostController::class,
             'testimonials' => Admin\TestimonialController::class,
+            'samples' => Admin\SampleController::class,
         ];
         foreach ($crud as $uri => $controller) {
             Route::post("$uri/reorder", [$controller, 'reorder']);

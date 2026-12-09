@@ -33,10 +33,14 @@
         })();
         window.__SITE__ = @json($settings, JSON_HEX_TAG);
         window.__LOCALE__ = @json(app()->getLocale());
+        window.__HERO__ = @json($hero ?? null);
     </script>
     @php($ap = $settings['appearance'])
     {{-- Theme colours & heading font chosen in Admin → Settings → Appearance --}}
     <style>:root{--brand-base:{{ e($ap['primary_color']) }};--accent-base:{{ e($ap['accent_color']) }};--light-bg:{{ e($ap['light_bg']) }};--dark-bg:{{ e($ap['dark_bg']) }};@if(($ap['heading_font'] ?? 'modern') === 'serif')--heading-font-base:'Instrument Serif',ui-serif,Georgia,serif;--heading-weight-base:400;@elseif(($ap['heading_font'] ?? '') === 'classic')--heading-font-base:'Fraunces Variable',ui-serif,Georgia,serif;--heading-weight-base:500;@endif}</style>
+    @if(!empty($hero))
+    <link rel="preload" as="image" href="{{ $hero }}" fetchpriority="high">
+    @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @if(!empty($settings['seo']['google_analytics_id']))
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ $settings['seo']['google_analytics_id'] }}"></script>

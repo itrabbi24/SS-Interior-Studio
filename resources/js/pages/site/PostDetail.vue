@@ -24,7 +24,7 @@ const minutes = (html) => Math.max(1, Math.round(strip(html, 100000).split(' ').
 
 <template>
     <NotFound v-if="missing" />
-    <article v-else class="pt-32 sm:pt-40">
+    <article v-else class="deco-glow pt-32 sm:pt-40">
         <div class="container-x max-w-3xl">
             <RouterLink to="/blog" class="text-sm text-muted hover:text-ink">{{ $t("← Journal") }}</RouterLink>
             <template v-if="data">
@@ -39,7 +39,7 @@ const minutes = (html) => Math.max(1, Math.round(strip(html, 100000).split(' ').
             <div class="prose-cms text-lg" v-html="data.post.body"></div>
             <div v-if="data.post.tags?.length" class="mt-10 flex flex-wrap gap-2"><span v-for="t in data.post.tags" :key="t" class="rounded-full border border-line px-3 py-1 text-xs text-muted">#{{ t }}</span></div>
         </div>
-        <section v-if="data?.related.length" class="container-x mt-24">
+        <section v-if="data?.related.length" class="deco-glow container-x mt-24">
             <h2 class="mb-8 text-3xl">{{ $t("Keep reading") }}</h2>
             <div class="grid gap-10 md:grid-cols-3"><PostCard v-for="r in data.related" :key="r.id" :post="r" /></div>
         </section>

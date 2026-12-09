@@ -42,7 +42,7 @@ onMounted(async () => (departments.value = (await api.get('/team')).data));
 <template>
     <PageHero :eyebrow="$t('Our team')" :title="$t('Meet our *team*')" :text="$t('Architects, engineers, managers and master craftsmen — one in-house team from first sketch to final coat of paint.')" />
 
-    <section class="container-x pt-14">
+    <section class="deco-glow container-x pt-14">
         <div v-if="!departments" class="grid grid-cols-2 gap-5 lg:grid-cols-4"><Skeleton v-for="n in 8" :key="n" class="aspect-[3/4]" /></div>
 
         <!-- PYRAMID -->

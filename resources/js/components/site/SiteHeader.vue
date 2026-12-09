@@ -34,6 +34,8 @@ watch(open, (v) => document.body.classList.toggle('overflow-hidden', v));
 const logo = computed(() => (isDark.value ? site.settings.general?.logo_dark_url : site.settings.general?.logo_url));
 const links = [
     { to: '/portfolio', label: 'Work' },
+    { to: '/work-samples', label: 'Samples' }, // client request 2026-12-09
+    { to: '/materials', label: 'Materials' },
     { to: '/services', label: 'Services' },
     { to: '/team', label: 'Studio' },
     { to: '/blog', label: 'Journal' },
@@ -61,9 +63,9 @@ watch(open, async (v) => {
 
             <nav class="hidden items-center lg:flex" :aria-label="$t('Main')">
                 <RouterLink v-for="(l, k) in links" :key="l.to" :to="l.to"
-                            :class="['group relative px-4 py-2 text-[13px] font-medium transition', isActive(l.to) ? 'text-ink' : 'text-muted hover:text-ink']">
+                            :class="['group relative px-2.5 py-2 text-[13px] xl:px-4 font-medium transition', isActive(l.to) ? 'text-ink' : 'text-muted hover:text-ink']">
                     <sup class="mr-0.5 text-[9px] text-gold">{{ $n(pad(k + 1)) }}</sup>{{ $t(l.label) }}
-                    <span :class="['absolute inset-x-4 bottom-1 h-px origin-left bg-ink transition-transform duration-300', isActive(l.to) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100']"></span>
+                    <span :class="['absolute inset-x-2.5 xl:inset-x-4 bottom-1 h-px origin-left bg-ink transition-transform duration-300', isActive(l.to) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100']"></span>
                 </RouterLink>
             </nav>
 

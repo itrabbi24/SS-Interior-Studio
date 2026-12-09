@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HeroSlide;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\Service;
@@ -69,6 +70,12 @@ class SpaController extends Controller
                     $meta = $page(__('Journal'), __('Interior design ideas, project stories and tips from SS Interior Studio.'));
                 }
                 break;
+            case 'work-samples':
+                $meta = $page(__('Work Samples'), __('Kitchen cabinets, TV units, bedrooms, dining, washrooms, balconies and office interiors — sample work by SS Interior Studio.'));
+                break;
+            case 'materials':
+                $meta = $page(__('Material Samples'), __('Laminates, veneers, tiles, fabrics and hardware we use in our interiors.'));
+                break;
             case 'contact-us':
                 $meta = $page(__('Contact Us'), __('Book a consultation with SS Interior Studio — call :phone or visit us at :address.', ['phone' => $s['contact']['phone'], 'address' => $s['contact']['address']]));
                 break;
@@ -91,7 +98,15 @@ class SpaController extends Controller
             'sameAs' => array_values(array_filter($s['social'])),
         ];
 
-        return response()->view('app', ['meta' => $meta, 'settings' => $s], $meta['status']);
+        // Home: first hero photo is preloaded and handed to the SPA so a design image shows the moment the page opens
+        // (client request 2026-12-09) instead of waiting for the /api/home call.
+        $hero = null;
+        if ($path === '') {
+            $hero = HeroSlide::where('is_active', true)->whereNotNull('image')->orderBy('sort_order')->first()?->image_url
+                ?: Project::published()->whereNotNull('cover_image')->orderByDesc('is_featured')->orderBy('sort_order')->latest('id')->first()?->cover_url;
+        }
+
+        return response()->view('app', ['meta' => $meta, 'settings' => $s, 'hero' => $hero], $meta['status']);
     }
 
     private function notFound(callable $page): array

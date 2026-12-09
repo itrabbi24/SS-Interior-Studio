@@ -19,7 +19,7 @@ class SiteSettings
         'contact' => ['address', 'hours'],
         'seo' => ['title', 'description'],
         'home' => ['hero_title', 'hero_text', 'about_eyebrow', 'about_title', 'about_text', 'about_points', 'stats',
-            'process_title', 'process', 'cta_title', 'cta_text', 'why_title', 'why_items', 'faq'],
+            'process_title', 'process_intro', 'process', 'cta_title', 'cta_text', 'why_title', 'why_items', 'faq'],
         'footer' => ['about', 'copyright'], // 'credit_text' removed: developer credit is fixed, not editable
     ];
 
@@ -28,6 +28,18 @@ class SiteSettings
         'general' => ['logo', 'logo_dark', 'favicon'],
         'seo' => ['og_image'],
         'home' => ['about_image', 'cta_image'],
+    ];
+
+    /** Default "Our working process" steps (client copy, 2026-12-09). Also used by ProcessStepsSeeder. */
+    public const PROCESS_STEPS = [
+        ['title' => 'First Meeting', 'text' => "Welcome each other — consultation and questionnaire.
+We clearly identify your needs and purposes."],
+        ['title' => 'Beginning Phase', 'text' => "Space measurement & analysis.
+Effective solutions are discussed at this time and we identify what to incorporate into the design."],
+        ['title' => 'Design Proposal', 'text' => '2D design with suggestions to work within the environment, lighting solutions and enhancements to the final layout. 3D renderings of key areas give you a real feel of the new spaces. The presentation includes a personalised design proposal with a sample board and budgetary costs.'],
+        ['title' => 'Planning Phase', 'text' => 'Quotation for the implementation of the project, with detailed working drawings — architectural, structural, electrical, plumbing and fire design where needed.'],
+        ['title' => 'Construction', 'text' => 'Materials procurement and supply, workforce and supervisor team set-up. Each phase of construction is monitored, keeping you informed and up to date at all times.'],
+        ['title' => 'Delivery & After Service', 'text' => 'We complete and hand over the finished project with 100% satisfaction. Free service within a specified time, and long-term service on a cost-to-cost basis.'],
     ];
 
     public static function defaults(): array
@@ -85,13 +97,10 @@ class SiteSettings
                     ['value' => '420+', 'label' => 'Clients served'],
                     ['value' => '25+', 'label' => 'People in the team'],
                 ],
-                'process_title' => 'How a project *unfolds*',
-                'process' => [
-                    ['title' => 'Listen', 'text' => 'A site visit and an honest conversation about how you live or work, what you need and what you can spend.'],
-                    ['title' => 'Draw', 'text' => 'Space plans, 2D drawings and 3D views so every decision is made on paper before anything is built.'],
-                    ['title' => 'Build', 'text' => 'Our engineers and craftsmen execute on a shared schedule with daily supervision and clear reporting.'],
-                    ['title' => 'Hand over', 'text' => 'A walkthrough, a closed snag list and a space that is ready to use from day one.'],
-                ],
+                'process_title' => 'Our working *process*',
+                'process_intro' => 'We’ve distilled our interior design process into 6 steps — the same steps we follow on every single project, from the first meeting to after-service.',
+                // 6 steps from the client's brief (2026-12-09). Old 4-step defaults: Listen / Draw / Build / Hand over.
+                'process' => self::PROCESS_STEPS,
                 'cta_title' => 'Got a space? Let’s *talk* about it.',
                 'cta_text' => 'Free first consultation — at our studio or on your site.',
                 'cta_image' => null,

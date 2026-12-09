@@ -5,7 +5,7 @@ import { ref, watch, onMounted, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
     LayoutDashboard, BarChart3, Bug, Images, Briefcase, FolderKanban, Tags, Users, Newspaper, MessageSquareQuote, Inbox, Settings,
-    LogOut, Menu, X, ExternalLink, UserCog, GalleryHorizontal, Search,
+    LogOut, Menu, X, ExternalLink, UserCog, GalleryHorizontal, Search, LayoutGrid,
 } from 'lucide-vue-next';
 import { useAuth } from '@/stores/auth';
 import { pageBusy, startPage } from '@/lib/loading';
@@ -25,7 +25,7 @@ watch(() => route.path, () => startPage(), { immediate: true });
 
 const groups = [
     ['', [['/admin', 'Dashboard', LayoutDashboard], ['/admin/analytics', 'Analytics', BarChart3]]],
-    ['Portfolio', [['/admin/projects', 'Projects & Galleries', FolderKanban], ['/admin/project-categories', 'Categories', Tags]]],
+    ['Portfolio', [['/admin/projects', 'Projects & Galleries', FolderKanban], ['/admin/project-categories', 'Categories', Tags], ['/admin/samples', 'Samples & Materials', LayoutGrid]]],
     ['Website', [
         ['/admin/slides', 'Hero Slider', GalleryHorizontal], ['/admin/services', 'Services', Briefcase],
         ['/admin/team', 'Team', Users], ['/admin/testimonials', 'Testimonials', MessageSquareQuote],

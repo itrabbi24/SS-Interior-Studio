@@ -10,6 +10,7 @@ use App\Models\PostCategory;
 use App\Models\Project;
 use App\Models\ProjectCategory;
 use App\Models\ProjectImage;
+use App\Models\Sample;
 use App\Models\Service;
 use App\Models\TeamDepartment;
 use App\Models\TeamMember;
@@ -42,6 +43,16 @@ class PublicController extends Controller
             'team' => TeamMember::where('is_active', true)->where('is_featured', true)->orderBy('sort_order')->take(4)->get(),
             'posts' => Post::published()->latest('published_at')->take(3)->get(),
         ];
+    }
+
+    /** Work samples (?group=work → residential + office) or material samples (?group=material). Only rows with photos. */
+    public function samples(Request $request)
+    {
+        $groups = $request->query('group') === 'material' ? ['material'] : ['residential', 'office'];
+
+        return Sample::where('is_active', true)->whereIn('group', $groups)
+            ->where(fn ($q) => $q->whereNotNull('cover_image')->orWhereJsonLength('images', '>', 0))
+            ->orderBy('sort_order')->orderBy('id')->get();
     }
 
     public function services()

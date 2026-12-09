@@ -230,3 +230,29 @@ html:not(.dark) .admin-side .logo-on-light { display: none; }
 html:not(.dark) .admin-side .logo-on-dark { display: block; }
 html:not(.dark) .admin-side .text-red-500 { color: #f59a9a; }
 .admin-side nav { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--muted) 45%, transparent) transparent; }
+
+/* ── Decorative section backgrounds (client 2026-12-09: plain white sections felt empty) ──
+   Drawn on ::before behind the content (isolation keeps it under the section's children), faded at the edges
+   with a mask so it never competes with text. Colours follow the CMS theme vars, so dark mode just works. */
+.deco-grid, .deco-dots, .deco-glow { position: relative; isolation: isolate; }
+.deco-grid::before, .deco-dots::before, .deco-glow::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* architect's blueprint grid */
+.deco-grid::before {
+    background-image:
+        linear-gradient(color-mix(in oklab, var(--brand) 9%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in oklab, var(--brand) 9%, transparent) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 75%);
+}
+/* brass dot pattern, strongest in the top-right corner */
+.deco-dots::before {
+    background-image: radial-gradient(color-mix(in oklab, var(--gold) 45%, transparent) 1.2px, transparent 1.4px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 55%), radial-gradient(circle at 0% 100%, #000 0%, transparent 40%);
+}
+/* soft brand + brass light pools */
+.deco-glow::before {
+    background:
+        radial-gradient(40rem 26rem at 8% 15%, color-mix(in oklab, var(--brand) 9%, transparent), transparent 70%),
+        radial-gradient(34rem 24rem at 95% 85%, color-mix(in oklab, var(--gold) 14%, transparent), transparent 70%);
+}

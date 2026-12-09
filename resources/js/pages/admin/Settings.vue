@@ -153,6 +153,7 @@ const del = (arr, i) => arr.splice(i, 1);
                 <hr class="border-line" />
                 <h3 class="text-xl">{{ $t("Work process") }}</h3>
                 <div><label class="field-label">{{ $t("Section title") }}</label><input v-model="s.home.process_title" class="input" /></div>
+                <div><label class="field-label">{{ $t("Intro text") }}</label><textarea v-model="s.home.process_intro" class="input" rows="3"></textarea></div>
                 <div v-for="(p, i) in s.home.process" :key="i" class="flex gap-2">
                     <span class="grid size-10 shrink-0 place-items-center rounded-full bg-surface-2 text-sm">{{ i + 1 }}</span>
                     <div class="flex-1 space-y-2"><input v-model="p.title" class="input" :placeholder="$t('Step title')" /><textarea v-model="p.text" class="input" rows="2" :placeholder="$t('Step description')"></textarea></div>

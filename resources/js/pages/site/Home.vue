@@ -26,9 +26,12 @@ const home = computed(() => site.settings.home || {});
 const appearance = computed(() => site.settings.appearance || {});
 const founded = computed(() => site.settings.general?.founded_year || 2019);
 
+// Server preloads the first hero photo (window.__HERO__) so a design image is visible the moment the site opens
+// (client request 2026-12-09); the full slide list replaces it once /api/home arrives.
+const firstHero = window.__HERO__ || '/images/stock/interior-1.webp';
 const heroImages = computed(() => {
-    if (!data.value) return [];
-    const list = [...data.value.slides.map((s) => s.image_url), ...data.value.projects.map((p) => p.cover_url)];
+    if (!data.value) return [firstHero];
+    const list = [firstHero, ...data.value.slides.map((s) => s.image_url), ...data.value.projects.map((p) => p.cover_url)];
     return [...new Set(list.filter(Boolean))].slice(0, 5);
 });
 // Section order / visibility from CMS. Keys missing from a saved list (newly added sections) go to the end, enabled.
@@ -51,7 +54,7 @@ onBeforeUnmount(() => clearInterval(timer));
 
 <template>
     <!-- HERO -->
-    <section class="relative overflow-hidden pt-[5.25rem] pb-16 sm:pt-32 sm:pb-20">
+    <section class="deco-grid relative overflow-hidden pt-[5.25rem] pb-16 sm:pt-32 sm:pb-20">
         <!-- soft background shapes -->
         <div class="pointer-events-none absolute -top-40 -left-40 size-[520px] rounded-full bg-brand/10 blur-3xl"></div>
         <div class="pointer-events-none absolute top-40 -right-32 size-[420px] rounded-full bg-gold/15 blur-3xl"></div>
@@ -112,7 +115,7 @@ onBeforeUnmount(() => clearInterval(timer));
     <!-- Sections below are ordered / hidden from Admin -> Settings -> Home -> Page sections (CSS order on a flex column). -->
     <div class="flex flex-col">
     <!-- ABOUT -->
-    <section v-if="on('about')" :style="ord('about')" class="container-x grid items-center gap-14 py-24 lg:grid-cols-2">
+    <section v-if="on('about')" :style="ord('about')" class="container-x deco-grid grid items-center gap-14 py-24 lg:grid-cols-2">
         <div class="relative">
             <div class="aspect-[5/6] max-w-md overflow-hidden rounded-t-[999px] rounded-b-2xl bg-surface-2" v-reveal:img>
                 <img v-if="home.about_image_url || data?.projects[1]" :src="home.about_image_url || data.projects[1].cover_url" :alt="$t('Our studio\'s work')" loading="lazy" class="size-full object-cover" />
@@ -135,7 +138,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- SERVICES -->
-    <section v-if="on('services')" :style="ord('services')" class="relative bg-surface py-24">
+    <section v-if="on('services')" :style="ord('services')" class="relative deco-dots bg-surface py-24">
         <div class="container-x">
             <SectionHeading :eyebrow="$t('What we do')" :title="$t('Services shaped around *you*')" center :text="$t('From a single bedroom to a full office floor — one team designs it, builds it and hands you the keys.')" />
             <div v-if="data" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -153,7 +156,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- PROJECTS: bento -->
-    <section v-if="on('projects')" :style="ord('projects')" class="container-x py-24">
+    <section v-if="on('projects')" :style="ord('projects')" class="container-x deco-glow py-24">
         <SectionHeading :eyebrow="$t('Portfolio')" :title="$t('Spaces we’ve *brought to life*')">
             <RouterLink to="/portfolio" class="btn-ghost shrink-0">{{ $t("View all projects") }} <ArrowRight class="size-4" /></RouterLink>
         </SectionHeading>
@@ -174,28 +177,33 @@ onBeforeUnmount(() => clearInterval(timer));
         <div v-else class="grid auto-rows-[260px] gap-4 sm:grid-cols-2 lg:grid-cols-4"><Skeleton v-for="n in 5" :key="n" :class="n === 1 ? 'sm:col-span-2 sm:row-span-2' : ''" /></div>
     </section>
 
-    <!-- PROCESS: dark green band -->
+    <!-- PROCESS: dark green band, vertical timeline (client request 2026-12-09: 6 detailed steps like their reference site).
+         Old 4-column centred version kept in git history (1d1b809). -->
     <section v-if="on('process')" :style="ord('process')" class="relative overflow-hidden bg-night py-24 text-white">
         <img src="/images/stock/interior-3.webp" alt="" loading="lazy" class="pointer-events-none absolute inset-0 size-full object-cover opacity-[0.12]" />
         <Illustration name="arch" class="pointer-events-none absolute -right-10 -bottom-10 w-80 text-white/10" />
-        <div class="container-x relative">
-            <div class="mx-auto mb-14 max-w-2xl text-center" v-reveal>
-                <p class="text-xs font-semibold tracking-[0.2em] text-gold uppercase">{{ $t("How we work") }}</p>
-                <h2 class="mt-3 text-3xl sm:text-5xl" v-html="emph(home.process_title)"></h2>
+        <div class="container-x relative grid gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+                <div class="lg:sticky lg:top-32" v-reveal>
+                    <p class="text-xs font-semibold tracking-[0.2em] text-gold uppercase">{{ $t("How we work") }}</p>
+                    <h2 class="mt-3 text-3xl sm:text-5xl" v-html="emph(home.process_title)"></h2>
+                    <p v-if="home.process_intro" class="mt-6 max-w-md leading-relaxed text-white/65">{{ home.process_intro }}</p>
+                    <RouterLink to="/contact-us" class="btn mt-8 bg-gold text-night hover:bg-white">{{ $t("Book a free consultation") }} <ArrowRight class="size-4" /></RouterLink>
+                </div>
             </div>
-            <ol class="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-                <span class="absolute top-7 right-[12%] left-[12%] hidden border-t border-dashed border-white/20 lg:block"></span>
-                <li v-for="(p, k) in home.process" :key="k" class="relative text-center" v-reveal="k * 120">
-                    <span class="relative mx-auto grid size-14 place-items-center rounded-full border border-gold/60 bg-night font-display text-xl text-gold">{{ pad(k + 1) }}</span>
-                    <h3 class="mt-5 text-xl">{{ p.title }}</h3>
-                    <p class="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-white/60">{{ p.text }}</p>
+            <ol class="relative lg:col-span-7">
+                <span class="absolute top-2 bottom-2 left-[1.6rem] w-px bg-gradient-to-b from-gold via-white/20 to-gold/0 sm:left-7"></span>
+                <li v-for="(p, k) in home.process" :key="k" class="relative pb-12 pl-20 last:pb-0 sm:pl-24" v-reveal="k * 90">
+                    <span class="absolute top-0 left-0 grid size-[3.25rem] place-items-center rounded-full border border-gold/60 bg-night font-display text-lg text-gold sm:size-14 sm:text-xl">{{ $n(pad(k + 1)) }}</span>
+                    <h3 class="pt-2 text-2xl sm:text-3xl">{{ p.title }}</h3>
+                    <p class="mt-3 leading-relaxed whitespace-pre-line text-white/65">{{ p.text }}</p>
                 </li>
             </ol>
         </div>
     </section>
 
     <!-- STATS -->
-    <section v-if="on('stats')" :style="ord('stats')" class="container-x py-20">
+    <section v-if="on('stats')" :style="ord('stats')" class="container-x deco-grid py-20">
         <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <div v-for="(s, k) in home.stats" :key="s.label" class="lift rounded-3xl border border-line bg-surface p-7 text-center" v-reveal="k * 80">
                 <p class="font-display text-4xl text-brand sm:text-5xl"><Counter :value="s.value" /></p>
@@ -205,7 +213,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- TESTIMONIALS -->
-    <section v-if="on('testimonials') && appearance.show_testimonials && data?.testimonials.length" :style="ord('testimonials')" class="container-x py-20">
+    <section v-if="on('testimonials') && appearance.show_testimonials && data?.testimonials.length" :style="ord('testimonials')" class="container-x deco-glow py-20">
         <SectionHeading :eyebrow="$t('Testimonials')" :title="$t('Kind words from *clients*')" center />
         <div class="grid gap-5 md:grid-cols-3">
             <figure v-for="t in data.testimonials.slice(0, 3)" :key="t.id" class="lift flex flex-col rounded-3xl border border-line bg-surface p-7">
@@ -220,7 +228,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- TEAM -->
-    <section v-if="on('team') && data?.team.length" :style="ord('team')" class="container-x py-20">
+    <section v-if="on('team') && data?.team.length" :style="ord('team')" class="container-x deco-dots py-20">
         <SectionHeading :eyebrow="$t('Our people')" :title="$t('The hands behind the *work*')">
             <RouterLink to="/team" class="btn-ghost shrink-0">{{ $t("Full team") }} <ArrowRight class="size-4" /></RouterLink>
         </SectionHeading>
@@ -232,7 +240,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- JOURNAL -->
-    <section v-if="on('blog') && appearance.show_blog_on_home && data?.posts.length" :style="ord('blog')" class="container-x py-20">
+    <section v-if="on('blog') && appearance.show_blog_on_home && data?.posts.length" :style="ord('blog')" class="container-x deco-glow py-20">
         <SectionHeading :eyebrow="$t('Journal')" :title="$t('Ideas for your *next room*')">
             <RouterLink to="/blog" class="btn-ghost shrink-0">{{ $t("All articles") }} <ArrowRight class="size-4" /></RouterLink>
         </SectionHeading>
@@ -242,7 +250,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- WHY CHOOSE US (new) -->
-    <section v-if="on('why') && home.why_items?.length" :style="ord('why')" class="container-x py-24">
+    <section v-if="on('why') && home.why_items?.length" :style="ord('why')" class="container-x deco-dots py-24">
         <div class="grid gap-12 lg:grid-cols-12">
             <div class="lg:col-span-4">
                 <div class="lg:sticky lg:top-32">
@@ -262,7 +270,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- PHOTO GALLERY STRIP (new) — recent project photos, scrolls gently -->
-    <section v-if="on('gallery') && data?.gallery?.length" :style="ord('gallery')" class="overflow-hidden py-20">
+    <section v-if="on('gallery') && data?.gallery?.length" :style="ord('gallery')" class="deco-dots overflow-hidden py-20">
         <div class="container-x"><SectionHeading :eyebrow="$t('From our sites')" :title="$t('A closer look at the *details*')" center /></div>
         <div class="marquee flex w-max gap-4" style="--marquee-speed: 80s">
             <RouterLink v-for="(g, k) in [...data.gallery, ...data.gallery]" :key="k" to="/portfolio"
@@ -273,7 +281,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
 
     <!-- FAQ (new) -->
-    <section v-if="on('faq') && home.faq?.length" :style="ord('faq')" class="bg-surface py-24">
+    <section v-if="on('faq') && home.faq?.length" :style="ord('faq')" class="deco-glow bg-surface py-24">
         <div class="container-x grid gap-12 lg:grid-cols-12">
             <div class="lg:col-span-5">
                 <SectionHeading :eyebrow="$t('FAQ')" :title="$t('Questions we *often hear*')" class="!mb-6" />

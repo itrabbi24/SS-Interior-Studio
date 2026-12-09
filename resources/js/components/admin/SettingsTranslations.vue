@@ -16,7 +16,7 @@ const LABELS = {
     site_name: 'Site name', tagline: 'Tagline', address: 'Address', hours: 'Opening hours', title: 'Default page title',
     description: 'Default description', hero_title: 'Headline', hero_text: 'Intro text', about_eyebrow: 'Small heading',
     about_title: 'Heading', about_text: 'Text', about_points: 'Highlights (checklist)', stats: 'Numbers',
-    process_title: 'Section title', process: 'Work process', cta_title: 'Call-to-action band', cta_text: 'Sub-heading',
+    process_title: 'Section title', process_intro: 'Process intro', process: 'Work process', cta_title: 'Call-to-action band', cta_text: 'Sub-heading',
     why_title: 'Why choose us', why_items: 'Why choose us', faq: 'FAQ', about: 'Footer about text',
     copyright: 'Copyright line', // credit_text: 'Developer credit text', (credit no longer editable)
 };

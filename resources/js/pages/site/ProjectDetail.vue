@@ -49,7 +49,7 @@ async function share() {
 <template>
     <NotFound v-if="missing" />
     <article v-else>
-        <section class="container-x pt-32 sm:pt-40">
+        <section class="deco-grid container-x pt-32 sm:pt-40">
             <RouterLink to="/portfolio" class="text-sm text-muted hover:text-ink">{{ $t("← Back to portfolio") }}</RouterLink>
             <template v-if="p">
                 <div class="mt-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -82,7 +82,7 @@ async function share() {
         </section>
 
         <!-- GALLERY: layout chosen per project in admin (masonry / grid / carousel) -->
-        <section v-if="p?.images.length" class="container-x mt-20">
+        <section v-if="p?.images.length" class="deco-dots container-x mt-20">
             <h2 class="mb-8 text-3xl">{{ $t("Project gallery") }} <span class="text-lg text-muted">({{ $n(p.images.length) }})</span></h2>
             <div v-if="p.gallery_layout === 'carousel'" class="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4">
                 <button v-for="(img, k) in p.images" :key="img.id" @click="lb = k" class="w-[85%] shrink-0 snap-center overflow-hidden rounded-2xl sm:w-[60%] lg:w-[45%]">
@@ -101,7 +101,7 @@ async function share() {
             <Lightbox v-model="lb" :images="p.images" />
         </section>
 
-        <section v-if="data?.related.length" class="container-x mt-24">
+        <section v-if="data?.related.length" class="deco-glow container-x mt-24">
             <h2 class="mb-8 text-3xl">{{ $t("More projects") }}</h2>
             <div class="grid gap-5 md:grid-cols-3"><ProjectCard v-for="r in data.related" :key="r.id" :project="r" /></div>
         </section>
