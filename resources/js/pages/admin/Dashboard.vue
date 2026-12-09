@@ -34,8 +34,8 @@ const hello = () => { const h = new Date().getHours(); return t(h < 12 ? 'Good m
             <RouterLink to="/admin/projects/new" class="btn-brand"><Plus class="size-4" /> {{ $t("New project") }}</RouterLink>
         </PageHeader>
         <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
-            <RouterLink v-for="[k, label, ico, to] in cards" :key="k" :to="to" class="card p-5 transition hover:-translate-y-0.5 hover:border-brand/40">
-                <component :is="ico" :class="['size-5', k === 'unread' && data?.stats.unread ? 'text-red-500' : 'text-brand']" />
+            <RouterLink v-for="([k, label, ico, to], i) in cards" :key="k" :to="to" :class="['stat-card card group relative overflow-hidden p-5 transition hover:-translate-y-0.5', `tone-${i % 6}`]">
+                <span :class="['stat-ico grid size-10 place-items-center rounded-xl transition group-hover:scale-110', k === 'unread' && data?.stats.unread ? '!bg-red-500/15 !text-red-500' : '']"><component :is="ico" class="size-5" /></span>
                 <p class="mt-4 font-display text-4xl">{{ $n(data?.stats[k] ?? "—") }}</p>
                 <p class="text-xs text-muted">{{ $t(label) }}</p>
             </RouterLink>

@@ -65,13 +65,13 @@ async function logout() {
                 </RouterLink>
                 <button class="lg:hidden" @click="open = false" :aria-label="$t('Close menu')"><X class="size-5" /></button>
             </div>
-            <nav class="flex-1 space-y-6 overflow-y-auto p-4">
+            <nav class="flex-1 space-y-5 overflow-y-auto px-4 py-4">
                 <div v-for="[title, links] in groups" :key="title">
-                    <p v-if="title" class="mb-2 px-3 text-[11px] font-semibold tracking-[0.18em] text-muted uppercase">{{ $t(title) }}</p>
+                    <p v-if="title" class="mb-1.5 px-3 text-[10.5px] font-semibold tracking-[0.18em] text-muted uppercase">{{ $t(title) }}</p>
                     <RouterLink v-for="[to, label, ico] in links" :key="to" :to="to"
-                                :class="['flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition', active(to) ? 'bg-brand text-brand-ink shadow-lg shadow-brand/20' : 'text-muted hover:bg-surface-2 hover:text-ink']">
+                                :class="['side-link flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition', active(to) ? 'is-on' : 'text-muted hover:bg-surface-2 hover:text-ink']">
                         <component :is="ico" class="size-[18px]" /> <span class="flex-1">{{ $t(label) }}</span>
-                        <span v-if="badgeFor(to)" :class="['min-w-5 rounded-full px-1.5 text-center text-[11px] font-bold', active(to) ? 'bg-white/25' : to.includes('error') ? 'bg-red-500 text-white' : 'bg-gold text-night']">{{ badgeFor(to) > 99 ? '99+' : badgeFor(to) }}</span>
+                        <span v-if="badgeFor(to)" :class="['min-w-5 rounded-full px-1.5 text-center text-[11px] font-bold', active(to) ? 'bg-night/20 text-night' : to.includes('error') ? 'bg-red-500 text-white' : 'bg-gold text-night']">{{ badgeFor(to) > 99 ? '99+' : badgeFor(to) }}</span>
                     </RouterLink>
                 </div>
             </nav>
@@ -98,7 +98,7 @@ async function logout() {
             </RouterLink>
         </header>
 
-        <main class="p-4 sm:p-8">
+        <main class="admin-main relative p-4 sm:p-8">
             <AdminPageSkeleton v-if="pageBusy" />
             <div v-show="!pageBusy">
             <RouterView v-slot="{ Component, route: r }">
