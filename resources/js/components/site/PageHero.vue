@@ -13,7 +13,7 @@ const bg = props.image || `/images/stock/interior-${[...(props.eyebrow || '')].r
             <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/40 to-transparent"></div>
         </div>
         <div class="container-x relative rise rise-1">
-            <p class="text-xs font-semibold tracking-[0.2em] text-gold uppercase">
+            <p class="eyebrow-box">
                 {{ eyebrow }}<span v-if="count !== undefined" class="ml-2 text-muted">· {{ count }}</span>
             </p>
             <h1 class="mt-3 max-w-2xl text-4xl leading-tight sm:text-5xl" v-html="emph(title)"></h1>

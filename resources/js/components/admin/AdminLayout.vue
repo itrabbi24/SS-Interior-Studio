@@ -78,7 +78,7 @@ async function logout() {
             <div class="border-t border-line p-4">
                 <a href="/" target="_blank" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted hover:bg-surface-2 hover:text-ink"><ExternalLink class="size-[18px]" /> {{ $t("View website") }}</a>
                 <button @click="logout" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-red-500 hover:bg-red-500/10"><LogOut class="size-[18px]" /> {{ $t("Sign out") }}</button>
-                <a href="https://rotexit.com" target="_blank" rel="noopener" class="mt-3 block rounded-xl bg-surface-2 px-3 py-2.5 text-center text-[11px] text-muted transition hover:text-ink"> {{ $t("Developed by") }} <span class="font-semibold text-brand">{{ $t("RotexIT") }}</span>
+                <a href="https://rotexit.com" target="_blank" rel="noopener" class="mt-3 block rounded-xl bg-surface-2 px-3 py-2.5 text-center text-[11px] text-muted transition hover:text-ink"> {{ $t("Developed by") }} <span class="font-semibold text-brand">rotexit.com</span>
                 </a>
             </div>
         </aside>

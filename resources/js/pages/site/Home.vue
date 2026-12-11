@@ -13,6 +13,7 @@ import CtaBand from '@/components/site/CtaBand.vue';
 import Skeleton from '@/components/site/Skeleton.vue';
 import Counter from '@/components/site/Counter.vue';
 import Illustration from '@/components/site/Illustration.vue';
+import WhyArt from '@/components/site/WhyArt.vue';
 
 /*
  * v4 home "Emerald & Brass": elegant serif headings at moderate size, arched photo frames,
@@ -158,7 +159,7 @@ onBeforeUnmount(() => clearInterval(timer));
     <!-- PROJECTS: bento -->
     <section v-if="on('projects')" :style="ord('projects')" class="container-x deco-glow py-24">
         <SectionHeading :eyebrow="$t('Portfolio')" :title="$t('Spaces we’ve *brought to life*')">
-            <RouterLink to="/portfolio" class="btn-ghost shrink-0">{{ $t("View all projects") }} <ArrowRight class="size-4" /></RouterLink>
+            <RouterLink to="/portfolio" class="btn-arrow shrink-0">{{ $t("View all projects") }} <ArrowRight class="size-5" /></RouterLink>
         </SectionHeading>
         <div v-if="data" class="grid auto-rows-[220px] gap-4 sm:auto-rows-[260px] sm:grid-cols-2 lg:grid-cols-4">
             <RouterLink v-for="(p, k) in data.projects.slice(0, 5)" :key="p.id" :to="`/portfolio/${p.slug}`" v-reveal:img="k * 90"
@@ -185,7 +186,7 @@ onBeforeUnmount(() => clearInterval(timer));
         <div class="container-x relative grid gap-12 lg:grid-cols-12">
             <div class="lg:col-span-5">
                 <div class="lg:sticky lg:top-32" v-reveal>
-                    <p class="text-xs font-semibold tracking-[0.2em] text-gold uppercase">{{ $t("How we work") }}</p>
+                    <p class="eyebrow-box">{{ $t("How we work") }}</p>
                     <h2 class="mt-3 text-3xl sm:text-5xl" v-html="emph(home.process_title)"></h2>
                     <p v-if="home.process_intro" class="mt-6 max-w-md leading-relaxed text-white/65">{{ home.process_intro }}</p>
                     <RouterLink to="/contact-us" class="btn mt-8 bg-gold text-night hover:bg-white">{{ $t("Book a free consultation") }} <ArrowRight class="size-4" /></RouterLink>
@@ -230,7 +231,7 @@ onBeforeUnmount(() => clearInterval(timer));
     <!-- TEAM -->
     <section v-if="on('team') && data?.team.length" :style="ord('team')" class="container-x deco-dots py-20">
         <SectionHeading :eyebrow="$t('Our people')" :title="$t('The hands behind the *work*')">
-            <RouterLink to="/team" class="btn-ghost shrink-0">{{ $t("Full team") }} <ArrowRight class="size-4" /></RouterLink>
+            <RouterLink to="/team" class="btn-arrow shrink-0">{{ $t("Full team") }} <ArrowRight class="size-5" /></RouterLink>
         </SectionHeading>
         <div class="grid grid-cols-2 gap-5 lg:grid-cols-4">
             <div v-for="(m, k) in data.team.slice(0, 4)" :key="m.id" v-reveal="k * 80">
@@ -242,7 +243,7 @@ onBeforeUnmount(() => clearInterval(timer));
     <!-- JOURNAL -->
     <section v-if="on('blog') && appearance.show_blog_on_home && data?.posts.length" :style="ord('blog')" class="container-x deco-glow py-20">
         <SectionHeading :eyebrow="$t('Journal')" :title="$t('Ideas for your *next room*')">
-            <RouterLink to="/blog" class="btn-ghost shrink-0">{{ $t("All articles") }} <ArrowRight class="size-4" /></RouterLink>
+            <RouterLink to="/blog" class="btn-arrow shrink-0">{{ $t("All articles") }} <ArrowRight class="size-5" /></RouterLink>
         </SectionHeading>
         <div class="grid gap-8 md:grid-cols-3">
             <div v-for="(p, k) in data.posts" :key="p.id" v-reveal="k * 80"><PostCard :post="p" /></div>
@@ -260,9 +261,10 @@ onBeforeUnmount(() => clearInterval(timer));
                 </div>
             </div>
             <div class="grid gap-5 sm:grid-cols-2 lg:col-span-8">
-                <div v-for="(w, k) in home.why_items" :key="k" class="group lift rounded-3xl border border-line bg-surface p-6 hover:border-gold/50" v-reveal="(k % 2) * 90">
+                <div v-for="(w, k) in home.why_items" :key="k" class="group lift relative overflow-hidden rounded-3xl border border-line bg-surface p-6 hover:border-gold/50" v-reveal="(k % 2) * 90">
+                    <WhyArt :name="w.icon" class="pointer-events-none absolute top-4 right-4 w-20 text-brand/75 transition duration-500 group-hover:-rotate-3 group-hover:scale-105 sm:w-24" />
                     <span class="grid size-12 place-items-center rounded-2xl bg-brand text-white transition group-hover:rotate-6 [&>svg]:size-5"><Icon :name="w.icon" /></span>
-                    <h3 class="mt-5 text-xl">{{ w.title }}</h3>
+                    <h3 class="mt-5 pr-14 text-xl sm:pr-16">{{ w.title }}</h3>
                     <p class="mt-2 text-sm leading-relaxed text-muted">{{ w.text }}</p>
                 </div>
             </div>

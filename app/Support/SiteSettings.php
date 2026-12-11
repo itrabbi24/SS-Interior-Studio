@@ -60,7 +60,9 @@ Effective solutions are discussed at this time and we identify what to incorpora
                 'whatsapp' => '8801949405772',
                 'email' => 'ssinterior2233@gmail.com',
                 'address' => '17/30, Shershahsuri Road, Mohammadpur, Dhaka-1207',
-                'map_embed' => 'https://www.google.com/maps?q=Shershahsuri+Road+Mohammadpur+Dhaka&output=embed',
+                // client 2026-12-12: Dhaka Wheels, Bosila Rd, Mohammadpur (maps.app.goo.gl/ojKGSXJGVCD3bZc69). Old: Shershahsuri Road.
+                'map_link' => 'https://maps.app.goo.gl/ojKGSXJGVCD3bZc69', // "Get directions" button on Contact page
+                'map_embed' => 'https://www.google.com/maps?q=P9X3%2B944+Bosila+Rd,+Mohammadpur,+Dhaka&output=embed',
                 'hours' => [
                     ['day' => 'Monday – Friday', 'time' => '9:00 AM – 5:00 PM'],
                     ['day' => 'Saturday', 'time' => '10:00 AM – 6:00 PM'],

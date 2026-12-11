@@ -58,7 +58,7 @@ async function submit() {
                 <button class="btn-brand w-full" :disabled="busy" :aria-busy="!!(busy)"><LogIn class="size-4" /> {{ busy ? $t('Signing in…') : $t('Sign in') }}</button>
                 <RouterLink to="/" class="block text-center text-sm text-muted hover:text-ink">{{ $t("← Back to website") }}</RouterLink>
             </form>
-            <p class="mt-6 text-center text-xs text-muted">{{ $t("Developed by") }} <a href="https://rotexit.com" target="_blank" rel="noopener" class="font-semibold text-brand hover:underline">{{ $t("RotexIT") }}</a></p>
+            <p class="mt-6 text-center text-xs text-muted">{{ $t("Developed by") }} <a href="https://rotexit.com" target="_blank" rel="noopener" class="font-semibold text-brand hover:underline">rotexit.com</a></p>
         </div>
     </div>
 </template>

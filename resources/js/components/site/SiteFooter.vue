@@ -76,7 +76,7 @@ const top = () => scrollTo({ top: 0, behavior: 'smooth' });
                 <!-- Developer credit is fixed (not editable from CMS, client rule). Old settings-driven version:
                 <a v-if="s.footer?.credit_text" :href="s.footer.credit_url || '#'" target="_blank" rel="noopener" class="inline-flex items-center gap-1 transition hover:text-white">{ { s.footer.credit_text } } <ArrowUpRight class="size-3" /></a>
                 -->
-                <a href="https://rotexit.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1 transition hover:text-white">{{ $t("Developed by") }} {{ $t("RotexIT") }} <ArrowUpRight class="size-3" /></a>
+                <a href="https://rotexit.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1 transition hover:text-white">{{ $t("Developed by") }} rotexit.com <ArrowUpRight class="size-3" /></a>
                 <button @click="top" class="inline-flex items-center gap-1.5 transition hover:text-white">{{ $t("Back to top") }} <ArrowUp class="size-3" /></button>
             </div>
         </div>

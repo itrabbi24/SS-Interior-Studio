@@ -105,6 +105,7 @@ const del = (arr, i) => arr.splice(i, 1);
                     <div><label class="field-label">{{ $t("Email") }}</label><input v-model="s.contact.email" type="email" class="input" /></div>
                 </div>
                 <div><label class="field-label">{{ $t("Address") }}</label><textarea v-model="s.contact.address" class="input" rows="2"></textarea></div>
+                <div><label class="field-label">{{ $t("Google Maps share link (Get directions)") }}</label><input v-model="s.contact.map_link" class="input" placeholder="https://maps.app.goo.gl/…" /></div>
                 <div><label class="field-label">{{ $t("Google Maps embed URL") }}</label><input v-model="s.contact.map_embed" class="input" placeholder="https://www.google.com/maps/embed?pb=…" /><p class="mt-1 text-xs text-muted">{{ $t("Google Maps → Share → Embed a map → copy only the src=\"…\" link.") }}</p></div>
                 <div>
                     <label class="field-label">{{ $t("Opening hours") }}</label>
